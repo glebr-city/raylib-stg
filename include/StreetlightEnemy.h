@@ -100,7 +100,6 @@ public:
         if (checkPlayerBulletCollision()) {
             if (!takeDamage())
             {
-                die();
                 return false;
             }
         }

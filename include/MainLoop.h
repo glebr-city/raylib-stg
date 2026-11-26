@@ -12,7 +12,7 @@ protected:
     static int* zoomFactor;
     static RenderTexture2D* target;
 public:
-
+    virtual ~IMainLoop() = default;
 
 public:
     virtual void DoMainLoop() const = 0;

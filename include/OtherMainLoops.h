@@ -242,6 +242,7 @@ protected:
     void doDrawing() const override
     {
         InputHandler::UpdateInputsMenu();
+        SpriteHandler::ClearQueues();
         BeginTextureMode(*target);
         BeginScissorMode(0, 0, gameWidth, gameHeight); //To fix bleed in the bilinear filter...
         ClearBackground(BLACK);

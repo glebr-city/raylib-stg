@@ -173,7 +173,7 @@ target_include_directories(raylib_stg PRIVATE ${CMAKE_SOURCE_DIR}/include/raylib
 target_link_directories(raylib_stg PRIVATE ${CMAKE_SOURCE_DIR}/lib)
 
 target_link_libraries(raylib_stg PRIVATE libraylib.a)
-target_link_libraries(raylib_stg PRIVATE winmm)
+#target_link_libraries(raylib_stg PRIVATE winmm)
 
 add_custom_command(TARGET raylib_stg PRE_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_directory
@@ -188,4 +188,4 @@ target_link_options(raylib_stg PUBLIC
         -Wl,--gc-sections
 )
 
-target_compile_definitions(raylib_stg PRIVATE DEBUG_BUILD=false)
+target_compile_definitions(raylib_stg PRIVATE DEBUG_BUILD=true)

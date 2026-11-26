@@ -19,7 +19,7 @@ class GameHandler {
     static bool shouldRestartGame;
     static bool shouldSwitchPhase;
     static PHASES desiredPhase;
-    static int desiredStage;
+    static unsigned int desiredStage;
 private:
     static void actuallyRestartGame() {
         shouldRestartGame = false;
@@ -63,7 +63,7 @@ private:
         GlobalVariables::GetCurrentPhase()->InitPhase();
     }
 public:
-    static void RestartGame(const int _desiredStage = 0, const int _desiredPhaseIndex = 0) {
+    static void RestartGame(const unsigned int _desiredStage = 0, const unsigned int _desiredPhaseIndex = 0) {
         desiredStage = _desiredStage;
         GlobalVariables::SetCurrentStage(_desiredStage);
         desiredPhase = GlobalVariables::GetCurrentStage()->GetPhase(_desiredPhaseIndex);

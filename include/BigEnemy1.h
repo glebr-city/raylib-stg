@@ -21,7 +21,6 @@ private:
     {
         if (--health <= 0)
         {
-            die();
             SoundHandler::StopSound(HUM_1, 1);
             return false;
         }

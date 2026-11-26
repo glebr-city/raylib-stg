@@ -114,40 +114,51 @@ public:
         case 10:
             for (int i = 0; i < 2; i++)
             {
-                std::vector<Enemy1State> enemy1StateVector = {{.desiredPos = {5, static_cast<float>(35 + i * 10)}, .speed = 30}, {.desiredPos = {125, static_cast<float>(35 + i * 10)}, .speed = 120, .fireRate = 45, .despawn=true}};
+                std::vector<Enemy1State> enemy1StateVector = {
+                    {.desiredPos = {5, static_cast<float>(35 + i * 10)}, .speed = 30},
+                    {
+                        .desiredPos = {125, static_cast<float>(35 + i * 10)}, .speed = 120, .fireRate = 45,
+                        .despawn = true
+                    }
+                };
                 std::unique_ptr<Enemy1> newEnemy = std::make_unique<Enemy1>(enemy1BulletPool, enemy1StateVector);
                 newEnemy->spawn({Vector2(-5 - i * 20, 15 + i * 10)});
                 SpawnedEnemies::spawnEnemy(std::move(newEnemy));
+                break;
             }
-            break;
         case 11:
             for (int i = 0; i < 2; i++)
             {
-                std::vector<Enemy1State> enemy1StateVector = {{.desiredPos = {115, static_cast<float>(35 + i * 10)}, .speed = 30}, {.desiredPos = {-5, static_cast<float>(35 + i * 10)}, .speed = 120, .fireRate = 45, .despawn=true}};
-                std::unique_ptr<Enemy1> newEnemy = std::make_unique<Enemy1>(enemy1BulletPool, enemy1StateVector);
+                std::vector<Enemy1State> enemy1StateVector = {
+                    {.desiredPos = {115, static_cast<float>(35 + i * 10)}, .speed = 30},
+                    {.desiredPos = {-5, static_cast<float>(35 + i * 10)}, .speed = 120, .fireRate = 45, .despawn = true}
+                };
+                auto newEnemy = std::make_unique<Enemy1>(enemy1BulletPool, enemy1StateVector);
                 newEnemy->spawn({Vector2(125 + i * 20, 15 + i * 10)});
                 SpawnedEnemies::spawnEnemy(std::move(newEnemy));
             }
             break;
         case 15:
             {
-                for (int i = 0; i < 1; i++)
-                {
-                    std::vector<Enemy1State> enemy1StateVector = {{.desiredPos = {115, 15}, .speed = 30}, {.desiredPos = {-5, 15}, .speed = 120, .fireRate = 60, .despawn=true}};
-                    std::unique_ptr<Enemy1> newEnemy = std::make_unique<Enemy1>(enemy1BulletPool, enemy1StateVector);
-                    newEnemy->spawn({Vector2(125 + i * 20, 15 + i * 10)});
-                    SpawnedEnemies::spawnEnemy(std::move(newEnemy));
-                }
-                for (int i = 0; i < 1; i++)
-                {
-                    std::vector<Enemy1State> enemy1StateVector = {{.desiredPos = {5, 15}, .speed = 30}, {.desiredPos = {125, 15}, .speed = 120, .fireRate = 60, .despawn=true}};
-                    std::unique_ptr<Enemy1> newEnemy = std::make_unique<Enemy1>(enemy1BulletPool, enemy1StateVector);
-                    newEnemy->spawn({Vector2(-5 - i * 20, 15 + i * 10)});
-                    SpawnedEnemies::spawnEnemy(std::move(newEnemy));
-                }
+                std::vector<Enemy1State> enemy1StateVector = {
+                    {.desiredPos = {115, 15}, .speed = 30},
+                    {.desiredPos = {-5, 15}, .speed = 120, .fireRate = 60, .despawn = true}
+                };
+                auto newEnemy = std::make_unique<Enemy1>(enemy1BulletPool, enemy1StateVector);
+                newEnemy->spawn({Vector2(125, 15)});
+                SpawnedEnemies::spawnEnemy(std::move(newEnemy));
+                std::vector<Enemy1State> enemy1StateVector2 = {
+                    {.desiredPos = {5, 15}, .speed = 30},
+                    {.desiredPos = {125, 15}, .speed = 120, .fireRate = 60, .despawn = true}
+                };
+                auto newEnemy2 = std::make_unique<Enemy1>(enemy1BulletPool, enemy1StateVector2);
+                newEnemy2->spawn({Vector2(-5, 15)});
+                SpawnedEnemies::spawnEnemy(std::move(newEnemy2));
+                break;
             }
         case 16:
             extraBigEnemyAlive = false;
+            break;
         default:
             break;
         }

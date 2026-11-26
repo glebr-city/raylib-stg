@@ -8,4 +8,4 @@
 bool GameHandler::shouldRestartGame = false;
 bool GameHandler::shouldSwitchPhase = false;
 PHASES GameHandler::desiredPhase = DIAGONAL_TANKS;
-int GameHandler::desiredStage = 0;
+unsigned int GameHandler::desiredStage = 0;

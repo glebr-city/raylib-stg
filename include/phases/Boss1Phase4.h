@@ -50,7 +50,7 @@ public:
         if (--bossTimer == 0)
         {
             cancelBullets();
-            SoundHandler::PlaySound(PLAYER_HYPER_1);
+            SoundHandler::PlaySound(EXPLOSION_1);
             SpawnedEnemies::Clear();
             killBoss();
             isWaiting = true;
@@ -58,6 +58,7 @@ public:
         }
         if (*bossHealth <= 0)
         {
+            SoundHandler::PlaySound(EXPLOSION_1);
             cancelBullets();
             killBoss();
             ScoreHandler::addScore(10000, false);

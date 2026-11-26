@@ -14,7 +14,7 @@ class PlayerBullet;
 class Player : public StepThinker{
 private:
     static void startHyper();
-    static void endHyper();
+    static void endHyper(bool cancelBullets);
     static void setFinalPos();
 
 public:

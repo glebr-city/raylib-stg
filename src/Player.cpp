@@ -80,7 +80,8 @@ void Player::reset(const Vector2 pos, const bool _resurrect) {
     wishToShoot = false;
     if (_resurrect)
         isDead = false;
-    hyperOn = false;
+
+    endHyper(false);
     grazeRadiusFillingSprite = SpriteHandler::getStaticSpriteTexture(PLAYER_GRAZE_FILLING);
     position = pos;
     finalPos = pos;
@@ -90,7 +91,7 @@ void Player::respawn(const Vector2 pos) {
     currentFireCooldown = fireCooldown - 24;
     wishToShoot = false;
     SoundHandler::PlaySound(PLAYER_RESURRECTION);
-    hyperOn = false;
+    endHyper(false);
     isDead = false;
     LifeHandler::resetLives();
     DamageHandler::playerRespawn();
@@ -113,7 +114,7 @@ void Player::doPreStep() {
     {
         if (hyperOn)
         {
-            endHyper();
+            endHyper(true);
         }
     }
 
@@ -175,7 +176,7 @@ void Player::doPreStep() {
         if (GlobalVariables::currentStep() % 2 == 0)
             GlobalVariables::SetGrazeMetre(std::max(0, GlobalVariables::GetGrazeMetre() - hyperCostRate));
         if (GlobalVariables::GetGrazeMetre() <= 0)
-            endHyper();
+            endHyper(true);
     }
     hyperRingRect.x = std::min(6300.0f, hyperRingRect.x + 180);
     setFinalPos();
@@ -216,12 +217,15 @@ void Player::startHyper() {
     hyperOn = true;
 }
 
-void Player::endHyper() {
-    hyperRingRect.x = 0;
-    GlobalVariables::GetCurrentPhase()->cancelBullets();
+void Player::endHyper(const bool cancelBullets = true) {
     hyperOn = false;
     SoundHandler::StopSound(PLAYER_HYPER_1, 0);
-    SoundHandler::PlaySound(0, PLAYER_HYPER_2, false);
+    if (cancelBullets)
+    {
+        hyperRingRect.x = 0;
+        SoundHandler::PlaySound(0, PLAYER_HYPER_2, false);
+        GlobalVariables::GetCurrentPhase()->cancelBullets();
+    }
     GlobalVariables::SetGrazeMetre(0);
     ScoreHandler::setMultiplier(1);
 }
@@ -248,7 +252,7 @@ void Player::getHit() {
     SoundHandler::PlaySound(PLAYER_HIT);
     if (hyperOn)
     {
-        hyperOn = false;
+        endHyper(false);
         GlobalVariables::SetGrazeMetre(0);
     } else
     {
