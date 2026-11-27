@@ -96,7 +96,7 @@ public:
         ChangeDirectory(GetApplicationDirectory());
         SetConfigFlags(FLAG_WINDOW_RESIZABLE);
         InitWindow(1280, 1280, "raylib");
-        SetWindowMinSize(gameWidth * 2, gameHeight * 2);
+        SetWindowMinSize(gameWidth, gameHeight);
         InitAudioDevice();
         InputHandler::Init();
         SpriteHandler::InitSprites(); //Need to initialise this after the window.

@@ -193,17 +193,31 @@ public:
         float aspectRatio = static_cast<float>(screenHeight) / static_cast<float>(screenWidth);
         int screenRotation = GetScreenRotation();
         if (screenRotation == 1 || screenRotation == 3)
+        {
             aspectRatio = 1.0f / aspectRatio;
+            SetWindowMinSize(gameHeight, gameWidth);
+            if (screenWidth < gameHeight)
+            {
+                SetWindowSize(gameHeight, gameWidth);
+            }
+        } else
+        {
+            SetWindowMinSize(gameWidth, gameHeight);
+            if (screenHeight < gameHeight)
+            {
+                SetWindowSize(gameWidth, gameHeight);
+            }
+        }
         if (aspectRatio < 1.5f) {
             if (screenRotation == 0 || screenRotation == 2)
-                zoomFactor = std::fmaxf(2.0f, floor(screenHeight / gameHeight / 2) * 2);
+                zoomFactor = std::fmaxf(1.0f, floor(screenHeight / gameHeight / 2) * 2);
             else
-                zoomFactor = std::fmaxf(2.0f, floor(screenWidth / gameHeight / 2) * 2);
+                zoomFactor = std::fmaxf(1.0f, floor(screenWidth / gameHeight / 2) * 2);
         } else {
             if (screenRotation == 0 || screenRotation == 2)
-                zoomFactor = std::fmaxf(2.0f, floor(screenWidth / gameWidth / 2) * 2);
+                zoomFactor = std::fmaxf(1.0f, floor(screenWidth / gameWidth / 2) * 2);
             else
-                zoomFactor = std::fmaxf(2.0f, floor(screenHeight / gameWidth / 2) * 2);
+                zoomFactor = std::fmaxf(1.0f, floor(screenHeight / gameWidth / 2) * 2);
         }
         //ppzoomFactor = std::max(static_cast<uint> (1), std::bit_floor(zoomFactor));
         //zoomFactor = even
