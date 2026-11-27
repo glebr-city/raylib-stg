@@ -104,5 +104,8 @@ public:
     {
         return static_cast<size_t>(currentInputHandler);
     }
+    static void Reset() {
+        inputHandlers[currentInputHandler]->Reset();
+    }
 };
 #endif //RAYLIB_STG_INPUTHANDLER_H

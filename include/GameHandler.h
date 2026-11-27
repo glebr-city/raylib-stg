@@ -46,6 +46,7 @@ private:
         BackgroundHandler::SetBackground(GlobalVariables::GetCurrentPhase()->GetBackground());
         BackgroundHandler::SetScrollVector(GlobalVariables::GetCurrentPhase()->getDefaultScrollVector());
         GlobalVariables::GetCurrentPhase()->InitPhase();
+        InputHandler::Reset();
     }
     static void actuallySwitchPhase()
     {
@@ -64,6 +65,8 @@ private:
     }
 public:
     static void RestartGame(const unsigned int _desiredStage = 0, const unsigned int _desiredPhaseIndex = 0) {
+        GlobalVariables::SetIsInGame(true);
+        GlobalVariables::SetIsWatchingReplay(false);
         desiredStage = _desiredStage;
         GlobalVariables::SetCurrentStage(_desiredStage);
         desiredPhase = GlobalVariables::GetCurrentStage()->GetPhase(_desiredPhaseIndex);
@@ -146,6 +149,24 @@ public:
             RestartGame(GlobalVariables::GetCurrentStageIndex(), nextPhaseIndex);
         else
             SwitchPhase(GlobalVariables::GetCurrentStageIndex(), nextPhaseIndex);
+    }
+
+    static void EndGame() {
+        GlobalVariables::SetIsInGame(false);
+        GlobalVariables::SetIsWatchingReplay(false);
+        SpriteHandler::ClearQueues();
+        SpriteHandler::DrawSprites();
+        GlobalVariables::SetCurrentStage(0);
+        CurrentMainLoopHolder::SetMainLoop(PAUSED_MAIN_LOOP);
+    }
+
+    static void EndReplay() {
+        ReplayHandler::StopReadingFromFile();
+        InputHandler::SetInputHandler(DEFAULT_INPUT_HANDLER);
+        RestartGame();
+        PauseHandler::SetPause(true);
+        SpriteHandler::ClearQueues();
+        EndGame();
     }
 };
 #endif //RAYLIB_STG_GAMEHANDLER_H

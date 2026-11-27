@@ -38,6 +38,7 @@ protected:
     static int deadPlayerStepsRemaining;
     static constexpr int maxDeadPlayerStepsRemaining = 120;
     static bool isWatchingReplay;
+    static bool isInGame;
 
     static uint8_t currentReplayInputs;
 
@@ -314,6 +315,13 @@ public:
 
     static void SetCurrentReplayInputs(const uint8_t _newInputs) {
         currentReplayInputs = (_newInputs) & ~(1 << 7);
+    }
+
+    static bool GetIsInGame() {
+        return isInGame;
+    }
+    static void SetIsInGame(const bool _isInGame) {
+        isInGame = _isInGame;
     }
 
 #if DEBUG_BUILD

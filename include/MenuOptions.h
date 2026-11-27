@@ -66,6 +66,16 @@ public:
     }
 };
 
+class StartOption : public MenuOption {
+public:
+    StartOption() : MenuOption("start"){};
+    bool PressOK() override
+    {
+        GameHandler::RestartGame();
+        return false;
+    }
+};
+
 class QuitOption : public MenuOption
 {
 public:
@@ -367,11 +377,7 @@ public:
     EndReplayOption() : MenuOption("end replay"){}
     bool PressOK() override
     {
-        ReplayHandler::StopReadingFromFile();
-        InputHandler::SetInputHandler(DEFAULT_INPUT_HANDLER);
-        GameHandler::RestartGame();
-        PauseHandler::SetPause(true);
-        SpriteHandler::ClearQueues();
+        GameHandler::EndReplay();
         return true;
     };
     MENUS GetDesiredMenu() override
@@ -403,6 +409,7 @@ public:
     {
         GameHandler::RestartGame();
         InputHandler::SetInputHandler(REPLAY_INPUT_HANDLER);
+        GlobalVariables::SetIsWatchingReplay(true);
         ReplayHandler::ReadFromFile(index);
         PauseHandler::SetPause(false);
         return false;

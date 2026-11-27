@@ -103,7 +103,6 @@ void Player::respawn(const Vector2 pos) {
 void Player::doPreStep() {
     inputVector = InputHandler::GetInputVector();
 
-
     if (InputHandler::CheckInputsPressed(INPUT_FOCUS))
         currentSpeed = &focusSpeed;
     else if (InputHandler::CheckInputsReleased(INPUT_FOCUS)) {

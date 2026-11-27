@@ -30,14 +30,18 @@ class MainMenu : public Menu
 public:
     void InitMenu() override
     {
+        OpenMenu();
+        /*
         menuOptions.emplace_back(std::make_unique<ResumeOption>());
         menuOptions.emplace_back(std::make_unique<RestartOption>());
+        menuOptions.emplace_back(std::make_unique<ReplayOption>());
         menuOptions.emplace_back(std::make_unique<ReplayOption>());
         menuOptions.emplace_back(std::make_unique<ControlMenuEnterOption>());
         menuOptions.emplace_back(std::make_unique<SoundVolumeOption>());
         menuOptions.emplace_back(std::make_unique<ScreenFilterOption>());
         menuOptions.emplace_back(std::make_unique<ScreenRotationOption>());
         menuOptions.emplace_back(std::make_unique<QuitOption>());
+        */
     }
 
     bool HandleMenu() override
@@ -54,7 +58,8 @@ public:
         if (InputHandler::CheckInputsPressedMenu(INPUT_MENU))
         {
             selectedOption = 0;
-            PauseHandler::SetPause(false);
+            if (GlobalVariables::GetIsInGame())
+                PauseHandler::SetPause(false);
         }
         if (InputHandler::CheckInputsPressedMenu(INPUT_DOWN))
         {
@@ -89,16 +94,28 @@ public:
 
     void OpenMenu() override
     {
+        menuOptions.clear();
         selectedOption = 0;
-        menuOptions.erase(menuOptions.begin()+2, menuOptions.begin()+4);
-        menuOptions.insert(menuOptions.begin()+2, std::make_unique<ReplayOption>());
-        menuOptions.insert(menuOptions.begin()+3, std::make_unique<EndReplayOption>());
-        menuOptions.insert(menuOptions.begin()+4, std::make_unique<SaveReplayOption>());
-        if (ReplayHandler::GetIsReadingFromFile()) {
-            menuOptions.erase(menuOptions.begin()+4);
+        if (GlobalVariables::GetIsInGame()) {
+            menuOptions.emplace_back(std::make_unique<ResumeOption>());
+            if (!GlobalVariables::GetIsWatchingReplay())
+                menuOptions.emplace_back(std::make_unique<RestartOption>());
         } else {
-            menuOptions.erase(menuOptions.begin()+3, menuOptions.begin()+4);
+            menuOptions.emplace_back(std::make_unique<StartOption>());
         }
+        menuOptions.emplace_back(std::make_unique<ReplayOption>());
+        if (GlobalVariables::GetIsWatchingReplay()) {
+            menuOptions.emplace_back(std::make_unique<EndReplayOption>());
+        }
+        else {
+            if (GlobalVariables::GetIsInGame())
+                menuOptions.emplace_back(std::make_unique<SaveReplayOption>());
+        }
+        menuOptions.emplace_back(std::make_unique<ControlMenuEnterOption>());
+        menuOptions.emplace_back(std::make_unique<SoundVolumeOption>());
+        menuOptions.emplace_back(std::make_unique<ScreenFilterOption>());
+        menuOptions.emplace_back(std::make_unique<ScreenRotationOption>());
+        menuOptions.emplace_back(std::make_unique<QuitOption>());
     }
 };
 
