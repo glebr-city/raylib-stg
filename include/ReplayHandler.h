@@ -65,6 +65,11 @@ public:
         //std::cout << "First step without change: " << static_cast<int>(firstStepsWithoutChange) << std::endl;
         //if (false && firstStepsWithoutChange > 0)
         //    currentReplayData[0] = currentReplayData[0] - (1 << 7);
+
+        //First, write continues used.
+        auto continuesUsed = static_cast<unsigned char>(GlobalVariables::GetContinues());
+        std::cout << "Continues used: " << static_cast<int>(continuesUsed) << std::endl;
+        outf.write(reinterpret_cast<const std::ostream::char_type *>(&continuesUsed), sizeof(continuesUsed));
         for (uint16_t newData : currentReplayData)
         {
             outf.write(reinterpret_cast<const char*>(&newData), sizeof(newData));
@@ -80,7 +85,7 @@ public:
             currentReplayData.emplace_back(128);
             std::cout << "There are no replay files!" << std::endl;
         } else {
-            const auto tempReplayPath = replayFilePaths.at(_replayIndex);
+            const auto& tempReplayPath = replayFilePaths.at(_replayIndex);
             currentReplayPath = tempReplayPath;
             std::cout << "Replay path: " << tempReplayPath << std::endl;
 
@@ -93,6 +98,13 @@ public:
             }
             isReadingFromFile = true;
             std::cout << "File exists: " << tempReplayPath << std::endl;
+            //First, read continues used.
+            std::ifstream::char_type continuesUsed;
+            inf.read(&continuesUsed, sizeof(unsigned char));
+#if DEBUG_BUILD
+            std::cout << "Read continues used: " << static_cast<int>(static_cast<unsigned char>(continuesUsed)) << std::endl;
+#endif
+            GlobalVariables::SetContinuesReplay(static_cast<unsigned char>(continuesUsed));
             const size_t dataPointCount = std::filesystem::file_size(tempReplayPath) / sizeof(uint16_t);
             currentReplayData.resize(dataPointCount + 1);
             std::cout << "Replay data point count: " << dataPointCount << std::endl;
@@ -133,9 +145,9 @@ public:
         for (auto data: currentReplayData) {
             unsigned int input = (data) % 128;
             unsigned int length = (data >> 7);
-            std::cout << "Input: " <<
+            /*std::cout << "Input: " <<
                     "Left: " << (input & 1) << " Right: " << (input >> 1 & 1) << " Up: " << (input >> 2 & 1) <<
-                    " Length: " << length << std::endl;
+                    " Length: " << length << std::endl;*/
         }
     }
     static void RestartReplay() {

@@ -50,6 +50,7 @@ int GlobalVariables::deadPlayerStepsRemaining = 0;
 bool GlobalVariables::isWatchingReplay = false;
 bool GlobalVariables::isInGame = false;
 uint8_t GlobalVariables::continuesUsed = 0;
+uint8_t GlobalVariables::continuesUsedReplay = 0;
 uint8_t GlobalVariables::currentReplayInputs = 0;
 const std::array<PhaseRef, PHASE_COUNT> GlobalVariables::phases = {{
     {[]() -> PhaseHelper* { return new DiagonalTankPhase1(); }},

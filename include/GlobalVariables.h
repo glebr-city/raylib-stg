@@ -35,6 +35,7 @@ protected:
     static int currentStageIndex;
     static int currentPhaseIndex; //Within the current stage!
     static uint8_t continuesUsed;
+    static uint8_t continuesUsedReplay;
     static int deadPlayerStepsRemaining;
     static constexpr int maxDeadPlayerStepsRemaining = 120;
     static bool isWatchingReplay;
@@ -282,6 +283,14 @@ public:
     static void ResetContinues()
     {
         continuesUsed = 0;
+    }
+
+    static int GetContinuesReplay() {
+        return continuesUsedReplay;
+    }
+
+    static void SetContinuesReplay(const uint8_t _continues) {
+        continuesUsedReplay = _continues;
     }
 
     static int GetDeadPlayerStepsRemaining()
