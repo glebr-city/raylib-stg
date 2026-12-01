@@ -140,7 +140,7 @@ public:
                 continueCountText = std::to_string(continuesUsed) + "c";
             else
                 continueCountText = ">254c";
-            menuOptions.emplace_back(std::make_unique<ReplayFileOption>(i, GetScoreString(replayMetadata.GetScore()) + '\n' + continueCountText + " st" + std::to_string(replayMetadata.GetStage())));
+            menuOptions.emplace_back(std::make_unique<ReplayFileOption>(i, GetScoreString(replayMetadata.GetScore()) + '\n' + continueCountText + " st" + std::to_string(replayMetadata.GetStage() + 1)));
             i++;
         }
     }
