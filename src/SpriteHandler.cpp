@@ -30,6 +30,7 @@ void SpriteHandler::AdvanceAnimation() {
 
 void SpriteHandler::DrawSprites() //Draws queued sprites!
 {
+    ClearBackground(BLACK);
     //First, we draw the background.
     const MyStaticSprite* backgroundSprite = getStaticSprite(BackgroundHandler::GetBackgroundSprite());
     const Vector2 currentBackgroundPosition = BackgroundHandler::GetBackgroundPosition();

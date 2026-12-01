@@ -11,6 +11,7 @@ Vector2 BackgroundHandler::currentScrollVector = {}; //Scrolling for the backgro
 Vector2 BackgroundHandler::currentBackgroundPosition = {};
 
 const std::array<BackgroundRef, BACKGROUND_COUNT> BackgroundHandler::backgrounds = {{
+    {[]() -> Background* { return new Background(); }},
     {[]() -> Background* { return new Stage1Background(); }},
 {[]() -> Background* { return new Stage2Background(); }},
 {[]() -> Background* { return new Stage3Background(); }},

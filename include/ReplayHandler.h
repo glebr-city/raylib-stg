@@ -45,8 +45,7 @@ public:
         std::stringstream ss;
         ss << "./userdata/replays/" << dateTimeChar << ".sceshreplay";
         currentReplayPath = ss.str();
-        std::ifstream nameTestFile{currentReplayPath};
-        if (nameTestFile)
+        if (std::ifstream nameTestFile{currentReplayPath})
             for (uint32_t i = 0; i < UINT32_MAX; i++)
             {
                 nameTestFile.close();
@@ -261,7 +260,7 @@ public:
     {
         // This structure would distinguish a file from a
         // directory
-        struct stat sb;
+        struct stat sb{};
         std::vector<std::string> returnVector{};
         // Looping until all the items of the directory are
         // exhausted
@@ -278,7 +277,6 @@ public:
             {
                 if (outfilename_str.substr(outfilename_str.length() - 12) != ".sceshreplay")
                     continue;
-                std ::cout << path << std::endl;
                 returnVector.emplace_back(outfilename_str);
             }
         }

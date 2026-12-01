@@ -393,7 +393,6 @@ public:
     bool PressOK() override
     {
         GameHandler::EndReplay(false);
-        GameHandler::EndGame(false);
         return true;
     };
     MENUS GetDesiredMenu() override

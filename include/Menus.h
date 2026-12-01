@@ -396,17 +396,20 @@ public:
 
     }
     void OpenMenu() override {
+        selectedOption = 0;
         menuOptions.clear();
-        if (!hasSavedReplay && !GlobalVariables::GetIsWatchingReplay())
+        if (GlobalVariables::GetIsWatchingReplay())
+            hasSavedReplay = true;
+        if (!hasSavedReplay)
             menuOptions.emplace_back(std::make_unique<SaveReplayOptionResultScreen>());
         menuOptions.emplace_back(std::make_unique<EndRunOption>());
     }
     bool HandleMenu() override {
         std::stringstream ss;
         if (GlobalVariables::GetIsArcade())
-            ss << "practice mode";
-        else
             ss << "arcade mode";
+        else
+            ss << "practice mode";
         ss << '\n' << GetScoreString(ScoreHandler::GetScore()) << '\n';
         const auto endingReached = GlobalVariables::GetEndingReached();
         std::string stageReachedText;
@@ -427,6 +430,8 @@ public:
             else
                 continueCountText = "no continues!";
         }
+        else if (continuesUsed == 1)
+            continueCountText = "1 continue";
         else if (continuesUsed < 255)
             continueCountText = std::to_string(continuesUsed) + " continues";
         else
@@ -462,7 +467,10 @@ public:
         {
             menuOptions.at(selectedOption)->PressOK();
             desiredMenu = menuOptions.at(selectedOption)->GetDesiredMenu();
-            hasSavedReplay = true;
+            if (desiredMenu != MENU_MAIN)
+                hasSavedReplay = true;
+            else
+                hasSavedReplay = false;
             return false;
         }
 

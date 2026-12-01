@@ -13,7 +13,8 @@
 #include "SpriteHandler.h"
 
 typedef enum {
-    BACKGROUND_STAGE_1 = 0,
+    BACKGROUND_BLANK = 0,
+    BACKGROUND_STAGE_1,
     BACKGROUND_STAGE_2,
     BACKGROUND_STAGE_3,
 
@@ -28,7 +29,7 @@ protected:
     const LAYERS layer = LAYER_ENEMY;
     const float scrollSpeedFactor; //How quickly does the background element move? Parallax scrolling!
 
-    explicit BackgroundElementBase(const Vector2 _pos, const LAYERS _layer = LAYER_BACKGROUND, const float _scrollSpeedFactor = 1.0f) : stepsElapsed(0), layer(_layer), scrollSpeedFactor(_scrollSpeedFactor)
+    explicit BackgroundElementBase(const Vector2 _pos = {}, const LAYERS _layer = LAYER_BACKGROUND, const float _scrollSpeedFactor = 1.0f) : stepsElapsed(0), layer(_layer), scrollSpeedFactor(_scrollSpeedFactor)
     {
         position = _pos;
     }
@@ -130,6 +131,9 @@ class StaticBackgroundElement : public BackgroundElementBase
 {
 protected:
     const STATIC_SPRITES sprite;
+public:
+    StaticBackgroundElement(const STATIC_SPRITES _sprite, const Vector2 _pos = {}, const LAYERS _layer = LAYER_BACKGROUND, const float _scrollSpeedFactor = 1.0f)
+    : BackgroundElementBase(_pos, _layer, _scrollSpeedFactor), sprite{_sprite} {};
 };
 
 class Background : public StepThinker
@@ -137,11 +141,10 @@ class Background : public StepThinker
     const STATIC_SPRITES backgroundSprite;
     const std::vector<BackgroundElementBase*> backgroundElements;
 public:
-    Background(const STATIC_SPRITES _backgroundSprite = DIAGONAL_TANK_BACKGROUND, std::vector<BackgroundElementBase*> _backgroundElements = {}) : backgroundSprite(_backgroundSprite), backgroundElements(std::move(_backgroundElements))
+    Background(const STATIC_SPRITES _backgroundSprite = DEFAULT_BACKGROUND, std::vector<BackgroundElementBase*> _backgroundElements = {}) : backgroundSprite(_backgroundSprite), backgroundElements(std::move(_backgroundElements))
     {};
 
-    void Scroll(const Vector2 scrollVector)
-    {
+    void Scroll(const Vector2 scrollVector) const {
         for (auto &element : backgroundElements)
         {
             element->Scroll(scrollVector);
@@ -153,8 +156,7 @@ public:
         return backgroundSprite;
     }
 
-    void DoPreStep()
-    {
+    void DoPreStep() const {
         for (auto &element : backgroundElements)
         {
             element->DoPreStep();

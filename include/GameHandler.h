@@ -156,13 +156,16 @@ public:
 
     static void EndGame(const bool showResults = true) {
         GlobalVariables::SetIsInGame(false);
-        GlobalVariables::SetIsWatchingReplay(false);
+        BackgroundHandler::SetBackground(BACKGROUND_BLANK);
         SpriteHandler::ClearQueues();
         SpriteHandler::DrawSprites();
         GlobalVariables::SetCurrentStage(0);
         CurrentMainLoopHolder::SetMainLoop(PAUSED_MAIN_LOOP);
-        if (showResults)
+        if (showResults) {
             GlobalVariables::SwitchMenu(MENU_RESULT_SCREEN);
+        } else {
+            GlobalVariables::SetIsWatchingReplay(false);
+        }
     }
 
     static void EndReplay(const bool showResults = false) {
@@ -171,6 +174,7 @@ public:
         RestartGame();
         PauseHandler::SetPause(true);
         SpriteHandler::ClearQueues();
+        GlobalVariables::SetIsWatchingReplay(false);
         EndGame(showResults);
     }
 };

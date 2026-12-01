@@ -6,8 +6,10 @@
 #define RAYLIB_STG_OTHERBACKGROUNDS_H
 #include "Background.h"
 
-class Stage1Background : public Background
-{};
+class Stage1Background : public Background {
+    public:
+    Stage1Background() : Background(DIAGONAL_TANK_BACKGROUND) {}
+};
 class Stage2Background : public Background
 {
     public:

@@ -365,9 +365,9 @@ public:
         }
         if (GlobalVariables::GetIsWatchingReplay())
         {
-            if (GlobalVariables::GetContinuesReplay() <= GlobalVariables::GetContinues())
+            if (GlobalVariables::GetContinuesReplay() < 255 &&  GlobalVariables::GetContinuesReplay() <= GlobalVariables::GetContinues())
             {
-                GameHandler::EndReplay(true);
+                GameHandler::EndGame(true);
                 return;
             }
         }
