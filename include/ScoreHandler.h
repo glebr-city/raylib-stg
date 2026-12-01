@@ -7,18 +7,15 @@
 #include <cstdint>
 #include <string>
 
+#include "ScoreString.h"
+
 class ScoreHandler {
   private:
   static std::string scoreStr;
   static uint32_t currentScore;
   static float currentMultiplier;
   static void setString() {
-    scoreStr = std::to_string(currentScore);
-    if (scoreStr.length() > 3) {
-      for (long i = static_cast<long>(scoreStr.length()) - 3; i > 0; i -= 3) {
-        scoreStr.insert(i, ".");
-      }
-    }
+    scoreStr = GetScoreString(currentScore);
   }
   public:
   static void resetScore() {
@@ -26,7 +23,7 @@ class ScoreHandler {
     currentScore = 0;
     setString();
   }
-  static std::string getString() {
+  static std::string GetString() {
     return scoreStr;
   }
   static void setMultiplier(const float _multiplier) {
@@ -37,10 +34,16 @@ class ScoreHandler {
     return currentMultiplier;
   }
 
-  static void addScore(const unsigned int score, const bool useMultiplier = true) {
+  static void AddScore(const unsigned int score, const bool useMultiplier = true) {
     currentScore += useMultiplier ? static_cast<unsigned long>(currentMultiplier) * static_cast<unsigned long>(score) : static_cast<unsigned long>(score);
     setString();
   }
+
+  static uint32_t GetScore()
+  {
+    return currentScore;
+  }
+
 
 
 };

@@ -14,6 +14,7 @@
 
 #include "GlobalVariables.h"
 #include "InputHandler.h"
+#include "ReplayMetadata.h"
 
 class ReplayHandler
 {
@@ -70,6 +71,14 @@ public:
         auto continuesUsed = static_cast<unsigned char>(GlobalVariables::GetContinues());
         std::cout << "Continues used: " << static_cast<int>(continuesUsed) << std::endl;
         outf.write(reinterpret_cast<const std::ostream::char_type *>(&continuesUsed), sizeof(continuesUsed));
+        //Then, write the stage reached.
+        auto stageReached = static_cast<uint8_t>(GlobalVariables::GetCurrentStageIndex());
+        std::cout << "Stage reached: " << static_cast<int>(stageReached) << std::endl;
+        outf.write(reinterpret_cast<const std::ostream::char_type *>(&stageReached), sizeof(uint8_t));
+        //Finally, write the score.
+        auto score = ScoreHandler::GetScore();
+        std::cout << "Score: " << static_cast<int>(score) << std::endl;
+        outf.write(reinterpret_cast<const std::ostream::char_type *>(&score), sizeof(uint32_t));
         for (uint16_t newData : currentReplayData)
         {
             outf.write(reinterpret_cast<const char*>(&newData), sizeof(newData));
@@ -78,71 +87,111 @@ public:
 
         outf.close();
     }
-    static void ReadFromFile(const uint16_t _replayIndex) {
+
+    static bool DoesReplayExist(const uint16_t _replayIndex)
+    {
+        if (replayFilePaths.empty())
+        {
+            std::cout << "There are no replay files!" << std::endl;
+            return false;
+        }
+        const auto& tempReplayPath = replayFilePaths.at(_replayIndex);
+        std::cout << "Replay path: " << tempReplayPath << std::endl;
+        std::ifstream inf{tempReplayPath};
+        if (inf.fail())
+        {
+            inf.close();
+            std::cerr << "Replay file could not be opened!" << std::endl;
+            return false;
+        }
+        std::cout << "File exists: " << tempReplayPath << std::endl;
+        inf.close();
+        return true;
+    }
+
+    static ReplayMetadata ReadReplayMetadata(const uint16_t _replayIndex)
+    {
+        if (!DoesReplayExist(_replayIndex))
+            return {{}, {}, {}};
+        std::ifstream inf{replayFilePaths.at(_replayIndex)};
+        return ReadReplayMetadata(&inf);
+    }
+
+
+    static ReplayMetadata ReadReplayMetadata(std::ifstream* inf)
+    {
+        //First, read continues used.
+        std::ifstream::char_type continuesUsed;
+        inf->read(&continuesUsed, sizeof(unsigned char));
+        //Next, read stage reached.
+        std::ifstream::char_type stageReached;
+        inf->read(&stageReached, sizeof(uint8_t));
+        //Finally, read score.
+        uint32_t score;
+        inf->read(reinterpret_cast<std::istream::char_type*>(&score), sizeof(uint32_t));
+        std::cout << "Read metadata! " << "C: " << static_cast<int>(continuesUsed) << " ST: " << static_cast<int>(stageReached) << std::endl;
+        return ReplayMetadata{continuesUsed, stageReached, score};
+    }
+
+
+    static void ReadFromFile(const uint16_t _replayIndex)
+    {
         currentReplayDatumIndex = 0;
         currentReplayData.clear();
-        if (replayFilePaths.empty()) {
+        if (!DoesReplayExist(_replayIndex))
+        {
             currentReplayData.emplace_back(128);
-            std::cout << "There are no replay files!" << std::endl;
-        } else {
-            const auto& tempReplayPath = replayFilePaths.at(_replayIndex);
-            currentReplayPath = tempReplayPath;
-            std::cout << "Replay path: " << tempReplayPath << std::endl;
-
-            std::ifstream inf{tempReplayPath};
-            if (inf.fail()) {
-                inf.close();
-                currentReplayData.emplace_back(128);
-                std::cerr << "Replay file could not be opened!" << std::endl;
-                return;
-            }
-            isReadingFromFile = true;
-            std::cout << "File exists: " << tempReplayPath << std::endl;
-            //First, read continues used.
-            std::ifstream::char_type continuesUsed;
-            inf.read(&continuesUsed, sizeof(unsigned char));
-#if DEBUG_BUILD
-            std::cout << "Read continues used: " << static_cast<int>(static_cast<unsigned char>(continuesUsed)) << std::endl;
-#endif
-            GlobalVariables::SetContinuesReplay(static_cast<unsigned char>(continuesUsed));
-            const size_t dataPointCount = std::filesystem::file_size(tempReplayPath) / sizeof(uint16_t);
-            currentReplayData.resize(dataPointCount + 1);
-            std::cout << "Replay data point count: " << dataPointCount << std::endl;
-            uint16_t readData = 0;
-            std::string strInput{};
-            size_t i = 0;
-            while (true) {
-                if (inf.eof())
-                    break;
-                std::ifstream::char_type thing;
-                inf.read(&thing, 1);
-                if (inf.eof())
-                    break;
-                auto low = static_cast<uint8_t>(thing);
-                inf.read(&thing, 1);
-                if (inf.eof())
-                    break;
-                auto high = static_cast<uint8_t>(thing);
-
-                readData = (low) | (high << 8);
-                //readData = low * 2 + high;
-                //uint8_t low = inf.read(reinterpret_cast<std::istream::char_type *>(&low), 1).get();
-                //uint8_t high = inf.read(reinterpret_cast<std::istream::char_type *>(&low), 1).get();
-                //readData = low | (high << 8);
-                //readData = inf.read(reinterpret_cast<char*>(&readData), sizeof(readData)).get();
-                if (inf.eof())
-                    break;
-                currentReplayData[i] = readData;
-                i++;
-            }
-            inf.close();
+            return;
         }
+        currentReplayPath = replayFilePaths.at(_replayIndex);
+        std::ifstream inf{currentReplayPath};
+        isReadingFromFile = true;
+        auto replayMetadata = ReadReplayMetadata(&inf);
+
+#if DEBUG_BUILD
+        std::cout << "Read continues used: " << static_cast<int>(static_cast<unsigned char>(continuesUsed)) <<
+            std::endl;
+#endif
+        GlobalVariables::SetContinuesReplay((replayMetadata.GetContinuesUsed()));
+        const size_t dataPointCount = std::filesystem::file_size(currentReplayPath) / sizeof(uint16_t);
+        currentReplayData.resize(dataPointCount + 1);
+        std::cout << "Replay data point count: " << dataPointCount << std::endl;
+        uint16_t readData = 0;
+        std::string strInput{};
+        size_t i = 0;
+        while (true)
+        {
+            if (inf.eof())
+                break;
+            std::ifstream::char_type thing;
+            inf.read(&thing, 1);
+            if (inf.eof())
+                break;
+            auto low = static_cast<uint8_t>(thing);
+            inf.read(&thing, 1);
+            if (inf.eof())
+                break;
+            auto high = static_cast<uint8_t>(thing);
+
+            readData = (low) | (high << 8);
+            //readData = low * 2 + high;
+            //uint8_t low = inf.read(reinterpret_cast<std::istream::char_type *>(&low), 1).get();
+            //uint8_t high = inf.read(reinterpret_cast<std::istream::char_type *>(&low), 1).get();
+            //readData = low | (high << 8);
+            //readData = inf.read(reinterpret_cast<char*>(&readData), sizeof(readData)).get();
+            if (inf.eof())
+                break;
+            currentReplayData[i] = readData;
+            i++;
+        }
+        inf.close();
         readStep();
         std::cout << "Current replay data size: " << currentReplayData.size() << std::endl;
         //while (std::get())
         //  std::cout << strInput << '\n';
         currentReplayData.emplace_back(128);
-        for (auto data: currentReplayData) {
+        for (auto data : currentReplayData)
+        {
             unsigned int input = (data) % 128;
             unsigned int length = (data >> 7);
             /*std::cout << "Input: " <<

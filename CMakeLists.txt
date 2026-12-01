@@ -151,6 +151,8 @@ add_executable(raylib_stg src/main.cpp
         src/rini.cpp
         include/GameInput.h
         include/GameInput.h
+        include/ReplayMetadata.h
+        include/ScoreString.h
 )
 
 target_sources(raylib_stg
@@ -161,7 +163,8 @@ target_sources(raylib_stg
 
 
 
-add_library(raylib STATIC IMPORTED)
+add_library(raylib STATIC IMPORTED
+        include/ReplayMetadata.h)
 set_target_properties(raylib PROPERTIES
         IMPORTED_LOCATION ${CMAKE_SOURCE_DIR}/lib/libraylib.a
         INTERFACE_INCLUDE_DIRECTORIES ${CMAKE_SOURCE_DIR}/include

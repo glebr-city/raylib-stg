@@ -55,7 +55,7 @@ public:
         {
             cancelBullets();
             killBoss();
-            ScoreHandler::addScore(100000, false);
+            ScoreHandler::AddScore(100000, false);
             isWaiting = true;
             return true;
         }

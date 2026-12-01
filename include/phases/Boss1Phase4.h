@@ -61,7 +61,7 @@ public:
             SoundHandler::PlaySound(EXPLOSION_1);
             cancelBullets();
             killBoss();
-            ScoreHandler::addScore(10000, false);
+            ScoreHandler::AddScore(10000, false);
             isWaiting = true;
             return true;
         }

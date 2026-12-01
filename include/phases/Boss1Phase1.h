@@ -84,7 +84,7 @@ public:
         {
             SoundHandler::PlaySound(EXPLOSION_1);
             cancelBullets();
-            ScoreHandler::addScore(10000, false);
+            ScoreHandler::AddScore(10000, false);
             GameHandler::NextPhase();
             return false;
         }

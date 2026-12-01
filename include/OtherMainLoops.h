@@ -363,7 +363,15 @@ public:
         if (InputHandler::CheckInputsPressedMenu(INPUT_RESTART)) {
             GameHandler::RestartGame();
         }
-        if (InputHandler::CheckInputsPressedMenu(INPUT_FIRE))
+        if (GlobalVariables::GetIsWatchingReplay())
+        {
+            if (GlobalVariables::GetContinuesReplay() <= GlobalVariables::GetContinues())
+            {
+                GameHandler::EndReplay();
+                return;
+            }
+        }
+        if (GlobalVariables::GetIsWatchingReplay() || InputHandler::CheckInputsPressedMenu(INPUT_FIRE))
         {
             ScoreHandler::resetScore();
             LifeHandler::resetLives();

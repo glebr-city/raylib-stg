@@ -130,7 +130,17 @@ public:
             return;
         uint16_t i = 0;
         for (auto replayFilePath : *replayFilePaths) {
-            menuOptions.emplace_back(std::make_unique<ReplayFileOption>(i, "replay" + std::to_string(i)));
+            auto replayMetadata = ReplayHandler::ReadReplayMetadata(i);
+            //menuOptions.emplace_back(std::make_unique<ReplayFileOption>(i, "c:" + std::to_string(static_cast<int>(replayMetadata.GetContinuesUsed())) + " st:" + std::to_string(static_cast<int>(replayMetadata.GetStage())) + " score:" + std::to_string((replayMetadata.GetScore()))));
+            std::string continueCountText;
+            auto continuesUsed = replayMetadata.GetContinuesUsed();
+            if (continuesUsed == 0)
+                continueCountText = "0c!";
+            else if (continuesUsed < 255)
+                continueCountText = std::to_string(continuesUsed) + "c";
+            else
+                continueCountText = ">254c";
+            menuOptions.emplace_back(std::make_unique<ReplayFileOption>(i, GetScoreString(replayMetadata.GetScore()) + '\n' + continueCountText + " st" + std::to_string(replayMetadata.GetStage())));
             i++;
         }
     }
@@ -142,9 +152,9 @@ public:
         for (int i = 0; i < menuOptions.size(); i++)
         {
             if (i == selectedOption)
-                DrawText(menuOptions.at(i)->GetText().c_str(), 0, 10 + i*10, 10, WHITE);
+                DrawText(menuOptions.at(i)->GetText().c_str(), 0, 10 + i*25 - selectedOption*25, 10, WHITE);
             else
-                DrawText(menuOptions.at(i)->GetText().c_str(), 0, 10 + i*10, 10, {255, 255, 255, 100});
+                DrawText(menuOptions.at(i)->GetText().c_str(), 0, 10 + i*25 - selectedOption*25, 10, {255, 255, 255, 100});
         }
         if (InputHandler::CheckInputsPressedMenu(INPUT_DOWN))
         {

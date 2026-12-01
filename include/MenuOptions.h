@@ -4,6 +4,7 @@
 
 #ifndef RAYLIB_STG_MENUOPTIONS_H
 #define RAYLIB_STG_MENUOPTIONS_H
+#include <MenuList.h>
 #include "PauseHandler.h"
 #include "GameHandler.h"
 #include "KeyNameDictionary.h"

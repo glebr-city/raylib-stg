@@ -128,7 +128,7 @@ public:
     }
 
     void die() const {
-        ScoreHandler::addScore(scoreValue);
+        ScoreHandler::AddScore(scoreValue);
         GlobalVariables::GetCurrentPhase()->enemyKilled(id);
         EphemeraHandler::Spawn(position, deathInfo.t, deathInfo.l);
     }

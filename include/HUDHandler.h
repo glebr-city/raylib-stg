@@ -64,7 +64,7 @@ public:
                 handleBossHealthBar(true);
 
             }
-        const std::string scoreStr = ScoreHandler::getString();
+        const std::string scoreStr = ScoreHandler::GetString();
         const float currentMultiplier = ScoreHandler::getMultiplier();
         //SpriteHandler::QueueText({scoreStr, Vector2{0, static_cast<float>(yOffset)}, 0, scoreColour});
         DrawText(scoreStr.c_str(), 0, static_cast<float>(yOffset), 0, scoreColour);

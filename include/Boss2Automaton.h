@@ -397,7 +397,7 @@ public:
                         return false;
                     }
                     SoundHandler::PlaySound(EXPLOSION_2);
-                    ScoreHandler::addScore(3000, true);
+                    ScoreHandler::AddScore(3000, true);
                     isDisabled = true;
                 }
             }

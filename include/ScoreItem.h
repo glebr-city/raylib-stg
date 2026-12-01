@@ -54,7 +54,7 @@ protected:
         }
         const float distanceSQ = Vector2DistanceSqr(position, playerFinalPos);
         if (distanceSQ < speed * speed) {
-            ScoreHandler::addScore(std::max(10, value * scoreItemMultiplier), false);
+            ScoreHandler::AddScore(std::max(10, value * scoreItemMultiplier), false);
             return false;
         }
         position += Vector2Normalize(Vector2Subtract(playerFinalPos, position)) * speed;

@@ -49,7 +49,7 @@ public:
         if (*bossHealth <= 0)
         {
             cancelBullets();
-            ScoreHandler::addScore(10000, false);
+            ScoreHandler::AddScore(10000, false);
             isWaiting = true;
             return true;
         }

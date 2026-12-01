@@ -82,7 +82,7 @@ public:
             SpawnedEnemies::Clear();
             SpawnedEnemies::spawnEnemy(boss3);
             cancelBullets();
-            ScoreHandler::addScore(20000, false);
+            ScoreHandler::AddScore(20000, false);
             GameHandler::NextPhase();
             return false;
         }
