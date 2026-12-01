@@ -162,16 +162,16 @@ public:
         GlobalVariables::SetCurrentStage(0);
         CurrentMainLoopHolder::SetMainLoop(PAUSED_MAIN_LOOP);
         if (showResults)
-            GlobalVariables::SwitchMenu(MENU_CONTROLS);
+            GlobalVariables::SwitchMenu(MENU_RESULT_SCREEN);
     }
 
-    static void EndReplay() {
+    static void EndReplay(const bool showResults = false) {
         ReplayHandler::StopReadingFromFile();
         InputHandler::SetInputHandler(DEFAULT_INPUT_HANDLER);
         RestartGame();
         PauseHandler::SetPause(true);
         SpriteHandler::ClearQueues();
-        EndGame(false);
+        EndGame(showResults);
     }
 };
 #endif //RAYLIB_STG_GAMEHANDLER_H

@@ -18,6 +18,7 @@ class MenuHandler
 {
 private:
     static constexpr uint8_t OPTION_COUNT = 5;
+    static size_t lastSelectedMenu;
     static std::array<std::unique_ptr<Menu>, MENU_COUNT> menus;
 public:
 
@@ -29,6 +30,7 @@ public:
             std::make_unique<ControlMenu>(),
             std::make_unique<ControlMenuGamepad>(),
             std::make_unique<ControlDeviceSelectionMenu>(),
+            std::make_unique<ResultScreenMenu>(),
         };
 
         for (const auto &i : menus)
@@ -39,6 +41,8 @@ public:
 
     static void HandleMenus()
     {
+        if (GlobalVariables::GetSelectedMenu() != lastSelectedMenu)
+            SwitchMenu(static_cast<MENUS>(GlobalVariables::GetSelectedMenu()));
         if (!menus.at(GlobalVariables::GetSelectedMenu())->HandleMenu())
             SwitchMenu(menus.at(GlobalVariables::GetSelectedMenu())->GetDesiredMenu());
     }
@@ -53,6 +57,7 @@ public:
         /*if (_menu == selectedMenu)
             return;*/
         GlobalVariables::SwitchMenu(_menu);
+        lastSelectedMenu = GlobalVariables::GetSelectedMenu();
         OpenMenu();
         return;
     }

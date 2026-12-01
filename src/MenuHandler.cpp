@@ -8,3 +8,4 @@
 
 #include "MenuOptions.h"
 std::array<std::unique_ptr<Menu>, MENU_COUNT> MenuHandler::menus = {};
+size_t MenuHandler::lastSelectedMenu = 0;

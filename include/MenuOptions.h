@@ -62,7 +62,7 @@ public:
     RestartOption() : MenuOption("restart"){};
     bool PressOK() override
     {
-        GameHandler::RestartGame(2, 3);
+        GameHandler::RestartGame(GlobalVariables::GetLastStartingStageIndex(), GlobalVariables::GetLastStartingPhaseIndex());
         return false;
     }
 };
@@ -386,6 +386,23 @@ public:
         return MENU_MAIN;
     }
 };
+
+class EndRunOption : public MenuOption {
+public:
+    EndRunOption() : MenuOption("end run"){}
+    bool PressOK() override
+    {
+        GameHandler::EndReplay(false);
+        GameHandler::EndGame(false);
+        return true;
+    };
+    MENUS GetDesiredMenu() override
+    {
+        return MENU_MAIN;
+    }
+};
+
+
 class SaveReplayOption : public MenuOption {
 public:
     SaveReplayOption() : MenuOption("save replay"){}
@@ -397,6 +414,14 @@ public:
     MENUS GetDesiredMenu() override
     {
         return MENU_MAIN;
+    }
+};
+
+class SaveReplayOptionResultScreen : public SaveReplayOption {
+public:
+    MENUS GetDesiredMenu() override
+    {
+        return MENU_RESULT_SCREEN;
     }
 };
 

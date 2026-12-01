@@ -367,7 +367,7 @@ public:
         {
             if (GlobalVariables::GetContinuesReplay() <= GlobalVariables::GetContinues())
             {
-                GameHandler::EndReplay();
+                GameHandler::EndReplay(true);
                 return;
             }
         }

@@ -387,4 +387,87 @@ class ControlMenuGamepad : public ControlMenu
         }
     }
 };
+
+class ResultScreenMenu : public Menu {
+private:
+    bool hasSavedReplay = false; //In actuality, pressing "OK" at all sets this to "true"!
+public:
+    void InitMenu() override {
+
+    }
+    void OpenMenu() override {
+        menuOptions.clear();
+        if (!hasSavedReplay && !GlobalVariables::GetIsWatchingReplay())
+            menuOptions.emplace_back(std::make_unique<SaveReplayOptionResultScreen>());
+        menuOptions.emplace_back(std::make_unique<EndRunOption>());
+    }
+    bool HandleMenu() override {
+        std::stringstream ss;
+        if (GlobalVariables::GetIsArcade())
+            ss << "practice mode";
+        else
+            ss << "arcade mode";
+        ss << '\n' << GetScoreString(ScoreHandler::GetScore()) << '\n';
+        const auto endingReached = GlobalVariables::GetEndingReached();
+        std::string stageReachedText;
+        std::string congratulationText;
+        if (endingReached > 0) {
+            congratulationText = "congratulations!";
+            stageReachedText = "reached ending " + std::to_string(endingReached);
+        }
+        else {
+            congratulationText = "    game over";
+            stageReachedText = "reached stage " + std::to_string(GlobalVariables::GetCurrentStageIndex() + 1);
+        }
+        std::string continueCountText;
+        const auto continuesUsed = GlobalVariables::GetContinues();
+        if (continuesUsed == 0) {
+            if (endingReached == 0)
+                continueCountText = "no continues";
+            else
+                continueCountText = "no continues!";
+        }
+        else if (continuesUsed < 255)
+            continueCountText = std::to_string(continuesUsed) + " continues";
+        else
+            continueCountText = ">254 continues";
+        ss << '\n' << continueCountText << '\n' << stageReachedText;
+        DrawText(congratulationText.c_str(), 19, 0, 10, GRAY);
+        DrawText(ss.str().c_str(), 0, 30, 10, WHITE);
+        if (hasSavedReplay)
+            DrawText("replay saved", 24, 170, 10, GRAY);
+
+
+        DrawRectangle(0, 0, gameWidth, gameHeight, {30, 30, 30, 100});
+
+        for (int i = 0; i < menuOptions.size(); i++)
+        {
+            if (i == selectedOption)
+                DrawText(menuOptions.at(i)->GetText().c_str(), 0, 100 + i*15, 10, WHITE);
+            else
+                DrawText(menuOptions.at(i)->GetText().c_str(), 0, 100 + i*15, 10, {255, 255, 255, 100});
+        }
+        if (InputHandler::CheckInputsPressedMenu(INPUT_DOWN))
+        {
+            SoundHandler::PlaySound(THUMP_1);
+            if (selectedOption++ >= menuOptions.size() - 1)
+                selectedOption = 0;
+        }
+        if (InputHandler::CheckInputsPressedMenu(INPUT_UP)) {
+            SoundHandler::PlaySound(THUMP_1);
+            if (selectedOption-- == 0)
+                selectedOption = menuOptions.size() - 1;
+        }
+        if (InputHandler::CheckInputsPressedMenu(INPUT_FIRE))
+        {
+            menuOptions.at(selectedOption)->PressOK();
+            desiredMenu = menuOptions.at(selectedOption)->GetDesiredMenu();
+            hasSavedReplay = true;
+            return false;
+        }
+
+
+        return true;
+    }
+};
 #endif //RAYLIB_STG_MENUS_H
