@@ -62,7 +62,7 @@ public:
     RestartOption() : MenuOption("restart"){};
     bool PressOK() override
     {
-        GameHandler::RestartGame();
+        GameHandler::RestartGame(2, 3);
         return false;
     }
 };
@@ -408,7 +408,8 @@ public:
     ReplayFileOption(const uint16_t _index, const std::string &text) : MenuOption(text), index(_index) {};
     bool PressOK() override
     {
-        GameHandler::RestartGame();
+        auto replayMetadata = ReplayHandler::ReadReplayMetadata(index);
+        GameHandler::RestartGame(replayMetadata.GetStartingStage(), replayMetadata.GetStartingPhase());
         InputHandler::SetInputHandler(REPLAY_INPUT_HANDLER);
         GlobalVariables::SetIsWatchingReplay(true);
         ReplayHandler::ReadFromFile(index);

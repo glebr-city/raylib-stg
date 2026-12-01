@@ -9,6 +9,7 @@
 #include <cstdint>
 #include <memory>
 
+#include "MenuList.h"
 #include "PhaseHelper.h"
 #include "raylib.h"
 #include "Stage.h"
@@ -34,12 +35,18 @@ protected:
     static std::unique_ptr<PhaseHelper> currentPhase;
     static int currentStageIndex;
     static int currentPhaseIndex; //Within the current stage!
+    static uint8_t lastStartingStageIndex;
+    static uint8_t lastStartingPhaseIndex;
+
     static uint8_t continuesUsed;
     static uint8_t continuesUsedReplay;
+    static uint8_t endingReached;
     static int deadPlayerStepsRemaining;
     static constexpr int maxDeadPlayerStepsRemaining = 120;
     static bool isWatchingReplay;
     static bool isInGame;
+    static bool isArcade;
+    static size_t selectedMenu;
 
     static uint8_t currentReplayInputs;
 
@@ -74,6 +81,7 @@ public:
         setCurrentPhase(stages.at(currentStageIndex)->GetPhase(static_cast<int>(i)));
     }
 
+
     static void NextPhase()
     {
         currentPhaseIndex++;
@@ -87,6 +95,13 @@ public:
     static int GetCurrentPhaseIndex()
     {
         return currentPhaseIndex;
+    }
+
+    static void SetLastStartingPhaseIndex(const uint8_t _desiredPhaseIndex) {
+        lastStartingPhaseIndex = _desiredPhaseIndex;
+    }
+    static uint8_t GetLastStartingPhaseIndex() {
+        return lastStartingPhaseIndex;
     }
 
     static void DestroyCurrentPhase()
@@ -103,6 +118,13 @@ public:
     static int GetCurrentStageIndex()
     {
         return currentStageIndex;
+    }
+
+    static void SetLastStartingStageIndex(const uint8_t _desiredStageIndex) {
+        lastStartingStageIndex = _desiredStageIndex;
+    }
+    static uint8_t GetLastStartingStageIndex() {
+        return lastStartingStageIndex;
     }
 
     static std::shared_ptr<Stage> GetCurrentStage() {
@@ -193,8 +215,8 @@ public:
         int screenWidth = GetScreenWidth();
         int screenHeight = GetScreenHeight();
         float aspectRatio = static_cast<float>(screenHeight) / static_cast<float>(screenWidth);
-        int screenRotation = GetScreenRotation();
-        if (screenRotation == 1 || screenRotation == 3)
+        int _screenRotation = GetScreenRotation();
+        if (_screenRotation == 1 || _screenRotation == 3)
         {
             aspectRatio = 1.0f / aspectRatio;
             SetWindowMinSize(gameHeight, gameWidth);
@@ -211,12 +233,12 @@ public:
             }
         }
         if (aspectRatio < 1.5f) {
-            if (screenRotation == 0 || screenRotation == 2)
+            if (_screenRotation == 0 || _screenRotation == 2)
                 zoomFactor = std::fmaxf(1.0f, floor(screenHeight / gameHeight / 2) * 2);
             else
                 zoomFactor = std::fmaxf(1.0f, floor(screenWidth / gameHeight / 2) * 2);
         } else {
-            if (screenRotation == 0 || screenRotation == 2)
+            if (_screenRotation == 0 || _screenRotation == 2)
                 zoomFactor = std::fmaxf(1.0f, floor(screenWidth / gameWidth / 2) * 2);
             else
                 zoomFactor = std::fmaxf(1.0f, floor(screenHeight / gameWidth / 2) * 2);
@@ -285,6 +307,14 @@ public:
         continuesUsed = 0;
     }
 
+    static uint8_t GetEndingReached() {
+        return endingReached;
+    }
+
+    static void SetEndingReached(const uint8_t _endingReached = 0) {
+        endingReached = std::min(_endingReached, static_cast<uint8_t>(3));
+    }
+
     static int GetContinuesReplay() {
         return continuesUsedReplay;
     }
@@ -331,6 +361,24 @@ public:
     }
     static void SetIsInGame(const bool _isInGame) {
         isInGame = _isInGame;
+    }
+    static void SetIsArcade(const bool _isArcade) {
+        isArcade = _isArcade;
+    }
+    static bool GetIsArcade() {
+        return isArcade;
+    }
+
+    static size_t GetSelectedMenu() {
+        return selectedMenu;
+    }
+
+    static void SwitchMenu(const MENUS _menu)
+    {
+        /*if (_menu == selectedMenu)
+            return;*/
+        selectedMenu = _menu;
+        return;
     }
 
 #if DEBUG_BUILD

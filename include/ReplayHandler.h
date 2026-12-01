@@ -71,10 +71,24 @@ public:
         auto continuesUsed = static_cast<unsigned char>(GlobalVariables::GetContinues());
         std::cout << "Continues used: " << static_cast<int>(continuesUsed) << std::endl;
         outf.write(reinterpret_cast<const std::ostream::char_type *>(&continuesUsed), sizeof(continuesUsed));
-        //Then, write the stage reached.
-        auto stageReached = static_cast<uint8_t>(GlobalVariables::GetCurrentStageIndex());
-        std::cout << "Stage reached: " << static_cast<int>(stageReached) << std::endl;
-        outf.write(reinterpret_cast<const std::ostream::char_type *>(&stageReached), sizeof(uint8_t));
+        //Then, write a composite uint8_t comprising stage reached, ending reached, and isArcade bool.
+        auto isArcade = GlobalVariables::GetIsArcade();
+        uint8_t compositeMetadata =
+            (GlobalVariables::GetCurrentStageIndex())
+        &   ~(1 << 2) & ~(1 << 3) & ~(1 << 4) & ~(1 << 5) & ~(1 << 6) & ~(1 << 7)
+        |   ((GlobalVariables::GetEndingReached()) << 2)
+        &   ~(1 << 4) & ~(1 << 5) & ~(1 << 6) & ~(1 << 7)
+        |   ((isArcade << 4));
+
+        std::cout << "Composite metadata: " << std::to_string(compositeMetadata) << std::endl;
+        outf.write(reinterpret_cast<const std::ostream::char_type *>(&compositeMetadata), sizeof(uint8_t));
+        //If in Practice Mode, write the starting stage and phase.
+        if (!isArcade) {
+            auto startingStage = GlobalVariables::GetLastStartingStageIndex();
+            auto startingPhase = GlobalVariables::GetLastStartingPhaseIndex();
+            outf.write(reinterpret_cast<std::istream::char_type *>(&startingStage), sizeof(uint8_t));
+            outf.write(reinterpret_cast<std::istream::char_type *>(&startingPhase), sizeof(uint8_t));
+        }
         //Finally, write the score.
         auto score = ScoreHandler::GetScore();
         std::cout << "Score: " << static_cast<int>(score) << std::endl;
@@ -112,7 +126,7 @@ public:
     static ReplayMetadata ReadReplayMetadata(const uint16_t _replayIndex)
     {
         if (!DoesReplayExist(_replayIndex))
-            return {{}, {}, {}};
+            return {{}, {}, {}, {}, {}};
         std::ifstream inf{replayFilePaths.at(_replayIndex)};
         return ReadReplayMetadata(&inf);
     }
@@ -123,14 +137,29 @@ public:
         //First, read continues used.
         std::ifstream::char_type continuesUsed;
         inf->read(&continuesUsed, sizeof(unsigned char));
-        //Next, read stage reached.
-        std::ifstream::char_type stageReached;
-        inf->read(&stageReached, sizeof(uint8_t));
+        //Next, read a composite uint8_t comprising stage reached, ending reached, and isArcade bool.
+        std::ifstream::char_type compositeMetadataRaw;
+        inf->read(&compositeMetadataRaw, sizeof(uint8_t));
+        const auto compositeMetadata = static_cast<uint8_t>(compositeMetadataRaw);
+        const uint8_t stageReached = (compositeMetadata)
+        &   ~(1 << 2) & ~(1 << 3) & ~(1 << 4) & ~(1 << 5) & ~(1 << 6) & ~(1 << 7);
+        const uint8_t endingReached = (compositeMetadata >> 2)
+        &   ~(1 << 2) & ~(1 << 3) & ~(1 << 4) & ~(1 << 5) & ~(1 << 6) & ~(1 << 7);
+        const bool isArcade = (compositeMetadata) & (1 << 4);
+        uint8_t startingStage = 0;
+        uint8_t startingPhase = 0;
+        //If in Practice Mode, read the starting stage and phase.
+        if (!isArcade) {
+            inf->read(reinterpret_cast<std::istream::char_type *>(&startingStage), sizeof(uint8_t));
+            inf->read(reinterpret_cast<std::istream::char_type *>(&startingPhase), sizeof(uint8_t));
+        }
+        std::cout << "Composite read!!!! Stage: " << std::to_string(stageReached) << " Ending: " << std::to_string(endingReached) << " isArcade: " << std::to_string(isArcade);
+
         //Finally, read score.
         uint32_t score;
         inf->read(reinterpret_cast<std::istream::char_type*>(&score), sizeof(uint32_t));
         std::cout << "Read metadata! " << "C: " << static_cast<int>(continuesUsed) << " ST: " << static_cast<int>(stageReached) << std::endl;
-        return ReplayMetadata{continuesUsed, stageReached, score};
+        return ReplayMetadata{continuesUsed, stageReached, endingReached, isArcade, score, startingStage, startingPhase};
     }
 
 
@@ -190,14 +219,6 @@ public:
         //while (std::get())
         //  std::cout << strInput << '\n';
         currentReplayData.emplace_back(128);
-        for (auto data : currentReplayData)
-        {
-            unsigned int input = (data) % 128;
-            unsigned int length = (data >> 7);
-            /*std::cout << "Input: " <<
-                    "Left: " << (input & 1) << " Right: " << (input >> 1 & 1) << " Up: " << (input >> 2 & 1) <<
-                    " Length: " << length << std::endl;*/
-        }
     }
     static void RestartReplay() {
         currentReplayDatumIndex = 0;

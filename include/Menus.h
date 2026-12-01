@@ -131,16 +131,31 @@ public:
         uint16_t i = 0;
         for (auto replayFilePath : *replayFilePaths) {
             auto replayMetadata = ReplayHandler::ReadReplayMetadata(i);
-            //menuOptions.emplace_back(std::make_unique<ReplayFileOption>(i, "c:" + std::to_string(static_cast<int>(replayMetadata.GetContinuesUsed())) + " st:" + std::to_string(static_cast<int>(replayMetadata.GetStage())) + " score:" + std::to_string((replayMetadata.GetScore()))));
+            std::stringstream ss;
+            if (!replayMetadata.GetIsArcade())
+                ss << "(p)";
+            ss << GetScoreString(replayMetadata.GetScore()) << '\n';
+            const auto endingReached = replayMetadata.GetEnding();
+            std::string stageReachedText;
+            if (endingReached > 0)
+                stageReachedText = " end" + std::to_string(endingReached);
+            else
+                stageReachedText = " st" + std::to_string(replayMetadata.GetStage() + 1);
             std::string continueCountText;
-            auto continuesUsed = replayMetadata.GetContinuesUsed();
-            if (continuesUsed == 0)
-                continueCountText = "0c!";
+            const auto continuesUsed = replayMetadata.GetContinuesUsed();
+            if (continuesUsed == 0) {
+                if (endingReached == 0)
+                    continueCountText = "0c";
+                else
+                    continueCountText = "0c!";
+            }
             else if (continuesUsed < 255)
                 continueCountText = std::to_string(continuesUsed) + "c";
             else
                 continueCountText = ">254c";
-            menuOptions.emplace_back(std::make_unique<ReplayFileOption>(i, GetScoreString(replayMetadata.GetScore()) + '\n' + continueCountText + " st" + std::to_string(replayMetadata.GetStage() + 1)));
+
+            ss << continueCountText << stageReachedText;
+            menuOptions.emplace_back(std::make_unique<ReplayFileOption>(i, ss.str()));
             i++;
         }
     }
@@ -278,10 +293,10 @@ public:
                 }
             } else
             {
-                for (int j = 0; j < binds.size(); j++)
+                for (auto bind : binds)
                 {
-                    DrawText(binds.at(j).data(), xOffset, 10 + yCount*30 + 10, 10, {255, 255, 255, 100});
-                    xOffset += 5 + MeasureText(binds.at(j).data(), 10);
+                    DrawText(bind.data(), xOffset, 10 + yCount*30 + 10, 10, {255, 255, 255, 100});
+                    xOffset += 5 + MeasureText(bind.data(), 10);
                 }
             }
             yCount++;

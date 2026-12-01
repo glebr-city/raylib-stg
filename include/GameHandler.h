@@ -67,6 +67,9 @@ public:
     static void RestartGame(const unsigned int _desiredStage = 0, const unsigned int _desiredPhaseIndex = 0) {
         GlobalVariables::SetIsInGame(true);
         GlobalVariables::SetIsWatchingReplay(false);
+        GlobalVariables::SetEndingReached(0);
+        GlobalVariables::SetLastStartingStageIndex(_desiredStage);
+        GlobalVariables::SetLastStartingPhaseIndex(_desiredPhaseIndex);
         desiredStage = _desiredStage;
         GlobalVariables::SetCurrentStage(_desiredStage);
         desiredPhase = GlobalVariables::GetCurrentStage()->GetPhase(_desiredPhaseIndex);
@@ -151,13 +154,15 @@ public:
             SwitchPhase(GlobalVariables::GetCurrentStageIndex(), nextPhaseIndex);
     }
 
-    static void EndGame() {
+    static void EndGame(const bool showResults = true) {
         GlobalVariables::SetIsInGame(false);
         GlobalVariables::SetIsWatchingReplay(false);
         SpriteHandler::ClearQueues();
         SpriteHandler::DrawSprites();
         GlobalVariables::SetCurrentStage(0);
         CurrentMainLoopHolder::SetMainLoop(PAUSED_MAIN_LOOP);
+        if (showResults)
+            GlobalVariables::SwitchMenu(MENU_CONTROLS);
     }
 
     static void EndReplay() {
@@ -166,7 +171,7 @@ public:
         RestartGame();
         PauseHandler::SetPause(true);
         SpriteHandler::ClearQueues();
-        EndGame();
+        EndGame(false);
     }
 };
 #endif //RAYLIB_STG_GAMEHANDLER_H

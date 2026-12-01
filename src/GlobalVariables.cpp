@@ -44,14 +44,20 @@ int GlobalVariables::screenRotation = 0;
 int GlobalVariables::zoomFactor = 1;
 int GlobalVariables::currentStageIndex = 0;
 int GlobalVariables::currentPhaseIndex = 0;
+uint8_t GlobalVariables::lastStartingStageIndex = 0;
+uint8_t GlobalVariables::lastStartingPhaseIndex = 0;
 int GlobalVariables::titleCardStepsRemaining = 0;
 int GlobalVariables::continuePromptStepsRemaining = 0;
 int GlobalVariables::deadPlayerStepsRemaining = 0;
 bool GlobalVariables::isWatchingReplay = false;
 bool GlobalVariables::isInGame = false;
+bool GlobalVariables::isArcade = false;
 uint8_t GlobalVariables::continuesUsed = 0;
 uint8_t GlobalVariables::continuesUsedReplay = 0;
+uint8_t GlobalVariables::endingReached = 0;
 uint8_t GlobalVariables::currentReplayInputs = 0;
+
+size_t GlobalVariables::selectedMenu = 0;
 const std::array<PhaseRef, PHASE_COUNT> GlobalVariables::phases = {{
     {[]() -> PhaseHelper* { return new DiagonalTankPhase1(); }},
     {[]() -> PhaseHelper* { return new Phase2(); }},

@@ -19,7 +19,6 @@ class MenuHandler
 private:
     static constexpr uint8_t OPTION_COUNT = 5;
     static std::array<std::unique_ptr<Menu>, MENU_COUNT> menus;
-    static size_t selectedMenu;
 public:
 
     static void InitMenus()
@@ -40,20 +39,20 @@ public:
 
     static void HandleMenus()
     {
-        if (!menus.at(selectedMenu)->HandleMenu())
-            SwitchMenu(menus.at(selectedMenu)->GetDesiredMenu());
+        if (!menus.at(GlobalVariables::GetSelectedMenu())->HandleMenu())
+            SwitchMenu(menus.at(GlobalVariables::GetSelectedMenu())->GetDesiredMenu());
     }
 
     static void OpenMenu()
     {
-        menus.at(selectedMenu)->OpenMenu();
+        menus.at(GlobalVariables::GetSelectedMenu())->OpenMenu();
     }
 
     static void SwitchMenu(const MENUS _menu)
     {
-        if (false && _menu == selectedMenu)
-            return;
-        selectedMenu = _menu;
+        /*if (_menu == selectedMenu)
+            return;*/
+        GlobalVariables::SwitchMenu(_menu);
         OpenMenu();
         return;
     }

@@ -11,5 +11,5 @@ const IMainLoop* MainLoopHandler::mainLoops[MAIN_LOOP_COUNT] {
     (&pausedMainLoop),
     (&titleCardMainLoop),
     (&continuePromptMainLoop),
-    (&deadPlayerMainLoop),
+    (&deadPlayerMainLoop)
 };
