@@ -153,6 +153,8 @@ add_executable(raylib_stg src/main.cpp
         include/GameInput.h
         include/ReplayMetadata.h
         include/ScoreString.h
+        include/MusicHandler.h
+        src/MusicHandler.cpp
 )
 
 target_sources(raylib_stg
@@ -178,6 +180,10 @@ target_link_directories(raylib_stg PRIVATE ${CMAKE_SOURCE_DIR}/lib)
 target_link_libraries(raylib_stg PRIVATE libraylib.a)
 #target_link_libraries(raylib_stg PRIVATE winmm)
 
+set_target_properties(raylib_stg PROPERTIES
+        OUTPUT_NAME "scesh"
+)
+
 add_custom_command(TARGET raylib_stg PRE_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_directory
         ${CMAKE_SOURCE_DIR}/resources/ $<TARGET_FILE_DIR:raylib_stg>/resources/)
@@ -191,4 +197,5 @@ target_link_options(raylib_stg PUBLIC
         -Wl,--gc-sections
 )
 
-target_compile_definitions(raylib_stg PRIVATE DEBUG_BUILD=true)
+
+target_compile_definitions(raylib_stg PRIVATE DEBUG_BUILD=false)

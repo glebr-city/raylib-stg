@@ -8,6 +8,7 @@
 #include "InputHandler.h"
 #include "MainLoop.h"
 #include "MenuHandler.h"
+#include "MusicHandler.h"
 #include "SpriteHandler.h"
 
 class MoreCompleteMainLoop : public IMainLoop
@@ -25,6 +26,8 @@ protected:
         GameHandler::doPostStep();
         GlobalVariables::currentStep()++;
         SpriteHandler::AdvanceAnimation();
+        SoundHandler::HandleLoopingSounds();
+        MusicHandler::HandleMusic();
     }
 
 #if DEBUG_BUILD
@@ -62,7 +65,6 @@ protected:
     virtual void doDrawing() const
     {
         BeginTextureMode(*target);
-        BeginScissorMode(0, 0, gameWidth, gameHeight); //To fix bleed in the bilinear filter...
         ClearBackground(BLACK);
         SpriteHandler::DrawSprites();
         GameHandler::HandleHUD();
@@ -71,7 +73,6 @@ protected:
         {
             MenuHandler::HandleMenus();
         }
-        EndScissorMode();
         EndTextureMode();
         BeginDrawing();
         ClearBackground(BLACK);
@@ -116,6 +117,8 @@ public:
         GameHandler::RestartGame();
         doStep();
         GameHandler::EndGame(false);
+        SoundHandler::StopAllSounds();
+        MusicHandler::StopMusic();
     }
 };
 
@@ -125,12 +128,10 @@ protected:
     void doDrawing() const override
     {
         BeginTextureMode(*target);
-        BeginScissorMode(0, 0, gameWidth, gameHeight); //To fix bleed in the bilinear filter...
         ClearBackground(BLACK);
         SpriteHandler::DrawSprites();
         GameHandler::HandleHUD();
         InputHandler::UpdateInputsMenu();
-        EndScissorMode();
         EndTextureMode();
         BeginDrawing();
         ClearBackground(BLACK);
@@ -189,7 +190,6 @@ protected:
     void doDrawing() const override
     {
         BeginTextureMode(*target);
-        BeginScissorMode(0, 0, gameWidth, gameHeight); //To fix bleed in the bilinear filter...
         ClearBackground(BLACK);
         if (GlobalVariables::GetIsInGame()) {
             SpriteHandler::DrawSprites();
@@ -197,7 +197,6 @@ protected:
         }
         InputHandler::UpdateInputsMenu();
         MenuHandler::HandleMenus();
-        EndScissorMode();
         EndTextureMode();
         BeginDrawing();
         ClearBackground(BLACK);
@@ -236,10 +235,8 @@ protected:
         InputHandler::UpdateInputsMenu();
         SpriteHandler::ClearQueues();
         BeginTextureMode(*target);
-        BeginScissorMode(0, 0, gameWidth, gameHeight); //To fix bleed in the bilinear filter...
         ClearBackground(BLACK);
         DrawText(GlobalVariables::GetCurrentStage()->GetName().data(), 0, 0, 0, WHITE);
-        EndScissorMode();
         EndTextureMode();
         BeginDrawing();
         ClearBackground(BLACK);
@@ -274,6 +271,7 @@ public:
         }
         if (GlobalVariables::GetTitleCardStepsRemaining() <= 0)
         {
+            MusicHandler::SetPause(false);
             SoundHandler::SetAllSoundPause(false);
             if (Player::GetIsDead())
                 CurrentMainLoopHolder::SetMainLoop(CONTINUE_PROMPT_MAIN_LOOP);
@@ -294,7 +292,6 @@ protected:
 
         InputHandler::UpdateInputsMenu();
         BeginTextureMode(*target);
-        BeginScissorMode(0, 0, gameWidth, gameHeight); //To fix bleed in the bilinear filter...
         ClearBackground(BLACK);
         SpriteHandler::DrawSprites();
         DrawRectangle(0, 0, gameWidth, gameHeight, {30, 30, 30, 100});
@@ -305,7 +302,6 @@ protected:
         else
             countdownText.insert(0, "0.");
         DrawText(countdownText.c_str(), 41, 130, 20, WHITE);
-        EndScissorMode();
         EndTextureMode();
         BeginDrawing();
         ClearBackground(BLACK);
@@ -356,6 +352,7 @@ public:
         }
         if (GlobalVariables::GetContinuePromptStepsRemaining() <= 0)
         {
+            MusicHandler::SetPause(false);
             SoundHandler::SetAllSoundPause(false);
             CurrentMainLoopHolder::SetMainLoop(DEFAULT_MAIN_LOOP);
             CurrentMainLoopHolder::SetMainLoop(DEFAULT_MAIN_LOOP); //Doing it twice to set both the current and the previous loop. It makes sense!!
@@ -375,10 +372,8 @@ protected:
 
         InputHandler::UpdateInputsMenu();
         BeginTextureMode(*target);
-        BeginScissorMode(0, 0, gameWidth, gameHeight); //To fix bleed in the bilinear filter...
         ClearBackground(BLACK);
         SpriteHandler::DrawSprites();
-        EndScissorMode();
         EndTextureMode();
         BeginDrawing();
         ClearBackground(BLACK);
@@ -415,6 +410,7 @@ public:
         }
         if (GlobalVariables::GetDeadPlayerStepsRemaining() <= 0)
         {
+            MusicHandler::SetPause(false);
             SoundHandler::SetAllSoundPause(false);
             GlobalVariables::ResetDeadPlayerStepsRemaining();
             CurrentMainLoopHolder::SetMainLoop(CONTINUE_PROMPT_MAIN_LOOP);

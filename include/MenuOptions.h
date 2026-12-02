@@ -84,7 +84,9 @@ public:
     QuitOption() : MenuOption("quit"){};
     bool PressOK() override
     {
+        ConfigHandler::WriteFile();
         CloseWindow();
+        exit(0);
         return false;
     }
 };
@@ -107,6 +109,7 @@ public:
         //SoundHandler::SetAllSoundVolume(static_cast<float>(soundVolume) / 100);
         GlobalVariables::SetEffectVolume(effectVolume);
         SoundHandler::PlaySound(0, EXPLOSION_2, false);
+        ConfigHandler::WriteFile();
         return false;
     }
 
@@ -118,6 +121,39 @@ public:
         //SoundHandler::SetAllSoundVolume(static_cast<float>(soundVolume) / 100);
         GlobalVariables::SetEffectVolume(effectVolume);
         SoundHandler::PlaySound(0, EXPLOSION_2, false);
+        ConfigHandler::WriteFile();
+        return false;
+    }
+};
+class MusicVolumeOption : public MenuOption
+{
+private:
+    uint_fast8_t musicVolume = 100;
+public:
+    MusicVolumeOption() : MenuOption("music volume: ")
+    {
+        musicVolume = GlobalVariables::GetMusicVolume();
+        text = text.append(std::to_string(musicVolume));
+    };
+    bool PressRight() override
+    {
+        musicVolume = std::min(musicVolume + 10, 100);
+        text = "music volume: ";
+        text = text.append(std::to_string(musicVolume));
+        MusicHandler::SetMusicVolume(musicVolume);
+        SoundHandler::PlaySound(0, EXPLOSION_2, false);
+        ConfigHandler::WriteFile();
+        return false;
+    }
+
+    bool PressLeft() override
+    {
+        musicVolume = std::max(musicVolume - 10, 0);
+        text = "music volume: ";
+        text = text.append(std::to_string(musicVolume));
+        MusicHandler::SetMusicVolume(musicVolume);
+        SoundHandler::PlaySound(0, EXPLOSION_2, false);
+        ConfigHandler::WriteFile();
         return false;
     }
 };

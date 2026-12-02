@@ -10,8 +10,8 @@
 class BigEnemy2 : public Enemy1Base
 {
 private:
-    static inline const int SCORE_VALUE = 2000;
-    static inline const ANIMATED_SPRITES sprite = BIG_ENEMY_2;
+    static constexpr int SCORE_VALUE = 2000;
+    static constexpr ANIMATED_SPRITES sprite = BIG_ENEMY_2;
     static constexpr uint8_t maxHealth = 13;
     static constexpr uint_fast8_t maxShots = 15;
     static constexpr uint8_t maxCooldown = 30;
@@ -26,7 +26,7 @@ private:
     {
         if (--health <= 0)
         {
-            SoundHandler::StopSound(HUM_1, 1);
+            SoundHandler::StopSound(HUM_1, 1, true);
             return false;
         }
         startDamageAnimation();
@@ -43,7 +43,7 @@ private:
     {
         if (currentState.fireRate == 0)
             return;
-        if (!SoundHandler::IsSoundPlaying(HUM_1, humIndex))
+        if (!SoundHandler::IsSoundPlaying(HUM_1, humIndex, {}))
             humIndex = SoundHandler::PlaySound(HUM_1, true);
         const Vector2 bulletSpawnPos = {position.x, position.y + 10};
         if (shotsFired == maxShots)
@@ -84,7 +84,7 @@ public:
         position = {0, 0};
         collider = {0, 0, 17, 23};
         stateVector = _stateVector;
-        enterNewState(0);
+        BigEnemy2::enterNewState(0);
     }
 
     void doPostStep() override

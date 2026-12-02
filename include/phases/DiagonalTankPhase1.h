@@ -5,6 +5,7 @@
 #ifndef RAYLIB_STG_DIAGONALTANKPHASE1_H
 #define RAYLIB_STG_DIAGONALTANKPHASE1_H
 #include "Enemy1.h"
+#include "MusicHandler.h"
 #include "../BigEnemy1.h"
 #include "../DiagonalTank.h"
 #include "../GameHandler.h"
@@ -36,6 +37,7 @@ public:
     {
         BackgroundHandler::SetBackground(BACKGROUND_STAGE_1);
         clearBullets();
+        MusicHandler::PlaySong(SONG_STAGE_1);
         std::vector<Enemy1State> enemy1StateVector = {{.desiredPos = {100, 20}, .speed = 100,}, {.desiredPos = {50, 20}, .speed = 100, .fireRate = 30}, {.desiredPos = {190, 20}, .speed = 100, .fireRate = 30, .despawn = true},};
         std::unique_ptr<Enemy1> newEnemy = std::make_unique<Enemy1>(enemy1BulletPool, enemy1StateVector);
         newEnemy->spawn({Vector2(125, -5), 1});

@@ -40,6 +40,7 @@ std::unique_ptr<PhaseHelper> GlobalVariables::currentPhase = nullptr;
 RenderTexture2D GlobalVariables::renderTexture = {};
 int GlobalVariables::renderTextureFilter = 0;
 int GlobalVariables::effectVolume = 100;
+int GlobalVariables::musicVolume = 100;
 int GlobalVariables::screenRotation = 0;
 int GlobalVariables::zoomFactor = 1;
 int GlobalVariables::currentStageIndex = 0;

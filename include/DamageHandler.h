@@ -51,12 +51,12 @@ private:
             i = static_cast<int>(i * 0.5f);
         if (currentGrazeMetre >= maxGrazeMetre)
         {
-            SoundHandler::PlayAnySound({PLAYER_GRAZE_1, PLAYER_GRAZE_2}, true, 0);
+            SoundHandler::PlayAnySound({PLAYER_GRAZE_1, PLAYER_GRAZE_2}, false, 0);
             return;
         }
         if (currentGrazeMetre + i < maxGrazeMetre)
         {
-            SoundHandler::PlayAnySound({PLAYER_GRAZE_1, PLAYER_GRAZE_2}, true, 0);
+            SoundHandler::PlayAnySound({PLAYER_GRAZE_1, PLAYER_GRAZE_2}, false, 0);
             currentGrazeMetre = currentGrazeMetre + i;
             return;
         }

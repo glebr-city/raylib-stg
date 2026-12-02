@@ -7,6 +7,7 @@
 #include "ConfigHandler.h"
 #include "CurrentMainLoopHolder.h"
 #include "InputHandler.h"
+#include "MusicHandler.h"
 #include "SoundHandler.h"
 
 
@@ -23,6 +24,7 @@ public:
             ConfigHandler::WriteFile();
         }
         isPaused = _p;
+        MusicHandler::SetPause(_p);
         SoundHandler::SetAllSoundPause(_p);
         if (!_p) {
             auto previousMainLoop = CurrentMainLoopHolder::GetPreviousMainLoopIndex();

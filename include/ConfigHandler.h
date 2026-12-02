@@ -8,6 +8,7 @@
 #include <ostream>
 #include <sstream>
 
+#include <MusicHandler.h>
 #include "GlobalVariables.h"
 #include "InputHandler.h"
 #include "rini.h"
@@ -33,6 +34,7 @@ public:
         }
         GlobalVariables::SetRenderTextureFilter(rini_get_value(config, "screen_filter"));
         GlobalVariables::SetEffectVolume(rini_get_value(config, "effect_volume"));
+        MusicHandler::SetMusicVolume(rini_get_value(config, "music_volume"));
         GlobalVariables::SetScreenRotation(rini_get_value(config, "screenRotation"));
         //Handle input binds
         for (const auto& i : *InputHandler::GetGameInputList())
@@ -57,6 +59,7 @@ public:
         rini_data config = rini_load("config.ini");
         rini_set_value(&config, "screen_filter", GlobalVariables::GetTextureFilter(), "");
         rini_set_value(&config, "effect_volume", GlobalVariables::GetEffectVolume(), "");
+        rini_set_value(&config, "music_volume", GlobalVariables::GetMusicVolume(), "");
         rini_set_value(&config, "screenRotation", GlobalVariables::GetScreenRotation(), "");
         //Handle input binds
         for (const auto& i : *InputHandler::GetGameInputList())

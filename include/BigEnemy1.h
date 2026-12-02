@@ -21,7 +21,7 @@ private:
     {
         if (--health <= 0)
         {
-            SoundHandler::StopSound(HUM_1, 1);
+            SoundHandler::StopSound(HUM_1, 1, true);
             return false;
         }
         startDamageAnimation();
@@ -32,7 +32,7 @@ private:
     {
         if (currentState.fireRate == 0)
             return;
-        if (!SoundHandler::IsSoundPlaying(HUM_1, humIndex))
+        if (!SoundHandler::IsSoundPlaying(HUM_1, humIndex, true))
             humIndex = SoundHandler::PlaySound(HUM_1, true);
         Vector2 bulletSpawnPos = {position.x, position.y - 5};
         float elapsedStepsOffsetThing = std::min(static_cast<float>(elapsedSteps % 60) / 60, 1.0f);
@@ -99,7 +99,7 @@ private:
 
     void despawn() override
     {
-        SoundHandler::StopSound(HUM_1);
+        SoundHandler::StopSound(HUM_1, 0, true);
         Enemy::despawn();
     }
 public:

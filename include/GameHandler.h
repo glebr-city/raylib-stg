@@ -7,6 +7,7 @@
 #include "BackgroundHandler.h"
 #include "HUDHandler.h"
 #include "LifeHandler.h"
+#include "MusicHandler.h"
 #include "PauseHandler.h"
 #include "PlayerHandler.h"
 #include "ReplayHandler.h"
@@ -143,6 +144,7 @@ public:
             {
                 GlobalVariables::SetTitleCardStepsRemaining(180);
                 SoundHandler::SetAllSoundPause(true);
+                MusicHandler::SetPause(true);
                 CurrentMainLoopHolder::SetMainLoop(TITLE_CARD_MAIN_LOOP);
                 SwitchPhase(GlobalVariables::GetCurrentStageIndex(), nextPhaseIndex);
             }
@@ -155,6 +157,7 @@ public:
     }
 
     static void EndGame(const bool showResults = true) {
+        MusicHandler::StopMusic();
         GlobalVariables::SetIsInGame(false);
         BackgroundHandler::SetBackground(BACKGROUND_BLANK);
         SpriteHandler::ClearQueues();
@@ -169,6 +172,7 @@ public:
     }
 
     static void EndReplay(const bool showResults = false) {
+        MusicHandler::StopMusic();
         ReplayHandler::StopReadingFromFile();
         InputHandler::SetInputHandler(DEFAULT_INPUT_HANDLER);
         RestartGame();

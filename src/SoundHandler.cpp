@@ -12,16 +12,8 @@ float SoundHandler::soundVolume = 1;
 
 std::vector<SoundData> SoundHandler::sounds = {};
 
-void SoundHandler::SetAllSoundVolume(const float v)
-{
-    return;/*
-    soundVolume = v;
-    for (uint8_t j = 0; j < MAX_OVERLAP; j++)
-    {
-        for (const Sound sound : currentSounds[j])
-            ::SetSoundVolume(sound, v);
-    }*/
-}
+
+
 
 void SoundHandler::SetAllSoundPause(const bool p)
 {
@@ -47,6 +39,7 @@ size_t SoundHandler::PlaySound(const SOUNDS i, const bool loop)
 
 size_t SoundHandler::PlaySound(const size_t index, const SOUNDS i, const bool loop)
 {
+
     return sounds.at(static_cast<size_t>(i)).Play(index, loop);
     /*
     if (index < MAX_OVERLAP)
@@ -87,7 +80,7 @@ SOUNDS SoundHandler::PlayAnySound(const std::vector<SOUNDS>& i, bool loop, uint8
     {
         for (const SOUNDS _sound : i)
         {
-            if (!IsSoundPlaying(_sound, index))
+            if (!IsSoundPlaying(_sound, index, {}))
             {
                 PlaySound(index, _sound, loop);
                 return _sound;
@@ -115,9 +108,9 @@ void SoundHandler::StopSound(const SOUNDS i)
     sounds.at(static_cast<size_t>(i)).StopAllSounds();
 }
 
-void SoundHandler::StopSound(const SOUNDS i, const size_t index)
+void SoundHandler::StopSound(const SOUNDS i, const size_t index, const bool loop)
 {
-    sounds.at(static_cast<size_t>(i)).Stop(index);
+    sounds.at(static_cast<size_t>(i)).Stop(index, loop);
     /*if (index < MAX_OVERLAP)
     {
         ::StopSound(currentSounds[i][index]);
@@ -130,7 +123,7 @@ void SoundHandler::StopSound(const SOUNDS i, const size_t index)
 
 void SoundHandler::StopAllSounds()
 {
-    for (const auto& sd : sounds) //Should this be using the SOUNDS enum, somehow?
+    for (auto& sd : sounds) //Should this be using the SOUNDS enum, somehow?
     {
         sd.StopAllSounds();
     }
@@ -152,9 +145,9 @@ bool SoundHandler::IsSoundPlaying(const SOUNDS i)
     */
 }
 
-bool SoundHandler::IsSoundPlaying(const SOUNDS i, const size_t index)
+bool SoundHandler::IsSoundPlaying(const SOUNDS i, const size_t index, const bool loop = false)
 {
-    return sounds.at(static_cast<size_t>(i)).IsPlaying(index);
+    return sounds.at(static_cast<size_t>(i)).IsPlaying(index, loop);
     /*
     if (index < MAX_OVERLAP)
         return ::IsSoundPlaying(currentSounds[i][index]);
@@ -166,5 +159,14 @@ bool SoundHandler::IsSoundPlaying(const SOUNDS i, const size_t index)
     }
     return false;
     */
+}
+
+void SoundHandler::HandleLoopingSounds()
+{
+    for (auto& soundData : sounds)
+    {
+        if (soundData.GetShouldLoop() && !soundData.IsPlaying(0, true))
+            soundData.Play(true, true);
+    }
 }
 

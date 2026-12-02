@@ -28,6 +28,7 @@ protected:
     static RenderTexture2D renderTexture;
     static int renderTextureFilter;
     static int effectVolume;
+    static int musicVolume;
     static int screenRotation;
     static int zoomFactor;
     static int titleCardStepsRemaining;
@@ -218,6 +219,16 @@ public:
     static int GetEffectVolume()
     {
         return effectVolume;
+    }
+
+    static void SetMusicVolume(const int _volume)
+    {
+        musicVolume = std::clamp(_volume, 0, 100);
+    }
+
+    static int GetMusicVolume()
+    {
+        return musicVolume;
     }
 
     static int GetScreenRotation()
