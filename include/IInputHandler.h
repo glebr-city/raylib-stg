@@ -99,6 +99,10 @@ protected:
 
     virtual bool CheckInputsPressedMenu(INPUTS i){return false;};
 
+    virtual bool CheckInputsDownMenu(INPUTS i){return false;};
+
+    virtual bool CheckInputsReleasedMenu(INPUTS i){return false;};
+
     virtual bool CheckInputsPressed(INPUTS i){return false;};
 
     virtual bool CheckInputsDown(INPUTS i){return false;};

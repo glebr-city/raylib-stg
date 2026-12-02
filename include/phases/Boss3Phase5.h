@@ -29,7 +29,9 @@ public:
             if (--extraWaitingTime <= 0)
             {
                 SpawnedEnemies::Clear();
-                GameHandler::NextPhase();
+                if (!PlayerHandler::GetPlayer()->GetIsDead())
+                    GlobalVariables::SetEndingReached(1);
+                GameHandler::EndGame();
                 return false;
             }
             return true;

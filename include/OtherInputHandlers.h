@@ -66,6 +66,35 @@ protected:
         return false;
     }
 
+    bool CheckInputsDownMenu(const INPUTS i) override {
+        for (const auto& j : getGameInput(i)->keys)
+        {
+            if (j.md)
+                return true;
+        }
+        for (const auto& j : getGameInput(i)->buttons)
+        {
+            if (j.md)
+                return true;
+        }
+        return false;
+    }
+
+    bool CheckInputsReleasedMenu(const INPUTS i) override
+    {
+        for (const auto& j : getGameInput(i)->keys)
+        {
+            if (!j.md && j.ml)
+                return true;
+        }
+        for (const auto& j : getGameInput(i)->buttons)
+        {
+            if (!j.md && j.ml)
+                return true;
+        }
+        return false;
+    }
+
     bool CheckInputsPressed(const INPUTS i) override {
         for (const auto& j : getGameInput(i)->keys)
         {

@@ -104,6 +104,8 @@ public:
             menuOptions.emplace_back(std::make_unique<StartOption>());
         }
         menuOptions.emplace_back(std::make_unique<PracticeModeMenuEnterOption>());
+        if (GlobalVariables::GetIsInGame() && !GlobalVariables::GetIsWatchingReplay())
+            menuOptions.emplace_back(std::make_unique<EndRunOption>());
         menuOptions.emplace_back(std::make_unique<ReplayOption>());
         if (GlobalVariables::GetIsWatchingReplay()) {
             menuOptions.emplace_back(std::make_unique<EndReplayOption>());
@@ -564,6 +566,7 @@ public:
                     desiredPhase = desiredPhaseOption;
             }
             GlobalVariables::SetIsArcade(false);
+            GameHandler::EndReplay(false);
             GameHandler::RestartGame(desiredStage, desiredPhase);
             return false;
         }

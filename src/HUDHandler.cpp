@@ -13,3 +13,4 @@ int* HUDHandler::bossHealth = nullptr;
 int HUDHandler::bossMaxHealth = 600;
 int HUDHandler::bossMaxTimer = 1200;
 int* HUDHandler::bossTimer = nullptr;
+bool HUDHandler::isQuitting = false;

@@ -42,6 +42,15 @@ public:
         return inputHandlers[currentInputHandler]->CheckInputsPressedMenu(i);
     }
 
+    static bool CheckInputsReleasedMenu(const INPUTS i)
+    {
+        return inputHandlers[currentInputHandler]->CheckInputsReleasedMenu(i);
+    }
+
+    static bool CheckInputsDownMenu(const INPUTS i) {
+        return inputHandlers[currentInputHandler]->CheckInputsDownMenu(i);
+    }
+
     static bool CheckInputsPressed(const INPUTS i) {
         return inputHandlers[currentInputHandler]->CheckInputsPressed(i);
     }

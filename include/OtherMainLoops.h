@@ -13,6 +13,8 @@
 class MoreCompleteMainLoop : public IMainLoop
 {
 protected:
+    static constexpr unsigned int ARCADE_QUITTING_TIMER = 120;
+    unsigned int currentArcadeQuittingTimer = 0;
     static void doStep()
     {
         InputHandler::UpdateInputs();
@@ -151,7 +153,7 @@ protected:
         EndDrawing();
     }
     public:
-    void DoMainLoop() const final
+    void DoMainLoop() final
     {
         if (IsWindowResized())
             GlobalVariables::AdjustLetterbox();
@@ -173,12 +175,25 @@ protected:
         if (IsKeyPressed(KEY_PAGE_DOWN))
             GameHandler::NextPhase(true);
         doDrawing();
-        if (InputHandler::CheckInputsPressedMenu(INPUT_MENU))
+        if (InputHandler::CheckInputsPressedMenu(INPUT_MENU) && (!GlobalVariables::GetIsArcade() || GlobalVariables::GetIsWatchingReplay()))
         {
             PauseHandler::SetPause(true);
             MenuHandler::OpenMenu();
         } else
         {
+            if (InputHandler::CheckInputsDownMenu(INPUT_MENU) && GlobalVariables::GetIsArcade())
+            {
+                HUDHandler::SetIsQuitting(true);
+                if (currentArcadeQuittingTimer++ >= ARCADE_QUITTING_TIMER)
+                {
+                    GameHandler::EndGame();
+                }
+            } else
+            {
+                HUDHandler::SetIsQuitting(false);
+                currentArcadeQuittingTimer = 0;
+            }
+
             doStep();
         }
     }
@@ -202,8 +217,8 @@ protected:
         EndTextureMode();
         BeginDrawing();
         ClearBackground(BLACK);
-        Vector2 realScreenSize = {static_cast<float>(gameWidth * *zoomFactor), static_cast<float>(gameHeight * *zoomFactor)};
-        Vector2 realScreenCentre = {static_cast<float>(GetScreenWidth() / 2), static_cast<float>(GetScreenHeight() / 2)};
+        const Vector2 realScreenSize = {static_cast<float>(gameWidth * *zoomFactor), static_cast<float>(gameHeight * *zoomFactor)};
+        const Vector2 realScreenCentre = {static_cast<float>(GetScreenWidth() / 2), static_cast<float>(GetScreenHeight() / 2)};
         const int screenRotation = GlobalVariables::GetScreenRotation();
         if (screenRotation == 0 || screenRotation == 2)
             DrawRectangleLines(realScreenCentre.x-realScreenSize.x / 2 - 1, realScreenCentre.y-realScreenSize.y / 2 - 1, realScreenSize.x + 2, realScreenSize.y + 2, DARKGRAY);
@@ -221,7 +236,7 @@ protected:
         EndDrawing();
     }
 public:
-    void DoMainLoop() const final
+    void DoMainLoop() final
     {
         if (IsWindowResized())
             GlobalVariables::AdjustLetterbox();
@@ -275,7 +290,7 @@ protected:
         EndDrawing();
     }
 public:
-    void DoMainLoop() const final
+    void DoMainLoop() final
     {
         SpriteHandler::ClearQueues();
         if (IsWindowResized())
@@ -283,7 +298,7 @@ public:
         if (InputHandler::CheckInputsPressedMenu(INPUT_RESTART)) {
             GameHandler::RestartGame();
         }
-        if (InputHandler::CheckInputsPressedMenu(INPUT_MENU))
+        if (InputHandler::CheckInputsPressedMenu(INPUT_MENU) && !GlobalVariables::GetIsArcade())
         {
             PauseHandler::SetPause(true);
             MenuHandler::OpenMenu();
@@ -357,7 +372,7 @@ protected:
         EndDrawing();
     }
 public:
-    void DoMainLoop() const final
+    void DoMainLoop() final
     {
         if (IsWindowResized())
             GlobalVariables::AdjustLetterbox();
@@ -441,14 +456,14 @@ protected:
         EndDrawing();
     }
 public:
-    void DoMainLoop() const final
+    void DoMainLoop() final
     {
         if (IsWindowResized())
             GlobalVariables::AdjustLetterbox();
         if (InputHandler::CheckInputsPressedMenu(INPUT_RESTART)) {
             GameHandler::RestartGame();
         }
-        if (InputHandler::CheckInputsPressedMenu(INPUT_MENU))
+        if (InputHandler::CheckInputsPressedMenu(INPUT_MENU) && !GlobalVariables::GetIsArcade())
         {
             PauseHandler::SetPause(true);
             MenuHandler::OpenMenu();

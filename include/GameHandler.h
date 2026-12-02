@@ -175,6 +175,7 @@ public:
         PauseHandler::SetPause(true);
         SpriteHandler::ClearQueues();
         GlobalVariables::SetIsWatchingReplay(false);
+        GlobalVariables::SetIsArcade(false);
         EndGame(showResults);
     }
 };

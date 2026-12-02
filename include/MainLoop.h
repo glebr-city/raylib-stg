@@ -15,6 +15,6 @@ public:
     virtual ~IMainLoop() = default;
 
 public:
-    virtual void DoMainLoop() const = 0;
+    virtual void DoMainLoop() = 0;
 };
 #endif //RAYLIB_STG_MAINLOOP_H

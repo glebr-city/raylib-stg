@@ -11,12 +11,12 @@
 
 class MainLoopHandler
 {
-    static constexpr auto defaultMainLoop = DefaultMainLoop();
-    static constexpr auto pausedMainLoop = PausedMainLoop();
-    static constexpr auto titleCardMainLoop = TitleCardMainLoop();
-    static constexpr auto continuePromptMainLoop = ContinuePromptMainLoop();
-    static constexpr auto deadPlayerMainLoop = DeadPlayerMainLoop();
-    static const IMainLoop* mainLoops[MAIN_LOOP_COUNT];
+    static DefaultMainLoop defaultMainLoop;
+    static PausedMainLoop pausedMainLoop;
+    static TitleCardMainLoop titleCardMainLoop;
+    static ContinuePromptMainLoop continuePromptMainLoop;
+    static DeadPlayerMainLoop deadPlayerMainLoop;
+    static IMainLoop* mainLoops[MAIN_LOOP_COUNT];
 
 public:
     static void InitApplication()

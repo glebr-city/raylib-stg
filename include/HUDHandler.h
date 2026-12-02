@@ -23,6 +23,7 @@ private:
     static int* bossHealth;
     static int bossMaxTimer;
     static int* bossTimer;
+    static bool isQuitting;
 
     static void handleBossHealthBar(const bool drawBelow = false)
     {
@@ -64,9 +65,11 @@ public:
                 handleBossHealthBar(true);
 
             }
-        const std::string scoreStr = ScoreHandler::GetString();
+        std::string scoreStr = ScoreHandler::GetString();
         const float currentMultiplier = ScoreHandler::getMultiplier();
         //SpriteHandler::QueueText({scoreStr, Vector2{0, static_cast<float>(yOffset)}, 0, scoreColour});
+        if (isQuitting)
+            scoreStr = "quitting...";
         DrawText(scoreStr.c_str(), 0, static_cast<float>(yOffset), 0, scoreColour);
         //SpriteHandler::QueueMyStaticSprite({.i = LIFE_ICON, .pos = Vector2 {105, static_cast<float>(yOffset + 5)}, .l=LAYER_HUD, .col = scoreColour});
         SpriteHandler::DrawMyStaticSprite({.i = LIFE_ICON, .pos = Vector2 {105, static_cast<float>(yOffset + 5)}, .col = scoreColour});
@@ -116,6 +119,11 @@ public:
     static void RemoveBossHealth()
     {
         bossHealth = nullptr;
+    }
+
+    static void SetIsQuitting(const bool _isQuitting)
+    {
+        isQuitting = _isQuitting;
     }
 };
 #endif //RAYLIB_STG_HUDHANDLER_H
