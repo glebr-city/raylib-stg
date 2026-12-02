@@ -16,8 +16,7 @@ const std::vector<MyKey> IInputHandler::downInputs = {MyKey(KEY_DOWN), MyKey(KEY
 const std::vector<MyKey> IInputHandler::focusInputs = {MyKey(KEY_LEFT_SHIFT), MyKey(KEY_RIGHT_SHIFT), MyKey(KEY_SPACE)};
 const std::vector<MyKey> IInputHandler::hyperInputs = {MyKey(KEY_X), MyKey(KEY_LEFT_CONTROL), MyKey(KEY_PERIOD)};
 const std::vector<MyKey> IInputHandler::fireInputs = {MyKey(KEY_Z), MyKey(KEY_SLASH), MyKey(KEY_NULL)};
-const std::vector<MyKey> IInputHandler::menuInputs = {MyKey(KEY_TAB), MyKey(KEY_NULL), MyKey(KEY_NULL)};
-const std::vector<MyKey> IInputHandler::restartInputs = {MyKey(KEY_R), MyKey(KEY_NULL), MyKey(KEY_NULL)};
+const std::vector<MyKey> IInputHandler::menuInputs = {MyKey(KEY_TAB), MyKey(KEY_ESCAPE), MyKey(KEY_NULL)};
 
 const std::vector<MyButton> IInputHandler::leftInputsGamepad = {MyButton(GAMEPAD_BUTTON_LEFT_FACE_LEFT), MyButton(GAMEPAD_BUTTON_UNKNOWN), MyButton(GAMEPAD_BUTTON_UNKNOWN)};
 const std::vector<MyButton> IInputHandler::rightInputsGamepad = {MyButton(GAMEPAD_BUTTON_LEFT_FACE_RIGHT), MyButton(GAMEPAD_BUTTON_UNKNOWN), MyButton(GAMEPAD_BUTTON_UNKNOWN)};
@@ -27,7 +26,6 @@ const std::vector<MyButton> IInputHandler::focusInputsGamepad = {MyButton(GAMEPA
 const std::vector<MyButton> IInputHandler::hyperInputsGamepad = {MyButton(GAMEPAD_BUTTON_RIGHT_FACE_RIGHT), MyButton(GAMEPAD_BUTTON_UNKNOWN), MyButton(GAMEPAD_BUTTON_UNKNOWN)};
 const std::vector<MyButton> IInputHandler::fireInputsGamepad = {MyButton(GAMEPAD_BUTTON_RIGHT_FACE_DOWN), MyButton(GAMEPAD_BUTTON_UNKNOWN), MyButton(GAMEPAD_BUTTON_UNKNOWN)};
 const std::vector<MyButton> IInputHandler::menuInputsGamepad = {MyButton(GAMEPAD_BUTTON_MIDDLE_RIGHT), MyButton(GAMEPAD_BUTTON_UNKNOWN), MyButton(GAMEPAD_BUTTON_UNKNOWN)};
-const std::vector<MyButton> IInputHandler::restartInputsGamepad = {MyButton(GAMEPAD_BUTTON_MIDDLE_LEFT), MyButton(GAMEPAD_BUTTON_UNKNOWN), MyButton(GAMEPAD_BUTTON_UNKNOWN)};
 const std::array<std::shared_ptr<GameInput>, INPUT_COUNT> IInputHandler::gameInputs =  {
     std::make_shared<GameInput>("left" , leftInputs, leftInputsGamepad),
     std::make_shared<GameInput>("right", rightInputs, rightInputsGamepad),
@@ -36,6 +34,5 @@ const std::array<std::shared_ptr<GameInput>, INPUT_COUNT> IInputHandler::gameInp
     std::make_shared<GameInput>("focus", focusInputs, focusInputsGamepad),
     std::make_shared<GameInput>("hyper", hyperInputs, hyperInputsGamepad),
     std::make_shared<GameInput>("fire", fireInputs, fireInputsGamepad),
-    std::make_shared<GameInput>("menu", menuInputs, menuInputsGamepad),
-    std::make_shared<GameInput>("restart", restartInputs, restartInputsGamepad),
+    std::make_shared<GameInput>("menu", menuInputs, menuInputsGamepad)
 };

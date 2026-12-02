@@ -276,6 +276,16 @@ public:
         }
         if (const int keyPressed = GetKeyPressed(); keyPressed != 0)
         {
+            for (int l = 0; l < INPUT_COUNT ;l++)
+            {
+                for (auto keyList = InputHandler::GetGameInputKeys(static_cast<INPUTS>(l)); const auto& key : keyList)
+                {
+                    if (key == keyPressed)
+                    {
+                        return true;
+                    }
+                }
+            }
             InputHandler::SetKeyBind(gameInput, selectedBind, static_cast<KeyboardKey>(keyPressed));
             return true;
         }
@@ -310,6 +320,17 @@ private:
         }
         if (const int buttonPressed = GetGamepadButtonPressed(); buttonPressed != 0)
         {
+            for (int l = 0; l < INPUT_COUNT; l++)
+            {
+                for (auto& buttonList = InputHandler::GetGameInputList()->at(l)->buttons; const auto& button : buttonList)
+                {
+                    if (button.b == buttonPressed)
+                    {
+                        std::cout << "Duplicate bind!" << std::endl;
+                        return true;
+                    }
+                }
+            }
             InputHandler::SetButtonBind(gameInput, selectedBind, static_cast<GamepadButton>(buttonPressed));
             return true;
         }

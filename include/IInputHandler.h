@@ -5,12 +5,10 @@
 #ifndef RAYLIB_STG_IINPUTHANDLER_H
 #define RAYLIB_STG_IINPUTHANDLER_H
 #include <memory>
-#include <string>
 #include <vector>
 
 #include "GameInput.h"
 #include "raylib.h"
-#include "string.h"
 
 
 
@@ -25,7 +23,6 @@ typedef enum
     INPUT_HYPER,
     INPUT_FIRE,
     INPUT_MENU,
-    INPUT_RESTART,
 
     INPUT_COUNT
 } INPUTS;
@@ -41,7 +38,6 @@ public:
     static const std::vector<MyKey> hyperInputs;
     static const std::vector<MyKey> fireInputs;
     static const std::vector<MyKey> menuInputs;
-    static const std::vector<MyKey> restartInputs;
 
     static const std::vector<MyButton> leftInputsGamepad;
     static const std::vector<MyButton> rightInputsGamepad;
@@ -51,7 +47,6 @@ public:
     static const std::vector<MyButton> hyperInputsGamepad;
     static const std::vector<MyButton> fireInputsGamepad;
     static const std::vector<MyButton> menuInputsGamepad;
-    static const std::vector<MyButton> restartInputsGamepad;
 protected:
     static const std::array<std::shared_ptr<GameInput>, INPUT_COUNT> gameInputs;
     static Vector2 inputVector;

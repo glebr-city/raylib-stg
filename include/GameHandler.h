@@ -159,11 +159,11 @@ public:
         BackgroundHandler::SetBackground(BACKGROUND_BLANK);
         SpriteHandler::ClearQueues();
         SpriteHandler::DrawSprites();
-        GlobalVariables::SetCurrentStage(0);
         CurrentMainLoopHolder::SetMainLoop(PAUSED_MAIN_LOOP);
         if (showResults) {
             GlobalVariables::SwitchMenu(MENU_RESULT_SCREEN);
         } else {
+            GlobalVariables::SetCurrentStage(0);
             GlobalVariables::SetIsWatchingReplay(false);
         }
     }

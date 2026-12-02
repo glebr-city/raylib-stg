@@ -176,10 +176,6 @@ public:
         isReadingFromFile = true;
         auto replayMetadata = ReadReplayMetadata(&inf);
 
-#if DEBUG_BUILD
-        std::cout << "Read continues used: " << static_cast<int>(static_cast<unsigned char>(continuesUsed)) <<
-            std::endl;
-#endif
         GlobalVariables::SetContinuesReplay(replayMetadata.GetContinuesUsed());
         GlobalVariables::SetIsArcade(replayMetadata.GetIsArcade());
         const size_t dataPointCount = std::filesystem::file_size(currentReplayPath) / sizeof(uint16_t);

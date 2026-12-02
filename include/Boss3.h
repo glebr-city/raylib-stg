@@ -18,6 +18,7 @@ public:
     typedef enum
     {
         PRE_FIGHT = 0,
+        PRE_PHASE_1,
         PHASE_1,
         PHASE_2,
         PRE_PHASE_3,
@@ -25,6 +26,7 @@ public:
         PHASE_4,
         PRE_PHASE_5,
         PHASE_5,
+        PHASE_ESCAPE,
         PHASE_DEFEAT
     }BOSS_3_PHASES;
 private:
@@ -124,6 +126,9 @@ private:
                 }
             case PHASE_DEFEAT:
                 break;
+        case PHASE_ESCAPE:
+            SetSpriteDamage(4);
+            break;
             default:
                 break;
         }
@@ -142,6 +147,13 @@ public:
         {
             case PRE_FIGHT:
                 return true;
+        case PRE_PHASE_1:
+            if (Vector2DistanceSqr(position, {60, 30}) > 1) {
+                position = Vector2MoveTowards(position, {60, 30}, 1);
+            } else {
+                position = {60, 30};
+            }
+            return true;
             case PHASE_1:
                 if (stepsElapsed % 130 < 110) {
                     if (stepsElapsed % 130 == 0)
@@ -176,7 +188,7 @@ public:
                     if (stepsElapsed % 40 == 0) {
                         SoundHandler::PlaySound(THUMP_1);
                         SoundHandler::PlaySound(BANG_2);
-                        Vector2 playerPos = PlayerHandler::GetPlayer()->GetFinalPos();
+                        Vector2 playerPos = Player::GetFinalPos();
                         const Vector2 shotDirection = Vector2Normalize({playerPos.x - position.x, playerPos.y - position.y});
                         const Vector2 sidewaysVector = Vector2Rotate(shotDirection, 1.57079632679);
                         for (int i = -2; i <= 2; i+=2) {
@@ -369,6 +381,13 @@ public:
                 if (checkPlayerBulletCollision())
                     takeDamage();
                 return true;
+        case PHASE_ESCAPE:
+            if (Vector2DistanceSqr(position, {130, -20}) > 1) {
+                position = Vector2MoveTowards(position, {130, -20}, 1.2f);
+            } else {
+                position = {130, -20};
+            }
+            return true;
             default: return true;
         }
     }
@@ -380,6 +399,11 @@ public:
             drawnColour = RED;
         SpriteHandler::QueueMyAnimatedSprite({.i=BOSS_3_TENDRILS, .pos=position, .yOffset=baseSpriteYOffset, .l = LAYER_GROUNDED, .col = drawnColour});
         SpriteHandler::QueueMyAnimatedSprite({.i=BOSS_3_BASE, .pos=position, .yOffset=baseSpriteYOffset, .l = LAYER_GROUNDED, .col = drawnColour});
+        if (baseSpriteYOffset > 3)
+            SpriteHandler::QueueMyAnimatedSprite({.i=BOSS_3_BASE_DESPERATE, .pos=position, .yOffset=baseSpriteYOffset, .l = LAYER_GROUNDED});
+        SpriteHandler::QueueMyAnimatedSprite({.i=BOSS_3_BASE_DAMAGE, .pos=position, .yOffset=baseSpriteYOffset, .l = LAYER_GROUNDED});
+        SpriteHandler::QueueMyAnimatedSprite({.i=BOSS_3_FRAME_BACK, .pos=position, .yOffset=baseSpriteYOffset, .l = LAYER_GROUNDED, .col = drawnColour});
+        SpriteHandler::QueueMyAnimatedSprite({.i=BOSS_3_RIBCAGE, .pos=position, .yOffset=baseSpriteYOffset, .l = LAYER_GROUNDED, .col = drawnColour});
     }
 
     void SetPhase(const BOSS_3_PHASES _newPhase)

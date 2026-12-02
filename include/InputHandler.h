@@ -89,12 +89,14 @@ public:
 
     static void SetKeyBind(const std::shared_ptr<GameInput>& i, const size_t index, const KeyboardKey _newBind)
     {
-        return IInputHandler::SetKeyBind(i, index, _newBind);
+        IInputHandler::SetKeyBind(i, index, _newBind);
+        inputHandlers[currentInputHandler]->ClearInputsMenu();
     }
 
     static void SetButtonBind(const std::shared_ptr<GameInput>& i, const size_t index, GamepadButton _newBind)
     {
-        return IInputHandler::SetButtonBind(i, index, _newBind);
+        IInputHandler::SetButtonBind(i, index, _newBind);
+        inputHandlers[currentInputHandler]->ClearInputsMenu();
     }
 
 

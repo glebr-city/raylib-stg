@@ -12,7 +12,7 @@ class Boss3Phase1 : public PhaseHelper {
     static constexpr int PHASE_1_HEALTH = 154;
     static constexpr int PHASE_1_TIME = 3300;
     static constexpr Boss3::BOSS_3_PHASES PHASE_1_BOSS_PHASE = Boss3::PHASE_1;
-    Boss3::BOSS_3_PHASES preFightPhase = Boss3::PRE_FIGHT;
+    Boss3::BOSS_3_PHASES preFightPhase = Boss3::PRE_PHASE_1;
 protected:
     int* bossHealth = nullptr;
     int maxHealth = 140;
@@ -34,12 +34,12 @@ private:
             }
         }
         boss3 = std::make_shared<Boss3>();
-        boss3->spawn({.pos=Vector2(60, 30), .id = 401});
+        boss3->spawn({.pos=Vector2(-10, -20), .id = 401});
         boss3->SetPhase(preFightPhase);
         SpawnedEnemies::spawnEnemy(boss3);
     }
 public:
-    explicit Boss3Phase1(std::string _phaseName = "Boss3Phase1", const int _maxHealth = PHASE_1_HEALTH, const int _maxTimer = PHASE_1_TIME, const Boss3::BOSS_3_PHASES _bossPhase = PHASE_1_BOSS_PHASE, const int _spriteDamage = 0, const Boss3::BOSS_3_PHASES _preFightPhase = Boss3::PRE_FIGHT) : PhaseHelper(std::move(_phaseName), {0, -680}, Stage3Phase1::STAGE_3_DEFAULT_SCROLL, BACKGROUND_STAGE_3)
+    explicit Boss3Phase1(std::string _phaseName = "Boss3Phase1", const int _maxHealth = PHASE_1_HEALTH, const int _maxTimer = PHASE_1_TIME, const Boss3::BOSS_3_PHASES _bossPhase = PHASE_1_BOSS_PHASE, const int _spriteDamage = 0, const Boss3::BOSS_3_PHASES _preFightPhase = Boss3::PRE_PHASE_1) : PhaseHelper(std::move(_phaseName), {0, -680}, Stage3Phase1::STAGE_3_DEFAULT_SCROLL, BACKGROUND_STAGE_3)
     {
         maxHealth = _maxHealth;
         maxTimer = _maxTimer;

@@ -6,5 +6,5 @@
 
 #include <string>
 std::string ScoreHandler::scoreStr = "0";
-uint32_t ScoreHandler::currentScore = 1000000000;
+uint32_t ScoreHandler::currentScore = 0;
 float ScoreHandler::currentMultiplier = 1;

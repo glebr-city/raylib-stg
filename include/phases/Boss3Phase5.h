@@ -8,7 +8,7 @@
 
 class Boss3Phase5 : public Boss3Phase1
 {
-    static constexpr int PHASE_5_HEALTH = 80;
+    static constexpr int PHASE_5_HEALTH = 100;
     static constexpr int PHASE_5_TIME = 4800;
     static constexpr Boss3::BOSS_3_PHASES PHASE_5_BOSS_PHASE = Boss3::PHASE_5;
     bool isWaiting = false;
@@ -16,8 +16,7 @@ class Boss3Phase5 : public Boss3Phase1
     void killBoss()
     {
         currentWaitSteps = 0;
-        boss3->SetPhase(Boss3::PHASE_DEFEAT);
-        boss3->SetPhase(Boss3::PRE_FIGHT);
+        boss3->SetPhase(Boss3::PHASE_ESCAPE);
         HUDHandler::endBoss();
     }
 public:
@@ -47,8 +46,6 @@ public:
         if (--bossTimer == 0)
         {
             cancelBullets();
-            SoundHandler::PlaySound(PLAYER_HYPER_1);
-            SpawnedEnemies::Clear();
             killBoss();
             isWaiting = true;
             return true;

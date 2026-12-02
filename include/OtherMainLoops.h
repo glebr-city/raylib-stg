@@ -43,6 +43,7 @@ protected:
         << "\nBullet Count: " << GlobalVariables::GetCurrentPhase()->getNumActive()
         << "\nMax.   Count: " << GlobalVariables::GetMaxBullets()
         << " \nSteps Elapsed: " << GlobalVariables::GetCurrentPhase()->getStepsElapsed()
+        << " \nTotal Steps  : " << GlobalVariables::currentStep()
         << "\nCurrent Graze: \n"
         << GlobalVariables::GetGrazeMetre()
         << "\n Current RNG Seed: \n" << RNGHandler::GetSeed()
@@ -97,8 +98,9 @@ public:
     {
         ChangeDirectory(GetApplicationDirectory());
         SetConfigFlags(FLAG_WINDOW_RESIZABLE);
-        InitWindow(1280, 1280, "raylib");
+        InitWindow(1280, 1280, "scesh");
         SetWindowMinSize(gameWidth, gameHeight);
+        SetExitKey(0);
         InitAudioDevice();
         InputHandler::Init();
         SpriteHandler::InitSprites(); //Need to initialise this after the window.
@@ -110,8 +112,6 @@ public:
         GlobalVariables::InitPhaseNames();
         MenuHandler::InitMenus();
         BackgroundHandler::InitBackground();
-        //letterboxSize.x = static_cast<float>(resizeValues[1]);
-        //letterboxSize.y = static_cast<float>(resizeValues[2]);
 
         GameHandler::RestartGame();
         doStep();
@@ -134,8 +134,8 @@ protected:
         EndTextureMode();
         BeginDrawing();
         ClearBackground(BLACK);
-        Vector2 realScreenSize = {static_cast<float>(gameWidth * *zoomFactor), static_cast<float>(gameHeight * *zoomFactor)};
-        Vector2 realScreenCentre = {static_cast<float>(GetScreenWidth() / 2), static_cast<float>(GetScreenHeight() / 2)};
+        const Vector2 realScreenSize = {static_cast<float>(gameWidth * *zoomFactor), static_cast<float>(gameHeight * *zoomFactor)};
+        const Vector2 realScreenCentre = {static_cast<float>(GetScreenWidth() / 2), static_cast<float>(GetScreenHeight() / 2)};
         const int screenRotation = GlobalVariables::GetScreenRotation();
         if (screenRotation == 0 || screenRotation == 2)
             DrawRectangleLines(realScreenCentre.x-realScreenSize.x / 2 - 1, realScreenCentre.y-realScreenSize.y / 2 - 1, realScreenSize.x + 2, realScreenSize.y + 2, DARKGRAY);
@@ -157,23 +157,6 @@ protected:
     {
         if (IsWindowResized())
             GlobalVariables::AdjustLetterbox();
-        if (InputHandler::CheckInputsPressedMenu(INPUT_RESTART)) {
-            GameHandler::RestartGame();
-        }
-        if (IsKeyPressed(KEY_ENTER))
-        {
-            if (GetFPS() > 122)
-            {
-                SetTargetFPS(120);
-            } else
-            {
-                SetTargetFPS(360);
-            }
-        }
-        if (IsKeyPressed(KEY_ESCAPE))
-            CloseWindow();
-        if (IsKeyPressed(KEY_PAGE_DOWN))
-            GameHandler::NextPhase(true);
         doDrawing();
         if (InputHandler::CheckInputsPressedMenu(INPUT_MENU) && (!GlobalVariables::GetIsArcade() || GlobalVariables::GetIsWatchingReplay()))
         {
@@ -186,6 +169,7 @@ protected:
                 HUDHandler::SetIsQuitting(true);
                 if (currentArcadeQuittingTimer++ >= ARCADE_QUITTING_TIMER)
                 {
+                    currentArcadeQuittingTimer = 0;
                     GameHandler::EndGame();
                 }
             } else
@@ -240,18 +224,6 @@ public:
     {
         if (IsWindowResized())
             GlobalVariables::AdjustLetterbox();
-        if (InputHandler::CheckInputsPressedMenu(INPUT_RESTART)) {
-            GameHandler::RestartGame();
-        }
-        if (IsKeyPressed(KEY_ENTER))
-        {
-            ///DEBUG_highFramerate = !DEBUG_highFramerate;
-            //DEBUG_highFramerate ? SetTargetFPS(360) : SetTargetFPS(120);
-        }
-        if (IsKeyPressed(KEY_ESCAPE))
-            CloseWindow();
-        if (IsKeyPressed(KEY_PAGE_DOWN))
-            GameHandler::NextPhase(true);
         doDrawing();
     };
 };
@@ -295,27 +267,11 @@ public:
         SpriteHandler::ClearQueues();
         if (IsWindowResized())
             GlobalVariables::AdjustLetterbox();
-        if (InputHandler::CheckInputsPressedMenu(INPUT_RESTART)) {
-            GameHandler::RestartGame();
-        }
         if (InputHandler::CheckInputsPressedMenu(INPUT_MENU) && !GlobalVariables::GetIsArcade())
         {
             PauseHandler::SetPause(true);
             MenuHandler::OpenMenu();
         }
-        if (IsKeyPressed(KEY_ENTER))
-        {
-            ///DEBUG_highFramerate = !DEBUG_highFramerate;
-            //DEBUG_highFramerate ? SetTargetFPS(360) : SetTargetFPS(120);
-        }
-        if (IsKeyPressed(KEY_ESCAPE))
-            CloseWindow();
-        if (IsKeyPressed(KEY_PAGE_DOWN))
-        {
-            CurrentMainLoopHolder::SetMainLoop(DEFAULT_MAIN_LOOP);
-            GameHandler::NextPhase(true);
-        }
-
         if (GlobalVariables::GetTitleCardStepsRemaining() <= 0)
         {
             SoundHandler::SetAllSoundPause(false);
@@ -376,9 +332,6 @@ public:
     {
         if (IsWindowResized())
             GlobalVariables::AdjustLetterbox();
-        if (InputHandler::CheckInputsPressedMenu(INPUT_RESTART)) {
-            GameHandler::RestartGame();
-        }
         if (GlobalVariables::GetIsWatchingReplay())
         {
             if (GlobalVariables::GetContinuesReplay() < 255 &&  GlobalVariables::GetContinuesReplay() <= GlobalVariables::GetContinues())
@@ -401,14 +354,6 @@ public:
             SoundHandler::PlaySound(EXPLOSION_1_SHORT);
             GlobalVariables::DeclineContinue();
         }
-        if (IsKeyPressed(KEY_ENTER))
-        {
-            ///DEBUG_highFramerate = !DEBUG_highFramerate;
-            //DEBUG_highFramerate ? SetTargetFPS(360) : SetTargetFPS(120);
-        }
-        if (IsKeyPressed(KEY_ESCAPE))
-            CloseWindow();
-
         if (GlobalVariables::GetContinuePromptStepsRemaining() <= 0)
         {
             SoundHandler::SetAllSoundPause(false);
@@ -460,9 +405,6 @@ public:
     {
         if (IsWindowResized())
             GlobalVariables::AdjustLetterbox();
-        if (InputHandler::CheckInputsPressedMenu(INPUT_RESTART)) {
-            GameHandler::RestartGame();
-        }
         if (InputHandler::CheckInputsPressedMenu(INPUT_MENU) && !GlobalVariables::GetIsArcade())
         {
             PauseHandler::SetPause(true);
@@ -471,14 +413,6 @@ public:
         {
             doStep();
         }
-        if (IsKeyPressed(KEY_ENTER))
-        {
-            ///DEBUG_highFramerate = !DEBUG_highFramerate;
-            //DEBUG_highFramerate ? SetTargetFPS(360) : SetTargetFPS(120);
-        }
-        if (IsKeyPressed(KEY_ESCAPE))
-            CloseWindow();
-
         if (GlobalVariables::GetDeadPlayerStepsRemaining() <= 0)
         {
             SoundHandler::SetAllSoundPause(false);
