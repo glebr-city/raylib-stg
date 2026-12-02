@@ -20,7 +20,7 @@ private:
     bool bigEnemySpawned = false;
     bool extraBigEnemyAlive = false;
 public:
-    Phase2() : PhaseHelper("Phase2", {0, -240}, {0, -0.2f}, BACKGROUND_STAGE_1)
+    Phase2() : PhaseHelper("Stage1Phase2", {0, -240}, {0, -0.2f}, BACKGROUND_STAGE_1)
     {
         enemy1BulletPool = std::make_shared<PoolingVector<SimpleBullet2>>(30);
         streetlightBulletPool = std::make_shared<PoolingVector<SimpleBullet1Fast>>(60);

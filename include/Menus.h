@@ -103,6 +103,7 @@ public:
         } else {
             menuOptions.emplace_back(std::make_unique<StartOption>());
         }
+        menuOptions.emplace_back(std::make_unique<PracticeModeMenuEnterOption>());
         menuOptions.emplace_back(std::make_unique<ReplayOption>());
         if (GlobalVariables::GetIsWatchingReplay()) {
             menuOptions.emplace_back(std::make_unique<EndReplayOption>());
@@ -142,8 +143,7 @@ public:
             else
                 stageReachedText = " st" + std::to_string(replayMetadata.GetStage() + 1);
             std::string continueCountText;
-            const auto continuesUsed = replayMetadata.GetContinuesUsed();
-            if (continuesUsed == 0) {
+            if (const auto continuesUsed = replayMetadata.GetContinuesUsed(); continuesUsed == 0) {
                 if (endingReached == 0)
                     continueCountText = "0c";
                 else
@@ -167,9 +167,9 @@ public:
         for (int i = 0; i < menuOptions.size(); i++)
         {
             if (i == selectedOption)
-                DrawText(menuOptions.at(i)->GetText().c_str(), 0, 10 + i*25 - selectedOption*25, 10, WHITE);
+                DrawText(menuOptions.at(i)->GetText().c_str(), 0, 10 + i*25 - static_cast<int>(selectedOption)*25, 10, WHITE);
             else
-                DrawText(menuOptions.at(i)->GetText().c_str(), 0, 10 + i*25 - selectedOption*25, 10, {255, 255, 255, 100});
+                DrawText(menuOptions.at(i)->GetText().c_str(), 0, 10 + i*25 - static_cast<int>(selectedOption)*25, 10, {255, 255, 255, 100});
         }
         if (InputHandler::CheckInputsPressedMenu(INPUT_DOWN))
         {
@@ -473,8 +473,100 @@ public:
                 hasSavedReplay = false;
             return false;
         }
+        return true;
+    }
+};
 
+class PracticeModeMenu : public Menu {
+private:
+    void updateOptions() const
+    {
+        int desiredStage = -1;
+        int desiredPhase = -1;
+        if (const int desiredStageOption = menuOptions.at(selectedOption)->GetDesiredStage(); desiredStageOption != -1)
+            desiredStage = desiredStageOption;
+        if (const int desiredPhaseOption = menuOptions.at(selectedOption)->GetDesiredPhase(); desiredPhaseOption != -1)
+            desiredPhase = desiredPhaseOption;
+        if (desiredStage != -1)
+        {
+            for (const auto& option : menuOptions)
+            {
+                option->SetDesiredStage(desiredStage);
+                option->SetDesiredPhase(0);
+            }
+            return;
+        }
+        if (desiredPhase != -1)
+        {
+            for (const auto& option : menuOptions)
+            {
+                option->SetDesiredPhase(desiredPhase);
+            }
+        }
+    }
+protected:
+    std::vector<std::unique_ptr<PracticeModeMenuOptionBase>> menuOptions;
+public:
+    void InitMenu() override {
+        menuOptions.emplace_back(std::make_unique<StageSelectOption>());
+        menuOptions.emplace_back(std::make_unique<PhaseSelectOption>());
+    }
+    void OpenMenu() override {
 
+    }
+    bool HandleMenu() override {
+        DrawRectangle(0, 0, gameWidth, gameHeight, {30, 30, 30, 100});
+
+        for (int i = 0; i < menuOptions.size(); i++)
+        {
+            if (i == selectedOption)
+                DrawText(menuOptions.at(i)->GetText().c_str(), 0, 10 + i*30, 10, WHITE);
+            else
+                DrawText(menuOptions.at(i)->GetText().c_str(), 0, 10 + i*30, 10, {255, 255, 255, 100});
+        }
+        if (InputHandler::CheckInputsPressedMenu(INPUT_DOWN))
+        {
+            SoundHandler::PlaySound(THUMP_1);
+            if (selectedOption++ >= menuOptions.size() - 1)
+                selectedOption = 0;
+        }
+        if (InputHandler::CheckInputsPressedMenu(INPUT_UP)) {
+            SoundHandler::PlaySound(THUMP_1);
+            if (selectedOption-- == 0)
+                selectedOption = menuOptions.size() - 1;
+        }
+        if (InputHandler::CheckInputsPressedMenu(INPUT_HYPER))
+        {
+            desiredMenu = MENU_MAIN;
+            return false;
+        }
+        if (InputHandler::CheckInputsPressedMenu(INPUT_LEFT))
+        {
+            menuOptions.at(selectedOption)->PressLeft();
+            updateOptions();
+        }
+        if (InputHandler::CheckInputsPressedMenu(INPUT_RIGHT))
+        {
+            menuOptions.at(selectedOption)->PressRight();
+            updateOptions();
+        }
+
+        if (InputHandler::CheckInputsPressedMenu(INPUT_FIRE))
+        {
+            desiredMenu = MENU_MAIN;
+            int desiredStage = 0;
+            int desiredPhase = 0;
+            for (const auto& menuOption : menuOptions)
+            {
+                if (const int desiredStageOption = menuOption->GetDesiredStage(); desiredStageOption != -1)
+                    desiredStage = desiredStageOption;
+                if (const int desiredPhaseOption = menuOption->GetDesiredPhase(); desiredPhaseOption != -1)
+                    desiredPhase = desiredPhaseOption;
+            }
+            GlobalVariables::SetIsArcade(false);
+            GameHandler::RestartGame(desiredStage, desiredPhase);
+            return false;
+        }
         return true;
     }
 };

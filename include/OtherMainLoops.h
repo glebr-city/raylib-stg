@@ -36,7 +36,7 @@ protected:
         unsigned int maxBullets = GlobalVariables::GetMaxBullets();
         GlobalVariables::SetMaxBullets(std::max(maxBullets, currentBullets));
 
-        ss << GlobalVariables::GetCurrentPhase()->getPhaseName()
+        ss << GlobalVariables::GetCurrentPhase()->GetPhaseName()
         << "\nFPS: " << GetFPS()
         << "\nBullet Count: " << GlobalVariables::GetCurrentPhase()->getNumActive()
         << "\nMax.   Count: " << GlobalVariables::GetMaxBullets()
@@ -105,6 +105,7 @@ public:
         SetTargetFPS(120);
         zoomFactor = GlobalVariables::GetZoomFactor();
         ConfigHandler::ReadFile();
+        GlobalVariables::InitPhaseNames();
         MenuHandler::InitMenus();
         BackgroundHandler::InitBackground();
         //letterboxSize.x = static_cast<float>(resizeValues[1]);

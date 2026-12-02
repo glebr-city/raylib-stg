@@ -4,7 +4,6 @@
 
 #ifndef RAYLIB_STG_PHASEHELPER_H
 #define RAYLIB_STG_PHASEHELPER_H
-#include <array>
 #include <utility>
 
 #include "Background.h"
@@ -100,7 +99,7 @@ class PhaseHelper : public StepThinker {
         playerHit = true;
     }
 
-    [[nodiscard]] int getNumActive() const
+    [[nodiscard]] static int getNumActive()
     {
         int i = 0;
         for (const auto& pooling_vector : *GlobalPools::GetPools()) {
@@ -129,13 +128,13 @@ class PhaseHelper : public StepThinker {
         currentWaitSteps = 60;
     }
 
-    std::string getPhaseName()
+    std::string GetPhaseName() const
     {
         return phaseName;
     }
 
 
-    unsigned int getStepsElapsed()
+    unsigned int getStepsElapsed() const
     {
         return stepsElapsed;
     }

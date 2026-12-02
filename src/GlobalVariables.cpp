@@ -93,6 +93,8 @@ const std::array<std::shared_ptr<Stage>, 3> GlobalVariables::stages = {{
     std::make_shared<Stage>("stage 3", std::vector{STAGE_3_PHASE_1, STAGE_3_PHASE_2, STAGE_3_PHASE_3, STAGE_3_PHASE_4, STAGE_3_PHASE_5, BOSS_3_PHASE_1, BOSS_3_PHASE_2, BOSS_3_PHASE_3, BOSS_3_PHASE_4, BOSS_3_PHASE_5})
     }};
 
+std::array<std::string, PHASE_COUNT> GlobalVariables::phaseNames{};
+
 
 
 uint_fast32_t& GlobalVariables::currentStep() {

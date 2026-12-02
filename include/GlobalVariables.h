@@ -47,6 +47,7 @@ protected:
     static bool isInGame;
     static bool isArcade;
     static size_t selectedMenu;
+    static std::array<std::string, PHASE_COUNT> phaseNames;
 
     static uint8_t currentReplayInputs;
 
@@ -66,6 +67,17 @@ public:
     static const std::array<PhaseRef, PHASE_COUNT> phases;
     //static std::array<PhaseRef, 2> getPhaseList(){return {};};
 
+    //Hacky! We create every single phase just to extract its name, then delete it again.
+    static void InitPhaseNames()
+    {
+        for (size_t i = 0; i < phases.size(); i++)
+        {
+            auto [initPhase] = phases.at(i);
+            const auto phase = initPhase();
+            phaseNames.at(i) = phase->GetPhaseName();
+            delete phase;
+        }
+    }
 
 
     static void SetCurrentPhase(const uint8_t _desiredPhaseIndex)
@@ -127,6 +139,15 @@ public:
         return lastStartingStageIndex;
     }
 
+    static std::shared_ptr<Stage> GetStage(const size_t index) {
+        return stages.at(index);
+    }
+
+    static constexpr size_t GetStageCount()
+    {
+        return stages.size();
+    }
+
     static std::shared_ptr<Stage> GetCurrentStage() {
         return stages.at(currentStageIndex);
     }
@@ -142,6 +163,12 @@ public:
     {
         return phases[_index];
     }
+
+    static std::string& GetPhaseName(const PHASES _index)
+    {
+        return phaseNames.at(_index);
+    }
+
     static std::uint_fast32_t& currentStep();
 
     static int GetGrazeMetre() {

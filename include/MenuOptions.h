@@ -72,6 +72,7 @@ public:
     StartOption() : MenuOption("start"){};
     bool PressOK() override
     {
+        GlobalVariables::SetIsArcade(true);
         GameHandler::RestartGame();
         return false;
     }
@@ -200,7 +201,7 @@ private:
     bool isGamepad = false;
     bool waitingForGamepadRelease = false;
 public:
-    ControlRebindOption(const std::shared_ptr<GameInput>& input, bool _isGamepad = false) : MenuOption(input->name)
+    ControlRebindOption(const std::shared_ptr<GameInput>& input, const bool _isGamepad = false) : MenuOption(input->name)
     {
         gameInput = input;
         text = text.append(":");
@@ -226,9 +227,9 @@ public:
         return binds;
     }
 
-    int GetSelectedBind()
+    [[nodiscard]] int GetSelectedBind() const
     {
-        return selectedBind;
+        return static_cast<int>(selectedBind);
     }
 
     void SetSelectedBind(const int _bind)
@@ -444,6 +445,107 @@ public:
     MENUS GetDesiredMenu() override
     {
         return MENU_MAIN;
+    }
+};
+
+class PracticeModeMenuEnterOption : public MenuOption
+{
+    public:
+    PracticeModeMenuEnterOption() : MenuOption("practice"){}
+    bool PressOK() override
+    {
+        return true;
+    }
+    MENUS GetDesiredMenu() override
+    {
+        return MENU_PRACTICE;
+    }
+};
+
+class PracticeModeMenuOptionBase : public MenuOption
+{
+protected:
+    int selectedStage = 0;
+    int selectedPhase = 0;
+public:
+    PracticeModeMenuOptionBase(const std::string& _text) : MenuOption(_text){}
+    virtual int GetDesiredStage()
+    {
+        return -1;
+    }
+    virtual int GetDesiredPhase()
+    {
+        return -1;
+    }
+    void SetDesiredStage(const int _stage)
+    {
+        selectedStage = _stage;
+        UpdateText();
+    }
+    void SetDesiredPhase(const int _phase)
+    {
+        selectedPhase = _phase;
+        UpdateText();
+    }
+    virtual void UpdateText()=0;
+};
+
+class StageSelectOption : public PracticeModeMenuOptionBase
+{
+public:
+    StageSelectOption() : PracticeModeMenuOptionBase("stage")
+    {
+        selectedStage = (selectedStage + GlobalVariables::GetStageCount()) % GlobalVariables::GetStageCount();
+        StageSelectOption::UpdateText();
+    }
+    int GetDesiredStage() override
+    {
+        return selectedStage;
+    }
+    void UpdateText() override
+    {
+        text = GlobalVariables::GetStage(selectedStage).get()->GetName();
+    }
+    bool PressLeft() override
+    {
+        selectedStage = (selectedStage - 1 + GlobalVariables::GetStageCount()) % GlobalVariables::GetStageCount();
+        UpdateText();
+        return true;
+    }
+    bool PressRight() override
+    {
+        selectedStage = (selectedStage + 1) % GlobalVariables::GetStageCount();
+        UpdateText();
+        return true;
+    }
+};
+
+class PhaseSelectOption : public PracticeModeMenuOptionBase
+{
+public:
+    PhaseSelectOption() : PracticeModeMenuOptionBase("phase")
+    {
+        PhaseSelectOption::UpdateText();
+    }
+    int GetDesiredPhase() override
+    {
+        return selectedPhase;
+    }
+    void UpdateText() override
+    {
+        text = GlobalVariables::GetPhaseName(GlobalVariables::GetStage(selectedStage)->GetPhase(selectedPhase));
+    }
+    bool PressLeft() override
+    {
+        selectedPhase = (selectedPhase - 1 + GlobalVariables::GetStage(selectedStage)->GetPhaseCount()) % GlobalVariables::GetStage(selectedStage)->GetPhaseCount();
+        UpdateText();
+        return true;
+    }
+    bool PressRight() override
+    {
+        selectedPhase = (selectedPhase + 1) % GlobalVariables::GetStage(selectedStage)->GetPhaseCount();
+        UpdateText();
+        return true;
     }
 };
 #endif //RAYLIB_STG_MENUOPTIONS_H

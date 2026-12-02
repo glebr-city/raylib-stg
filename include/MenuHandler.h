@@ -31,6 +31,7 @@ public:
             std::make_unique<ControlMenuGamepad>(),
             std::make_unique<ControlDeviceSelectionMenu>(),
             std::make_unique<ResultScreenMenu>(),
+            std::make_unique<PracticeModeMenu>(),
         };
 
         for (const auto &i : menus)
