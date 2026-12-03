@@ -155,6 +155,7 @@ add_executable(raylib_stg src/main.cpp
         include/ScoreString.h
         include/MusicHandler.h
         src/MusicHandler.cpp
+        include/Boss4.h
 )
 
 target_sources(raylib_stg
@@ -166,7 +167,7 @@ target_sources(raylib_stg
 
 
 add_library(raylib STATIC IMPORTED
-        include/ReplayMetadata.h)
+        )
 set_target_properties(raylib PROPERTIES
         IMPORTED_LOCATION ${CMAKE_SOURCE_DIR}/lib/libraylib.a
         INTERFACE_INCLUDE_DIRECTORIES ${CMAKE_SOURCE_DIR}/include

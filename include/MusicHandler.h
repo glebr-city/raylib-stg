@@ -25,24 +25,24 @@ private:
 public:
     static void StopMusic()
     {
-        if (IsMusicStreamPlaying(music))
-            StopMusicStream(music);
         if (musicLoaded)
         {
+            if (IsMusicStreamPlaying(music))
+                StopMusicStream(music);
             UnloadMusicStream(music);
             musicLoaded = false;
         }
     }
     static void PlaySong(const SONGS _song)
     {
-        if (IsMusicStreamPlaying(music))
-        {
-            if (_song == currentSong)
-                return;
-            StopMusicStream(music);
-        }
         if (musicLoaded)
         {
+            if (IsMusicStreamPlaying(music))
+            {
+                if (_song == currentSong)
+                    return;
+                StopMusicStream(music);
+            }
             UnloadMusicStream(music);
             musicLoaded = false;
         }
@@ -63,7 +63,8 @@ public:
 
     static void HandleMusic()
     {
-        UpdateMusicStream(music);
+        if (musicLoaded)
+            UpdateMusicStream(music);
     }
 
 

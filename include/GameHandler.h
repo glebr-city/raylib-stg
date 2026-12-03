@@ -46,6 +46,7 @@ private:
         BackgroundHandler::SetBackgroundPosition(GlobalVariables::GetCurrentPhase()->getDefaultBackgroundPosition());
         BackgroundHandler::SetBackground(GlobalVariables::GetCurrentPhase()->GetBackground());
         BackgroundHandler::SetScrollVector(GlobalVariables::GetCurrentPhase()->getDefaultScrollVector());
+        MusicHandler::StopMusic();
         GlobalVariables::GetCurrentPhase()->InitPhase();
         InputHandler::Reset();
     }
@@ -175,7 +176,7 @@ public:
         MusicHandler::StopMusic();
         ReplayHandler::StopReadingFromFile();
         InputHandler::SetInputHandler(DEFAULT_INPUT_HANDLER);
-        RestartGame();
+        //RestartGame();
         PauseHandler::SetPause(true);
         SpriteHandler::ClearQueues();
         GlobalVariables::SetIsWatchingReplay(false);
