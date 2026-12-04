@@ -35,8 +35,6 @@ public:
     Boss2Phase4SuperCrossSimpleBullet2() = default;
     bool doPhysics() override
     {
-        if (!GlobalVariables::GetCurrentPhase()->CanSpawnBullets())
-            return false;
         position = Vector2Add(position, direction * speed);
         if (CheckCollisionRoundBullet(offsetPosition, radius, PlayerHandler::GetPlayer()->GetPosition(), PlayerHandler::GetPlayer()->GetFinalPos(), grazeValue)) {
             DamageHandler::hitPlayer();

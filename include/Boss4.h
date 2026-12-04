@@ -4,6 +4,7 @@
 
 #ifndef RAYLIB_STG_BOSS4_H
 #define RAYLIB_STG_BOSS4_H
+#include "AcceleratingBullet1.h"
 #include "Boss.h"
 
 class Boss4 : public Boss
@@ -12,7 +13,8 @@ public:
     typedef enum
     {
         PRE_FIGHT = 0,
-        PHASE_1
+        PHASE_1,
+        PHASE_2,
     } BOSS_4_PHASES;
 private:
     BOSS_4_PHASES bossPhase = PRE_FIGHT;
@@ -22,11 +24,14 @@ private:
     static constexpr int phase1AttackDelayMultiplier = 30;
     static constexpr int phase1AttacksBeforeSwitching = 5;
     static constexpr int phase1SwitchBackDelay = 60;
+    static constexpr int phase2AttackDelay = 80;
     int currentPhase1SwitchBackDelay = phase1SwitchBackDelay;
     int currentPhase1AttacksBeforeSwitching = phase1AttacksBeforeSwitching;
     int currentPhase1AttackDelay = 40;
+    int currentPhase2AttackDelay = 40;
     std::shared_ptr<PoolingVector<SimpleBullet2VariableSpeed>> bullet1Pool;
     std::shared_ptr<PoolingVector<RadialBullet1>> radialBulletPool;
+    std::shared_ptr<PoolingVector<AcceleratingBullet1>> acceleratingBulletPool;
     Vector2 movementVector{};
     void initPhase(const BOSS_4_PHASES _newPhase) {
         stepsElapsed = -1;
@@ -37,15 +42,19 @@ private:
         case PHASE_1:
             position = {60, 30};
             break;
+        case PHASE_2:
+            movementVector = {1.5f, -1};
+            break;
         }
 
     }
 public:
     explicit Boss4(const int _health = 1)
-    : Boss(500, {0, 0, 15, 13}, _health) {
+    : Boss(500, {0, 0, 15, 8}, _health) {
         bullet1Pool = std::make_shared<PoolingVector<SimpleBullet2VariableSpeed>>(200);
         radialBulletPool = std::make_shared<PoolingVector<RadialBullet1>>(100);
-        GlobalPools::AddPools({bullet1Pool, radialBulletPool});
+        acceleratingBulletPool = std::make_shared<PoolingVector<AcceleratingBullet1>>(200);
+        GlobalPools::AddPools({bullet1Pool, radialBulletPool, acceleratingBulletPool});
     }
 
     void SetPhase(const BOSS_4_PHASES _newPhase)
@@ -69,27 +78,12 @@ public:
             if (currentPhase1AttacksBeforeSwitching > 2)
             {
                 movementVector = Vector2MoveTowards(movementVector, {}, 0.02f);
-            }
-            if (position.x > 120)
-            {
-                position.x = 120;
-                if (currentPhase1AttacksBeforeSwitching != 1)
+                if (position.x > 120 || position.x < 0)
                     movementVector.x *= -1;
-            } else if (position.x < 0)
-            {
-                position.x = 0;
-                if (currentPhase1AttacksBeforeSwitching != 1)
-                    movementVector.x *= -1;
+                if (position.y > 30 || position.y < 0)
+                    movementVector.y *= -1;
             }
-            if (position.y > 30)
-            {
-                position.y = 30;
-                movementVector.y *= -1;
-            } else if (position.y < 0)
-            {
-                position.y = 0;
-                movementVector.y *= -1;
-            }
+            position = Vector2Clamp(position, {}, {120, 30});
             if (currentPhase1AttacksBeforeSwitching == 0)
             {
                 if (currentPhase1SwitchBackDelay < phase1SwitchBackDelay)
@@ -154,6 +148,28 @@ public:
                     }
                 }
             }
+            break;
+        case PHASE_2:
+            if (position.x < 0 || position.x > 120)
+                movementVector.x *= -1;
+            position = Vector2Clamp(position, {0, 10}, {120, 30});
+            if (--currentPhase2AttackDelay <= 0)
+            {
+                    currentPhase2AttackDelay = phase2AttackDelay;
+                } else if (currentPhase2AttackDelay < 20 && currentPhase2AttackDelay % 5 == 0)
+                {
+                    SoundHandler::PlaySound(THUMP_1);
+                    const auto shotDirection = Vector2Normalize(Vector2Subtract(PlayerHandler::GetPlayer()->GetPosition(), position));
+                    auto stepThing = currentPhase2AttackDelay % 20;
+                    for (int j = -1; j <= 1; j += 2)
+                    {
+                        for (int i = 0; i < 8; i++) {
+                            const Vector2 shotDirection2 = Vector2Rotate(shotDirection, (i) * 0.423598775598 * -j - 0.05f * stepThing);
+                            const Color shotColour = { static_cast<unsigned char>(255 - i * 10), static_cast<unsigned char>(130 - i * 15), 0, 255 };
+                            acceleratingBulletPool->spawn().spawn(position, shotDirection2, shotColour, 1 + 0.05f * stepThing);
+                        }
+                    }
+                }
             break;
         }
         checkPlayerCollision();
