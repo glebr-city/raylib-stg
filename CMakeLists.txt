@@ -156,6 +156,8 @@ add_executable(raylib_stg src/main.cpp
         include/MusicHandler.h
         src/MusicHandler.cpp
         include/Boss4.h
+        include/phases/Boss4Phase1.h
+        include/phases/Boss4Phase2.h
 )
 
 target_sources(raylib_stg
@@ -199,4 +201,4 @@ target_link_options(raylib_stg PUBLIC
 )
 
 
-target_compile_definitions(raylib_stg PRIVATE DEBUG_BUILD=false)
+target_compile_definitions(raylib_stg PRIVATE DEBUG_BUILD=true)

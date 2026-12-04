@@ -85,7 +85,7 @@ public:
     bool PressOK() override
     {
         ConfigHandler::WriteFile();
-        CloseWindow();
+        //CloseWindow();
         exit(0);
         return false;
     }
@@ -537,6 +537,7 @@ public:
     void SetDesiredStage(const int _stage)
     {
         selectedStage = _stage;
+        selectedPhase = 0;
         UpdateText();
     }
     void SetDesiredPhase(const int _phase)

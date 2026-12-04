@@ -4,5 +4,176 @@
 
 #ifndef RAYLIB_STG_BOSS4_H
 #define RAYLIB_STG_BOSS4_H
+#include "Boss.h"
 
+class Boss4 : public Boss
+{
+public:
+    typedef enum
+    {
+        PRE_FIGHT = 0,
+        PHASE_1
+    } BOSS_4_PHASES;
+private:
+    BOSS_4_PHASES bossPhase = PRE_FIGHT;
+    Color drawnColour = WHITE;
+    unsigned int stepsElapsed = 0;
+    static constexpr int phase1AttackDelay = 80;
+    static constexpr int phase1AttackDelayMultiplier = 30;
+    static constexpr int phase1AttacksBeforeSwitching = 5;
+    static constexpr int phase1SwitchBackDelay = 60;
+    int currentPhase1SwitchBackDelay = phase1SwitchBackDelay;
+    int currentPhase1AttacksBeforeSwitching = phase1AttacksBeforeSwitching;
+    int currentPhase1AttackDelay = 40;
+    std::shared_ptr<PoolingVector<SimpleBullet2VariableSpeed>> bullet1Pool;
+    std::shared_ptr<PoolingVector<RadialBullet1>> radialBulletPool;
+    Vector2 movementVector{};
+    void initPhase(const BOSS_4_PHASES _newPhase) {
+        stepsElapsed = -1;
+        switch (_newPhase)
+        {
+        case PRE_FIGHT:
+            break;
+        case PHASE_1:
+            position = {60, 30};
+            break;
+        }
+
+    }
+public:
+    explicit Boss4(const int _health = 1)
+    : Boss(500, {0, 0, 15, 13}, _health) {
+        bullet1Pool = std::make_shared<PoolingVector<SimpleBullet2VariableSpeed>>(200);
+        radialBulletPool = std::make_shared<PoolingVector<RadialBullet1>>(100);
+        GlobalPools::AddPools({bullet1Pool, radialBulletPool});
+    }
+
+    void SetPhase(const BOSS_4_PHASES _newPhase)
+    {
+        bossPhase = _newPhase;
+        initPhase(_newPhase);
+    }
+    void SetSpriteDamage(const uint_fast8_t _damage) {}
+
+    bool doPhysics() override
+    {
+        stepsElapsed++;
+        position += movementVector;
+        collider.x = position.x - (collider.width / 2);
+        collider.y = position.y - (collider.height / 2);
+        switch (bossPhase)
+        {
+        case PRE_FIGHT:
+            return true;
+        case PHASE_1:
+            if (currentPhase1AttacksBeforeSwitching > 2)
+            {
+                movementVector = Vector2MoveTowards(movementVector, {}, 0.02f);
+            }
+            if (position.x > 120)
+            {
+                position.x = 120;
+                if (currentPhase1AttacksBeforeSwitching != 1)
+                    movementVector.x *= -1;
+            } else if (position.x < 0)
+            {
+                position.x = 0;
+                if (currentPhase1AttacksBeforeSwitching != 1)
+                    movementVector.x *= -1;
+            }
+            if (position.y > 30)
+            {
+                position.y = 30;
+                movementVector.y *= -1;
+            } else if (position.y < 0)
+            {
+                position.y = 0;
+                movementVector.y *= -1;
+            }
+            if (currentPhase1AttacksBeforeSwitching == 0)
+            {
+                if (currentPhase1SwitchBackDelay < phase1SwitchBackDelay)
+                {
+                    if (--currentPhase1SwitchBackDelay == 0)
+                    {
+                        currentPhase1AttacksBeforeSwitching = phase1AttacksBeforeSwitching;
+                        currentPhase1SwitchBackDelay = phase1SwitchBackDelay;
+                    }
+                } else
+                {
+                    if (position.x == 120 || position.x == 0)
+                        currentPhase1SwitchBackDelay -= 1;
+                    if (stepsElapsed % 10 == 0)
+                    {
+                        auto shotDirection = Vector2Normalize(Vector2Subtract(PlayerHandler::GetPlayer()->GetPosition(), position));
+                        SoundHandler::PlaySound(CLICK_1);
+                        for (int i = 0; i < 3; i++)
+                        {
+                            Color shotColour = { static_cast<unsigned char>(255 - i * 10), static_cast<unsigned char>(161 - i * 20), 0, 255 };
+                            bullet1Pool->spawn().spawn(1.5f + 0.25f * i, position, shotDirection, shotColour);
+                            bullet1Pool->spawn().spawn(1.5f + 0.25f * i, position + Vector2Rotate(shotDirection, 1.7079632679) * 20, Vector2Rotate(shotDirection, 0.1f * i), shotColour);
+                            bullet1Pool->spawn().spawn(1.5f + 0.25f * i, position  + Vector2Rotate(shotDirection, -1.7079632679) * 20, Vector2Rotate(shotDirection, -0.1f * i), shotColour);
+
+                            shotColour.g *= 0.7f;
+                            bullet1Pool->spawn().spawn(1.5f + 0.25f * i, position  + Vector2Rotate(shotDirection, -0.7f) * 20, Vector2Rotate(shotDirection, -0.7f), shotColour);
+                            bullet1Pool->spawn().spawn(1.5f + 0.25f * i, position + Vector2Rotate(shotDirection, 0.7f) * 20, Vector2Rotate(shotDirection, 0.7f), shotColour);
+                        }
+                    }
+                }
+            } else if (--currentPhase1AttackDelay <= 0)
+            {
+                movementVector = Vector2Rotate({-1, 0}, RNGHandler::GetSeed() % 1024 * 0.00613592315154);
+                if (currentPhase1AttacksBeforeSwitching-- == 2)
+                {
+                    movementVector = {std::copysignf(2, position.x - 60), -1};
+                } else if (currentPhase1AttacksBeforeSwitching == 0)
+                {
+                    movementVector = {std::copysignf(1, 60 - position.x), -1};
+                    position += movementVector;
+                } else {
+                    SoundHandler::PlaySound(THUMP_1);
+                    auto shotDirection = Vector2Normalize(Vector2Subtract(PlayerHandler::GetPlayer()->GetPosition(), position));
+                    for (int j = -1; j <= 1; j += 2)
+                    {
+                        float currentExtraRotation = 0;
+                        for (int i = 0; i < 7; i++) {
+                            const Vector2 shotDirection2 = Vector2Rotate(shotDirection, -j*1.88495559215 + currentExtraRotation);
+                            const Color shotColour = { static_cast<unsigned char>(255 - i * 10), static_cast<unsigned char>(130 - i * 20), 0, 255 };
+                            radialBulletPool->spawn().spawn((1 + 0.15f * i), j * (0.01f - i * 0.0005f), position, shotDirection2, shotColour);
+                            currentExtraRotation += j * 0.2f;
+                        }
+                    }
+
+                    currentPhase1AttackDelay = phase1AttackDelay + phase1AttackDelayMultiplier * (RNGHandler::GetSeed() % 2434 - 1217) * 0.000410846343;
+                    for (int i = 0; i < 4; i++)
+                    {
+                        const Color shotColour = { static_cast<unsigned char>(255 - i * 10), static_cast<unsigned char>(161 - i * 20), 0, 255 };
+                        bullet1Pool->spawn().spawn(1.5f + 0.25f * i, position, shotDirection, shotColour);
+                        bullet1Pool->spawn().spawn(1.5f + 0.25f * i, position, Vector2Rotate(shotDirection, 0.1f * i), shotColour);
+                        bullet1Pool->spawn().spawn(1.5f + 0.25f * i, position, Vector2Rotate(shotDirection, -0.1f * i), shotColour);
+                    }
+                }
+            }
+            break;
+        }
+        checkPlayerCollision();
+        if (checkPlayerBulletCollision())
+            takeDamage();
+        return true;
+    }
+
+    void doPostStep() override
+    {
+        drawnColour = WHITE;
+        int yOffset = 2;
+        if (movementVector.x < -0.2f)
+            yOffset = 1;
+        else if (movementVector.x > 0.2f)
+            yOffset = 0;
+        if (--currentFlashDuration > 0 && GlobalVariables::currentStep() % 61 > 45)
+            drawnColour = RED;
+        SpriteHandler::QueueMyAnimatedSprite({.i=BOSS_4_BASE, .pos=position, .yOffset=yOffset, .l = LAYER_ENEMY, .col = drawnColour});
+    }
+
+};
 #endif //RAYLIB_STG_BOSS4_H

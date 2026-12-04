@@ -29,7 +29,14 @@ public:
             {
                 SpawnedEnemies::Clear();
                 if (!PlayerHandler::GetPlayer()->GetIsDead())
+                {
+                    if (GlobalVariables::GetContinues() == 0)
+                    {
+                        GameHandler::NextPhase();
+                        return true;
+                    }
                     GlobalVariables::SetEndingReached(1);
+                }
                 GameHandler::EndGame();
                 return false;
             }

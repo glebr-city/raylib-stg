@@ -46,6 +46,7 @@ typedef enum {
     BOSS_3_FRAME_BACK,
     BOSS_3_TENDRILS,
     STAGE_3_BACKGROUND,
+    BOSS_4_BASE,
 
     ANIMATED_SPRITE_COUNT,
 } ANIMATED_SPRITES;
@@ -168,7 +169,8 @@ private:
        std::make_unique<MyAnimatedSprite>(MyAnimatedSprite{LoadTexture("resources/sprites/boss3RibcageSpriteSheet.png"), Rectangle {0,0,26,32}, 6}),
        std::make_unique<MyAnimatedSprite>(MyAnimatedSprite{LoadTexture("resources/sprites/boss3FrameBackSpriteSheet.png"), Rectangle {0,0,26,32}, 6}),
        std::make_unique<MyAnimatedSprite>(MyAnimatedSprite{LoadTexture("resources/sprites/boss3TendrilsSpriteSheet.png"), Rectangle {0,0,26,32}, 12}),
-        std::make_unique<MyAnimatedSprite>(MyAnimatedSprite {LoadTexture("resources/sprites/stage3BackgroundSpriteSheet.png"), Rectangle {0,0,360,360}, 50}),
+       std::make_unique<MyAnimatedSprite>(MyAnimatedSprite {LoadTexture("resources/sprites/stage3BackgroundSpriteSheet.png"), Rectangle {0,0,360,360}, 50}),
+       std::make_unique<MyAnimatedSprite>(MyAnimatedSprite{LoadTexture("resources/sprites/boss4SpriteSheet.png"), Rectangle {0,0,13,13}, 40}),
 
    };
     staticSprites = {

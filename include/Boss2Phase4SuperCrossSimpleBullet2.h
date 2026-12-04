@@ -26,13 +26,17 @@ public:
     void spawn(const Vector2 pos, const Vector2 dir, const int index = 0, const Color col = RED)
     {
         SimpleBullet2::spawn(pos, dir, col);
+        position = pos;
         currentPositionOffset = Vector2Zeros;
         bulletIndex = index;
         offsetPosition = position;
+        SetStartOfTickPos();
     }
     Boss2Phase4SuperCrossSimpleBullet2() = default;
     bool doPhysics() override
     {
+        if (!GlobalVariables::GetCurrentPhase()->CanSpawnBullets())
+            return false;
         position = Vector2Add(position, direction * speed);
         if (CheckCollisionRoundBullet(offsetPosition, radius, PlayerHandler::GetPlayer()->GetPosition(), PlayerHandler::GetPlayer()->GetFinalPos(), grazeValue)) {
             DamageHandler::hitPlayer();

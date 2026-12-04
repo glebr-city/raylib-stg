@@ -242,6 +242,8 @@ private:
 
     void firePhase4SuperCrossShot(const int superCrossIndex)
     {
+        if (!GlobalVariables::GetCurrentPhase()->CanSpawnBullets())
+            return;
         currentSuperCrossGlowSteps[superCrossIndex] = superCrossGlowSteps;
         auto _newSuperCrossShotHelper = Boss2Phase4SuperCrossHelper{superCrossBulletPool};
         const Vector2 spawnPos = position + superCrossOffsets[superCrossIndex];

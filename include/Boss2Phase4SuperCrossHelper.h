@@ -27,7 +27,7 @@ public:
 
     }
 
-    virtual bool doPhysics() override
+    bool doPhysics() override
     {
         return false;
     }

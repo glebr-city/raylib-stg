@@ -52,7 +52,7 @@ protected:
 
     static uint8_t currentReplayInputs;
 
-    static const std::array<std::shared_ptr<Stage>, 3> stages;
+    static const std::array<std::shared_ptr<Stage>, 4> stages;
 
     static void setCurrentPhase(const PHASES _desiredPhase)
     {

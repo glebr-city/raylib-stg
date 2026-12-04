@@ -49,6 +49,8 @@ private:
         MusicHandler::StopMusic();
         GlobalVariables::GetCurrentPhase()->InitPhase();
         InputHandler::Reset();
+        CurrentMainLoopHolder::SetMainLoop(DEFAULT_MAIN_LOOP);
+        CurrentMainLoopHolder::SetMainLoop(DEFAULT_MAIN_LOOP);
     }
     static void actuallySwitchPhase()
     {

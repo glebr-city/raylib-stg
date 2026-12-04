@@ -1,0 +1,8 @@
+//
+// Created by n on 04/12/2026.
+//
+
+#ifndef RAYLIB_STG_BOSS4PHASE2_H
+#define RAYLIB_STG_BOSS4PHASE2_H
+
+#endif //RAYLIB_STG_BOSS4PHASE2_H
