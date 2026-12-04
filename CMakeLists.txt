@@ -158,6 +158,8 @@ add_executable(raylib_stg src/main.cpp
         include/Boss4.h
         include/phases/Boss4Phase1.h
         include/phases/Boss4Phase2.h
+        include/Boss4Spawner.h
+        include/Boss4SmallBullet1.h
 )
 
 target_sources(raylib_stg
