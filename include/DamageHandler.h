@@ -38,26 +38,31 @@ private:
         GlobalVariables::GetCurrentPhase()->hitPlayer();
     }
 
-    static int getHitsTaken() {
+    static int GetHitsTaken() {
         return hitsTaken;
     }
 
+    static void ResetHitsTaken()
+    {
+        hitsTaken = 0;
+    }
 
-    static void grazePlayer(int i) {
+
+    static void grazePlayer(int score) {
         if (Player::GetIsDead())
             return;
-        ScoreHandler::AddScore(static_cast<unsigned int>(i * 0.25 * ScoreHandler::getMultiplier()));
+        ScoreHandler::AddScore(static_cast<unsigned int>(score * 0.25 * ScoreHandler::getMultiplier()));
         if (PlayerHandler::GetPlayer()->GetHyperOn())
-            i = static_cast<int>(i * 0.5f);
+            score = static_cast<int>(score * 0.5f);
         if (currentGrazeMetre >= maxGrazeMetre)
         {
             SoundHandler::PlayAnySound({PLAYER_GRAZE_1, PLAYER_GRAZE_2}, false, 0);
             return;
         }
-        if (currentGrazeMetre + i < maxGrazeMetre)
+        if (currentGrazeMetre + score < maxGrazeMetre)
         {
             SoundHandler::PlayAnySound({PLAYER_GRAZE_1, PLAYER_GRAZE_2}, false, 0);
-            currentGrazeMetre = currentGrazeMetre + i;
+            currentGrazeMetre = currentGrazeMetre + score;
             return;
         }
         currentGrazeMetre = maxGrazeMetre;
@@ -66,6 +71,7 @@ private:
 
     static void Reset()
     {
+        ResetHitsTaken();
         stepHit = UINT_FAST32_MAX;
     }
 };

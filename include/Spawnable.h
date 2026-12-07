@@ -10,7 +10,7 @@ class Spawnable : public StepThinker {
 protected:
     Vector2 position{};
     public:
-    virtual void spawn(Vector2 _position) = 0;
+    virtual void spawn(Vector2 _position) {};
     virtual void spawn(const Vector2 _position, unsigned int _scoreValue) {
         position = _position;
     }

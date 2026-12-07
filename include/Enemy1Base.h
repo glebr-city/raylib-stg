@@ -59,7 +59,7 @@ public:
     bool doPhysics() override
     {
         elapsedSteps++;
-        checkPlayerCollision();
+        CheckPlayerCollision();
         if (checkPlayerBulletCollision())
         {
             if (!takeDamage())

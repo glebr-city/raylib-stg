@@ -431,7 +431,12 @@ public:
             if (endingReached == 0)
                 continueCountText = "no continues";
             else
-                continueCountText = "no continues!";
+            {
+                if (DamageHandler::GetHitsTaken() == 0)
+                    continueCountText = "no damage!";
+                else
+                    continueCountText = "no continues!";
+            }
         }
         else if (continuesUsed == 1)
             continueCountText = "1 continue";

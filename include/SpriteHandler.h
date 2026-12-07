@@ -73,6 +73,7 @@ typedef enum {
     ENEMY_2,
     ENEMY_2_2,
     STAGE_3_BACKGROUND_CLOUDS,
+    BOSS_4_LASER,
 
     STATIC_SPRITE_COUNT
 } STATIC_SPRITES;
@@ -97,7 +98,7 @@ struct MyAnimatedSprite{
     Texture2D spriteSheet;
     Rectangle spriteRect;
     int frequency; //How many steps to % by before animating!
-    constexpr MyAnimatedSprite(Texture2D _spriteSheet, Rectangle _spriteRect, int _frequency)
+    constexpr MyAnimatedSprite(const Texture2D& _spriteSheet, const Rectangle _spriteRect, const int _frequency)
     : spriteSheet(_spriteSheet), spriteRect(_spriteRect), frequency(_frequency) {}
 };
 
@@ -195,6 +196,7 @@ private:
        std::make_unique<MyStaticSprite>(MyStaticSprite{LoadTexture("resources/sprites/enemy2SpriteSheet.png"), Vector2{14,11}}),
        std::make_unique<MyStaticSprite>(MyStaticSprite{LoadTexture("resources/sprites/enemy2_2SpriteSheet.png"), Vector2{14,14}}),
        std::make_unique<MyStaticSprite>(MyStaticSprite{LoadTexture("resources/sprites/stage3BackgroundCloudsSpriteSheet.png"), Vector2{360,360}}),
+        std::make_unique<MyStaticSprite>(MyStaticSprite{LoadTexture("resources/sprites/boss4LaserSpriteSheet.png"), Vector2{14,180}}),
     };
 }
     static void DrawMyStaticSprite(const SpriteParametres& opts);

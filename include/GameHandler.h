@@ -31,6 +31,8 @@ private:
         PlayerBullets::clearPlayerBullets();
         LifeHandler::resetLives();
         DamageHandler::Reset();
+        GlobalVariables::ResetDeadPlayerStepsRemaining();
+        GlobalVariables::SetContinuePromptStepsRemaining(1200);
         SoundHandler::StopAllSounds();
         GlobalVariables::ResetContinues();
         GlobalPools::Clear();

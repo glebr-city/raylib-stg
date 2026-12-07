@@ -5,8 +5,8 @@
 #ifndef RAYLIB_STG_GRAZECONSTANTS_H
 #define RAYLIB_STG_GRAZECONSTANTS_H
 
-inline const int maxGrazeMetre = 2475;
-inline const int grazeRadius = 13;
-inline const int grazeDiametre = grazeRadius * 2;
-inline const int grazeRadiusSQ = grazeRadius * grazeRadius;
+inline constexpr int maxGrazeMetre = 2475;
+inline constexpr int grazeRadius = 13;
+inline constexpr int grazeDiametre = grazeRadius * 2;
+inline constexpr int grazeRadiusSQ = grazeRadius * grazeRadius;
 #endif //RAYLIB_STG_GRAZECONSTANTS_H

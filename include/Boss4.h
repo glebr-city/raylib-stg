@@ -6,6 +6,7 @@
 #define RAYLIB_STG_BOSS4_H
 #include "AcceleratingBullet1.h"
 #include "Boss.h"
+#include "Boss4Laser.h"
 #include "Boss4SmallBullet1.h"
 #include "Boss4Spawner.h"
 
@@ -17,6 +18,7 @@ public:
         PRE_FIGHT = 0,
         PHASE_1,
         PHASE_2,
+        PHASE_3,
     } BOSS_4_PHASES;
 private:
     BOSS_4_PHASES bossPhase = PRE_FIGHT;
@@ -26,17 +28,21 @@ private:
     static constexpr int phase1AttackDelayMultiplier = 30;
     static constexpr int phase1AttacksBeforeSwitching = 5;
     static constexpr int phase1SwitchBackDelay = 60;
-    static constexpr int phase2AttackDelay = 73;
+    static constexpr int phase2AttackDelay = 81;
+    static constexpr int phase3LaserAttackDelay = 60;
     int currentPhase1SwitchBackDelay = phase1SwitchBackDelay;
     int currentPhase1AttacksBeforeSwitching = phase1AttacksBeforeSwitching;
     int currentPhase1AttackDelay = 40;
     int currentPhase2AttackDelay = 40;
+    int currentPhase3LaserAttackDelay = phase3LaserAttackDelay;
     std::shared_ptr<PoolingVector<Boss4SmallBullet1>> bullet1Pool;
     std::shared_ptr<PoolingVector<RadialBullet1>> radialBulletPool;
     std::shared_ptr<PoolingVector<AcceleratingBullet1>> acceleratingBulletPool;
     std::shared_ptr<PoolingVector<Boss4Spawner>> spawnerPool;
+    std::shared_ptr<PoolingVector<Boss4Laser>> laserPool;
     std::vector<Boss4Spawner*> spawnedSpawners;
     std::vector<int> spawnedSpawnerSteps;
+    Vector2 phase3LaserSpawnPos{};
 
     Vector2 movementVector{};
     void initPhase(const BOSS_4_PHASES _newPhase) {
@@ -49,19 +55,23 @@ private:
             position = {60, 30};
             break;
         case PHASE_2:
-            movementVector = {1.2f, -1};
+            movementVector = {1, std::copysignf(1.0f, 10 - position.y)};
+            break;
+        case PHASE_3:
+            phase3LaserSpawnPos = {};
             break;
         }
 
     }
 public:
     explicit Boss4(const int _health = 1)
-    : Boss(500, {0, 0, 15, 8}, _health) {
+    : Boss(500, {0, 0, 15, 8}, _health), phase3LaserSpawnPos{} {
         bullet1Pool = std::make_shared<PoolingVector<Boss4SmallBullet1>>(300);
         radialBulletPool = std::make_shared<PoolingVector<RadialBullet1>>(100);
         acceleratingBulletPool = std::make_shared<PoolingVector<AcceleratingBullet1>>(200);
         spawnerPool = std::make_shared<PoolingVector<Boss4Spawner>>(50);
-        GlobalPools::AddPools({bullet1Pool, radialBulletPool, acceleratingBulletPool, spawnerPool});
+        laserPool = std::make_shared<PoolingVector<Boss4Laser>>(50);
+        GlobalPools::AddPools({bullet1Pool, radialBulletPool, acceleratingBulletPool, spawnerPool, laserPool});
     }
 
     void SetPhase(const BOSS_4_PHASES _newPhase)
@@ -98,7 +108,7 @@ public:
                         if (position.x == 120 || position.x == 0)
                             currentPhase1SwitchBackDelay -= 1;
                         if (stepsElapsed % 10 == 0) {
-                            auto shotDirection = Vector2Normalize(
+                            const auto shotDirection = Vector2Normalize(
                                 Vector2Subtract(PlayerHandler::GetPlayer()->GetPosition(), position));
                             SoundHandler::PlaySound(CLICK_1);
                             for (int i = 0; i < 3; i++) {
@@ -133,7 +143,7 @@ public:
                         position += movementVector;
                     } else {
                         SoundHandler::PlaySound(THUMP_1);
-                        auto shotDirection = Vector2Normalize(
+                        const auto shotDirection = Vector2Normalize(
                             Vector2Subtract(PlayerHandler::GetPlayer()->GetPosition(), position));
                         for (int j = -1; j <= 1; j += 2) {
                             float currentExtraRotation = 0;
@@ -185,7 +195,11 @@ public:
                             Vector2 shotDirection = {-1, 0};
                             spawnedSpawnerSteps.at(i) = 40;
                             for (int i = 0; i < 3; i++) {
-                                bullet1Pool->spawn().spawn(1.1f, spawner->GetPosition(), shotDirection, RED);
+                                auto pos = spawner->GetPosition();
+                                for (int j = -1; j <= 1; j++)
+                                {
+                                    bullet1Pool->spawn().spawn(1.1f, pos + shotDirection * j * 3, shotDirection, RED);
+                                }
                                 shotDirection = Vector2Rotate(shotDirection, 1.57079632679);
                             }
                         }
@@ -199,25 +213,51 @@ public:
                     newSpawner.spawn(position, {0, 1}, YELLOW, {copysignf(1, position.x), 0});
                     spawnedSpawners.emplace_back(&newSpawner);
                     spawnedSpawnerSteps.emplace_back(RNGHandler::GetSeed()%63);
-                    currentPhase2AttackDelay = phase2AttackDelay;
-                } else if (currentPhase2AttackDelay < 20 && currentPhase2AttackDelay % 5 == 0) {
+                    currentPhase2AttackDelay = phase2AttackDelay - RNGHandler::GetSeed() % 7;
+                } else if (currentPhase2AttackDelay < 20 && currentPhase2AttackDelay % 4 == 0) {
                     SoundHandler::PlaySound(THUMP_1);
                     const auto shotDirection = Vector2Normalize(
                         Vector2Subtract(PlayerHandler::GetPlayer()->GetPosition(), position));
-                    auto stepThing = currentPhase2AttackDelay % 20;
+                    const auto stepThing = currentPhase2AttackDelay % 20;
+                    const int movementDirection = std::copysign(1, movementVector.x);
                     for (int j = -1; j <= 1; j += 2) {
                         for (int i = 0; i < 8; i++) {
                             const Vector2 shotDirection2 = Vector2Rotate(
-                                shotDirection, (i) * 0.423598775598 * -j - 0.05f * stepThing);
+                                shotDirection, (i) * 0.423598775598 * -j - 0.05f * stepThing * movementDirection);
                             const Color shotColour = {
                                 static_cast<unsigned char>(255 - i * 10), static_cast<unsigned char>(130 - i * 15), 0,255};
-                            acceleratingBulletPool->spawn().spawn(position, shotDirection2, shotColour, 0.5f + 0.05f * stepThing);
+                            acceleratingBulletPool->spawn().spawn({position.x + movementDirection * (20 - stepThing), position.y}, shotDirection2, shotColour, 0.3f + 0.05f * stepThing);
                         }
                     }
                 }
                 break;
+        case PHASE_3:
+            if (!GlobalVariables::GetCurrentPhase()->CanSpawnBullets())
+            {
+                phase3LaserSpawnPos = {-1000, 0};
+                currentPhase3LaserAttackDelay = 40;
+            }
+            if (--currentPhase3LaserAttackDelay == 0)
+            {
+                currentPhase3LaserAttackDelay = phase3LaserAttackDelay;
+                phase3LaserSpawnPos = PlayerHandler::GetPlayer()->GetPosition();
+                phase3LaserSpawnPos.x += RNGHandler::GetSeed() % 60 - 30;
+                laserPool->spawn().spawn(phase3LaserSpawnPos);
+            } else if (false && currentPhase3LaserAttackDelay == phase3LaserAttackDelay - 14)
+            {
+                for (int i = -1; i <= 1; i+=2)
+                {
+                    laserPool->spawn().spawn({phase3LaserSpawnPos.x + i * 6, phase3LaserSpawnPos.y});
+                }
+            }  else if (false && currentPhase3LaserAttackDelay == phase3LaserAttackDelay - 28)
+            {
+                for (int i = -1; i <= 1; i+=2)
+                {
+                    laserPool->spawn().spawn({phase3LaserSpawnPos.x + i * 12, phase3LaserSpawnPos.y});
+                }
+            }
         }
-        checkPlayerCollision();
+        CheckPlayerCollision();
         if (checkPlayerBulletCollision())
             takeDamage();
         return true;

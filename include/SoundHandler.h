@@ -39,6 +39,7 @@ typedef enum
     PLAYER_RESURRECTION,
     FINGER_RUB,
     FINGER_RUB_STRETCHED,
+    LASER,
 
     SOUND_COUNT
 } SOUNDS;
@@ -77,6 +78,7 @@ private:
         sounds.emplace_back("resources/sounds/playerResurrection.mp3");
         sounds.emplace_back("resources/sounds/fingerRub.mp3");
         sounds.emplace_back("resources/sounds/fingerRubStretched.mp3");
+        sounds.emplace_back("resources/sounds/laserSound.mp3");
     }
     static void SetAllSoundPause(bool p);
     static size_t PlaySound(SOUNDS i, bool loop = false);

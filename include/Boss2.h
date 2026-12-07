@@ -524,8 +524,8 @@ public:
             return true;
             break;
         }
-        checkPlayerCollision();
-        checkPlayerCollision(collider2);
+        CheckPlayerCollision();
+        ::CheckPlayerCollision(collider2);
         if (checkPlayerBulletCollision())
             takeDamage();
         if (checkPlayerBulletCollision(collider2))

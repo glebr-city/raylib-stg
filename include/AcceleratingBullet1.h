@@ -48,7 +48,7 @@ public:
             DamageHandler::hitPlayer();
             return false;
         }
-        if (position.x < -10 || position.x > 130 || position.y < -1000 || position.y > 190)
+        if (position.x < -20 || position.x > 140 || position.y < -1000 || position.y > 190)
             return false;
         return true;
     }

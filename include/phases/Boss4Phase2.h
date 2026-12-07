@@ -8,7 +8,7 @@
 
 class Boss4Phase2 : public Boss4Phase1
 {
-    static constexpr int PHASE_2_HEALTH = 70;
+    static constexpr int PHASE_2_HEALTH = 50;
     static constexpr int PHASE_2_TIME = 3300;
     static constexpr Boss4::BOSS_4_PHASES PHASE_2_BOSS_PHASE = Boss4::PHASE_2;
 public:

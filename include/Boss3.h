@@ -180,7 +180,7 @@ public:
                         }
                     }
                 }
-                checkPlayerCollision();
+                CheckPlayerCollision();
                 if (checkPlayerBulletCollision())
                     takeDamage();
                 return true;
@@ -209,7 +209,7 @@ public:
                         }
                         phase2CurrentRotation += 0.728318530718;
                     }
-                checkPlayerCollision();
+                CheckPlayerCollision();
                 if (checkPlayerBulletCollision())
                     takeDamage();
                 return true;
@@ -251,7 +251,7 @@ public:
                     }
                     phase3CurrentRotation += 0.06f;
                 }
-                checkPlayerCollision();
+                CheckPlayerCollision();
                 if (checkPlayerBulletCollision())
                     takeDamage();
                 return true;
@@ -316,7 +316,7 @@ public:
                     }
                 }
             }
-                checkPlayerCollision();
+                CheckPlayerCollision();
                 if (checkPlayerBulletCollision())
                     takeDamage();
                 return true;
@@ -377,7 +377,7 @@ public:
                         }
                     }
                 }
-                checkPlayerCollision();
+                CheckPlayerCollision();
                 if (checkPlayerBulletCollision())
                     takeDamage();
                 return true;

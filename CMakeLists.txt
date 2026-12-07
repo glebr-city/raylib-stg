@@ -160,6 +160,9 @@ add_executable(raylib_stg src/main.cpp
         include/phases/Boss4Phase2.h
         include/Boss4Spawner.h
         include/Boss4SmallBullet1.h
+        include/phases/Boss4Phase3.h
+        include/Boss4Laser.h
+        include/CheckPlayerCollision.h
 )
 
 target_sources(raylib_stg
@@ -171,7 +174,7 @@ target_sources(raylib_stg
 
 
 add_library(raylib STATIC IMPORTED
-        )
+)
 set_target_properties(raylib PROPERTIES
         IMPORTED_LOCATION ${CMAKE_SOURCE_DIR}/lib/libraylib.a
         INTERFACE_INCLUDE_DIRECTORIES ${CMAKE_SOURCE_DIR}/include

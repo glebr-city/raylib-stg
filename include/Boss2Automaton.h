@@ -385,7 +385,7 @@ public:
         elapsedSteps++;
         if (!isDisabled)
         {
-            checkPlayerCollision();
+            CheckPlayerCollision();
             handleShooting();
             if (checkPlayerBulletCollision())
             {

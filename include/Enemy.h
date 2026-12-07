@@ -5,6 +5,7 @@
 #ifndef RAYLIB_STG_ENEMY_H
 #define RAYLIB_STG_ENEMY_H
 
+#include "CheckPlayerCollision.h"
 #include "EphemeraHandler.h"
 #include "PlayerBullet.h"
 #include "PlayerBullets.h"
@@ -46,15 +47,11 @@ public:
         health = _health;
         deathInfo = _deathInfo;
     }
-    static void checkPlayerCollision(const Rectangle _collider)
-    {
-        if (CheckCollisionPointRec(PlayerHandler::GetPlayer().get()->GetFinalPos(), _collider))
-            DamageHandler::hitPlayer();
-    }
 
-    void checkPlayerCollision() const
+
+    void CheckPlayerCollision() const
     {
-        checkPlayerCollision(collider);
+        ::CheckPlayerCollision(collider);
     }
 
     [[nodiscard]] static bool checkPlayerBulletCollision(const Rectangle _collider) {
@@ -90,7 +87,7 @@ public:
     }
 
     bool doPhysics() override {
-        checkPlayerCollision();
+        CheckPlayerCollision();
         if (checkPlayerBulletCollision())
             return takeDamage();
         return true;

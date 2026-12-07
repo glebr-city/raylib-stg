@@ -286,7 +286,7 @@ public:
             }
             break;
         }
-        checkPlayerCollision();
+        CheckPlayerCollision();
         if (checkPlayerBulletCollision())
             takeDamage();
         return true;
