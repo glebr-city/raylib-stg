@@ -12,9 +12,9 @@ class Boss4Laser : public Spawnable
 private:
     static constexpr Vector2 SPRITE_SIZE = {14, 180};
     static constexpr int STEP_FACTOR = 3;
-    static constexpr int ACTIVATION_STEP = 8 * STEP_FACTOR;
-    static constexpr int DEACTIVATION_STEP = 12 * STEP_FACTOR;
-    static constexpr int DISAPPEARANCE_STEP = 17 * STEP_FACTOR;
+    static constexpr int ACTIVATION_STEP = 16 * STEP_FACTOR;
+    static constexpr int DEACTIVATION_STEP = 19 * STEP_FACTOR;
+    static constexpr int DISAPPEARANCE_STEP = 23 * STEP_FACTOR;
     int stepsElapsed = 0;
     bool isActive = false;
     bool hasBeenGrazed = false;

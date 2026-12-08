@@ -29,7 +29,7 @@ private:
     static constexpr int phase1AttacksBeforeSwitching = 5;
     static constexpr int phase1SwitchBackDelay = 60;
     static constexpr int phase2AttackDelay = 81;
-    static constexpr int phase3LaserAttackDelay = 60;
+    static constexpr int phase3LaserAttackDelay = 80;
     int currentPhase1SwitchBackDelay = phase1SwitchBackDelay;
     int currentPhase1AttacksBeforeSwitching = phase1AttacksBeforeSwitching;
     int currentPhase1AttackDelay = 40;
@@ -240,20 +240,25 @@ public:
             if (--currentPhase3LaserAttackDelay == 0)
             {
                 currentPhase3LaserAttackDelay = phase3LaserAttackDelay;
-                phase3LaserSpawnPos = PlayerHandler::GetPlayer()->GetPosition();
-                phase3LaserSpawnPos.x += RNGHandler::GetSeed() % 60 - 30;
+                if (RNGHandler::GetSeed() % 400 >= 300)
+                {
+                    phase3LaserSpawnPos.x = PlayerHandler::GetPlayer()->GetPosition().x;
+                } else
+                    phase3LaserSpawnPos.x = RNGHandler::GetSeed() % 122;
                 laserPool->spawn().spawn(phase3LaserSpawnPos);
-            } else if (false && currentPhase3LaserAttackDelay == phase3LaserAttackDelay - 14)
+            } else if (currentPhase3LaserAttackDelay == phase3LaserAttackDelay - 14)
             {
+                SoundHandler::PlaySound(LASER);
                 for (int i = -1; i <= 1; i+=2)
                 {
-                    laserPool->spawn().spawn({phase3LaserSpawnPos.x + i * 6, phase3LaserSpawnPos.y});
+                    laserPool->spawn().spawn({phase3LaserSpawnPos.x + i * 6, phase3LaserSpawnPos.y}, true);
                 }
-            }  else if (false && currentPhase3LaserAttackDelay == phase3LaserAttackDelay - 28)
+            }  else if (currentPhase3LaserAttackDelay == phase3LaserAttackDelay - 28)
             {
+                SoundHandler::PlaySound(LASER);
                 for (int i = -1; i <= 1; i+=2)
                 {
-                    laserPool->spawn().spawn({phase3LaserSpawnPos.x + i * 12, phase3LaserSpawnPos.y});
+                    laserPool->spawn().spawn({phase3LaserSpawnPos.x + i * 12, phase3LaserSpawnPos.y}, true);
                 }
             }
         }

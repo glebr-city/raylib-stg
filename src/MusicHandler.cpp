@@ -6,7 +6,7 @@
 //
 
 const std::array<std::string, SONG_COUNT> MusicHandler::songPaths{
-    "./resources/music/Cyberjunk.mp3",
+    "",
 };
 
 Music MusicHandler::music{};
