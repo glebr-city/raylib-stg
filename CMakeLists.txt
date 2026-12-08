@@ -108,7 +108,6 @@ add_executable(raylib_stg src/main.cpp
         include/Boss2AutomatonPinkBullet.h
         include/Boss2SmallBullet.h
         include/phases/Boss2Phase2.h
-        include/Boss2CrossBullet1.h
         include/SimpleBullet2VariableSpeed.h
         include/phases/Boss2Phase3.h
         include/phases/Boss2Phase4.h
@@ -163,6 +162,8 @@ add_executable(raylib_stg src/main.cpp
         include/phases/Boss4Phase3.h
         include/Boss4Laser.h
         include/CheckPlayerCollision.h
+        include/phases/Boss4Phase4.h
+        include/GravityBullet.h
 )
 
 target_sources(raylib_stg

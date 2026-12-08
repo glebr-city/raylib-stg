@@ -13,7 +13,7 @@
 class Bullet : public Spawnable {
 protected:
     Vector2 startOfTickPos = {};
-    unsigned int scoreValue;
+    unsigned int scoreValue{};
     static constexpr unsigned int grazeValue = 40;
 
     bool CheckCollisionRoundBullet(const Vector2 _center, const float _radius, const Vector2 p1, Vector2 p2, const int _grazeValue) {
@@ -107,7 +107,6 @@ public:
 
 protected:
     bool hasBeenGrazed = false;
-    static const float radius;
 };
 
 

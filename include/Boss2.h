@@ -6,7 +6,6 @@
 #define RAYLIB_STG_BOSS2_H
 #include "Boss.h"
 #include "Boss2Automaton.h"
-#include "Boss2CrossBullet1.h"
 #include "Boss2Phase4SuperCrossHelper.h"
 #include "Boss2SmallBullet.h"
 
@@ -63,7 +62,7 @@ private:
     std::shared_ptr<PoolingVector<Boss1FastBurstBullet>> simpleBullet1FastPool;
     std::shared_ptr<PoolingVector<Boss2AutomatonPinkBullet>> automatonPinkBulletPool;
     std::shared_ptr<PoolingVector<SimpleBullet2VariableSpeed>> automatonVariableSpeedBulletPool;
-    std::shared_ptr<PoolingVector<Boss2CrossBullet1>> crossBullet1Pool;
+    std::shared_ptr<PoolingVector<SimpleBullet2>> crossBullet1Pool;
     std::shared_ptr<PoolingVector<Boss2Phase4SuperCrossSimpleBullet2>> superCrossBulletPool;
     BOSS_2_PHASES bossPhase = PRE_FIGHT;
     static constexpr std::array<Vector2, 11> smallPartOffsets = {
@@ -346,7 +345,7 @@ public:
     : Boss(500, {0, COLLIDER_Y_OFFSET, 58, 50}, _health)
     {
 
-        crossBullet1Pool = std::make_shared<PoolingVector<Boss2CrossBullet1>>(100);
+        crossBullet1Pool = std::make_shared<PoolingVector<SimpleBullet2>>(100);
         automatonPinkBulletPool = std::make_shared<PoolingVector<Boss2AutomatonPinkBullet>>(300);;
         automatonVariableSpeedBulletPool = std::make_shared<PoolingVector<SimpleBullet2VariableSpeed>>(100);
         smallBulletPool = std::make_shared<PoolingVector<Boss2SmallBullet>>(500);
