@@ -21,6 +21,7 @@ public:
         PHASE_2,
         PHASE_3,
         PHASE_4,
+        PHASE_5,
     } BOSS_4_PHASES;
 private:
     BOSS_4_PHASES bossPhase = PRE_FIGHT;
@@ -46,13 +47,17 @@ private:
     int currentPhase4TimeAtCentre = phase4TimeAtCentre;
     int currentPhase4DiveDuration = phase4DiveDuration;
     typedef enum {
-        DEFAULT,
         MOVING_TO_CENTRE,
         AT_CENTRE,
         MOVING_TO_DIVE,
         DIVING,
     }PHASE_4_STATES;
-    PHASE_4_STATES currentPhase4State = DEFAULT;
+    PHASE_4_STATES currentPhase4State = MOVING_TO_CENTRE;
+    typedef enum {
+        MOVING_TO_SPAWN_SPAWNERS,
+        SPAWNING_SPAWNERS,
+    }PHASE_5_STATES;
+    PHASE_5_STATES currentPhase5State = MOVING_TO_SPAWN_SPAWNERS;
     std::shared_ptr<PoolingVector<Boss4SmallBullet1>> bullet1Pool;
     std::shared_ptr<PoolingVector<RadialBullet1>> radialBulletPool;
     std::shared_ptr<PoolingVector<AcceleratingBullet1>> acceleratingBulletPool;
@@ -66,32 +71,35 @@ private:
     Vector2 movementVector{};
     void initPhase(const BOSS_4_PHASES _newPhase) {
         stepsElapsed = -1;
-        switch (_newPhase) {
-            case PRE_FIGHT:
-                break;
-            case PHASE_1:
-                currentPhase1AttackDelay = 40;
-                position = {60, 30};
-                break;
-            case PHASE_2:
-                currentPhase2AttackDelay = 40;
-                movementVector = {1, std::copysignf(1.0f, 10 - position.y)};
-                break;
-            case PHASE_3:
-                currentPhase3LaserAttackDelay = phase3LaserAttackDelay;
-                currentPhase3DashDelay = 40;
-                phase3LaserSpawnPos = {};
-                break;
-            case PHASE_4:
-                currentPhase4State = MOVING_TO_CENTRE;
-                currentPhase4TimeAtCentre = phase4TimeAtCentre;
-                currentPhase4Rotation = 0;
-                currentPhase4DiveDuration = phase4DiveDuration;
-                break;
-            default:
-                break;
+        switch (_newPhase)
+        {
+        case PRE_FIGHT:
+            break;
+        case PHASE_1:
+            currentPhase1AttackDelay = 40;
+            position = {60, 30};
+            break;
+        case PHASE_2:
+            currentPhase2AttackDelay = 40;
+            movementVector = {1, std::copysignf(1.0f, 10 - position.y)};
+            break;
+        case PHASE_3:
+            currentPhase3LaserAttackDelay = phase3LaserAttackDelay;
+            currentPhase3DashDelay = 40;
+            phase3LaserSpawnPos = {};
+            break;
+        case PHASE_4:
+            currentPhase4State = MOVING_TO_CENTRE;
+            currentPhase4TimeAtCentre = phase4TimeAtCentre;
+            currentPhase4Rotation = 0;
+            currentPhase4DiveDuration = phase4DiveDuration;
+            break;
+        case PHASE_5:
+            currentPhase5State = MOVING_TO_SPAWN_SPAWNERS;
+            break;
+        default:
+            break;
         }
-
     }
 public:
     explicit Boss4(const int _health = 1)
@@ -317,94 +325,141 @@ public:
                     currentPhase4DiveDuration = phase4DiveDuration;
                 }
                 float distanceFromCentreSquared;
-                switch (currentPhase4State) {
-                    case DEFAULT:
+                switch (currentPhase4State)
+                {
+                case MOVING_TO_CENTRE:
+                    distanceFromCentreSquared = Vector2DistanceSqr(position, {60, 90});
+                    if (distanceFromCentreSquared < 0.3f)
+                    {
+                        movementVector = {};
+                        position = {60, 90};
+                        currentPhase4State = AT_CENTRE;
+                        currentPhase4TimeAtCentre = phase4TimeAtCentre;
                         break;
-                    case MOVING_TO_CENTRE:
-                        distanceFromCentreSquared = Vector2DistanceSqr(position, {60, 90});
-                        if (distanceFromCentreSquared < 0.3f) {
-                            movementVector = {};
-                            position = {60, 90};
-                            currentPhase4State = AT_CENTRE;
-                            currentPhase4TimeAtCentre = phase4TimeAtCentre;
-                            break;
-                        } else
-                            movementVector = 0.3f * (Vector2Normalize(Vector2Subtract({60, 90}, position))) *
-                                             std::clamp(distanceFromCentreSquared * 0.005f, 1.5f, 4.0f);
+                    }
+                    else
+                        movementVector = 0.3f * (Vector2Normalize(Vector2Subtract({60, 90}, position))) *
+                            std::clamp(distanceFromCentreSquared * 0.005f, 1.5f, 4.0f);
+                    break;
+                case AT_CENTRE:
+                    SpriteHandler::QueueMyAnimatedSprite({ENEMY_1_4_ORB, position, 0, LAYER_BULLET_LOW});
+                    if (--currentPhase4TimeAtCentre <= 0)
+                    {
+                        currentPhase4State = MOVING_TO_DIVE;
                         break;
-                    case AT_CENTRE:
-                        SpriteHandler::QueueMyAnimatedSprite({ENEMY_1_4_ORB, position, 0, LAYER_BULLET_LOW});
-                        if (--currentPhase4TimeAtCentre <= 0) {
-                            currentPhase4State = MOVING_TO_DIVE;
-                            break;
-                        }
-                        if (phase4TimeAtCentre - currentPhase4TimeAtCentre < 190 && currentPhase4TimeAtCentre % 30 == 0) {
-                            const auto shotDirection = Vector2Normalize(
+                    }
+                    if (currentPhase4TimeAtCentre % 7 == 0)
+                    {
+                        SoundHandler::PlaySound(CLICK_1);
+                    }
+                    if (phase4TimeAtCentre - currentPhase4TimeAtCentre < 190 && currentPhase4TimeAtCentre % 30 == 0)
+                    {
+                        const auto shotDirection = Vector2Normalize(
                             Vector2Subtract(PlayerHandler::GetPlayer()->GetPosition(), position));
-                            for (int j = -1; j <= 1; j += 2) {
-                                for (int i = 0; i < 4; i++) {
-                                    const Vector2 shotDirection2 = Vector2Rotate(
-                                        shotDirection, (i) * 0.6 * -j - 0.05f * currentPhase4TimeAtCentre);
-                                    const Color shotColour = {
-                                        100, static_cast<unsigned char>(130 - i * 15), static_cast<unsigned char>(255 - i * 10),255};
-                                    acceleratingBulletPool->spawn().spawn(position, shotDirection2, shotColour, 0.15f);
-                                }
+                        for (int j = -1; j <= 1; j += 2)
+                        {
+                            for (int i = 0; i < 4; i++)
+                            {
+                                const Vector2 shotDirection2 = Vector2Rotate(
+                                    shotDirection, (i) * 0.6 * -j - 0.05f * currentPhase4TimeAtCentre);
+                                const Color shotColour = {
+                                    100, static_cast<unsigned char>(130 - i * 15),
+                                    static_cast<unsigned char>(255 - i * 10), 255
+                                };
+                                acceleratingBulletPool->spawn().spawn(position, shotDirection2, shotColour, 0.15f);
                             }
                         }
+                    }
 
-                        currentPhase4Rotation += 0.13f;
-                        if (currentPhase4Rotation > 0.7)
-                            currentPhase4Rotation -= 0.7;
-                        if (currentPhase4TimeAtCentre % 5 != 0) {
-                            gravityBulletPool->spawn().spawn(1.2f + (phase4TimeAtCentre - currentPhase4TimeAtCentre) * 0.0017f, position,
-                                Vector2Rotate({0, -1}, -0.35f + currentPhase4Rotation + (RNGHandler::GetSeed() % 200 - 100) * 0.0005f), BLUE);
-                            gravityBulletPool->spawn().spawn(2 + (phase4TimeAtCentre - currentPhase4TimeAtCentre) * 0.0023f, position,
-                                Vector2Rotate({0, -1}, -0.175f + (0.5f * currentPhase4Rotation + (RNGHandler::GetSeed() % 200 - 100) * 0.0005f)), BLUE);
-                        }
-                        break;
-                    case MOVING_TO_DIVE:
-                        movementVector = 0.01f * Vector2Rotate({0.3f, 0.95394f}, static_cast<float>(RNGHandler::GetSeed() % 1024) * 0.000595117188f);
-                        currentPhase4State = DIVING;
-                    case DIVING:
-                        if (--currentPhase4DiveDuration % phase4DiveFireRate == 0) {
-                            for (int i = -1; i <= 1; i += 2) {
-                                for (int j = 0; j < 4; j++) {
-                                    bullet1Pool->spawn().spawn(0.3f + j * 0.05f, position, {static_cast<float>(i), 0}, { static_cast<unsigned char>(253 - j * 20), static_cast<unsigned char>(249 - j * 20), 0, 255 });
-                                }
+                    currentPhase4Rotation += 0.13f;
+                    if (currentPhase4Rotation > 0.7)
+                        currentPhase4Rotation -= 0.7;
+                    if (currentPhase4TimeAtCentre % 5 != 0)
+                    {
+                        gravityBulletPool->spawn().spawn(
+                            1.2f + (phase4TimeAtCentre - currentPhase4TimeAtCentre) * 0.0017f, position,
+                            Vector2Rotate(
+                                {0, -1},
+                                -0.35f + currentPhase4Rotation + (RNGHandler::GetSeed() % 200 - 100) * 0.0005f), BLUE);
+                        gravityBulletPool->spawn().spawn(2 + (phase4TimeAtCentre - currentPhase4TimeAtCentre) * 0.0023f,
+                                                         position,
+                                                         Vector2Rotate(
+                                                             {0, -1},
+                                                             -0.175f + (0.5f * currentPhase4Rotation + (
+                                                                 RNGHandler::GetSeed() % 200 - 100) * 0.0005f)), BLUE);
+                    }
+                    break;
+                case MOVING_TO_DIVE:
+                    movementVector = 0.01f * Vector2Rotate({0.3f, 0.95394f},
+                                                           static_cast<float>(RNGHandler::GetSeed() % 1024) *
+                                                           0.000595117188f);
+                    currentPhase4State = DIVING;
+                case DIVING:
+                    if (--currentPhase4DiveDuration % phase4DiveFireRate == 0)
+                    {
+                        SoundHandler::PlaySound(THUMP_2);
+                        for (int i = -1; i <= 1; i += 2)
+                        {
+                            for (int j = 0; j < 4; j++)
+                            {
+                                bullet1Pool->spawn().spawn(0.3f + j * 0.05f, position, {static_cast<float>(i), 0}, {
+                                                               static_cast<unsigned char>(253 - j * 20),
+                                                               static_cast<unsigned char>(249 - j * 20), 0, 255
+                                                           });
                             }
                         }
-                        if (currentPhase4DiveDuration <= 0 && position.y < 30) {
-                            currentPhase4DiveDuration = phase4DiveDuration;
-                            currentPhase4State = MOVING_TO_CENTRE;
-                        }
-                        if (Vector2LengthSqr(movementVector) < 2.5f) {
-                            movementVector = Vector2Add(Vector2Normalize(movementVector) * 0.02f, movementVector);
-                            movementVector.x = std::copysign(std::min(std::abs(movementVector.x), 0.5f), movementVector.x);
-                        }
-                        if (position.x > 128) {
-                            position.x = -7;
-                            position.y = -7;
-                        }
-                        else if (position.x < -8) {
+                    }
+                    if (currentPhase4DiveDuration <= 0 && position.y < 30)
+                    {
+                        currentPhase4DiveDuration = phase4DiveDuration;
+                        currentPhase4State = MOVING_TO_CENTRE;
+                    }
+                    if (Vector2LengthSqr(movementVector) < 2.5f)
+                    {
+                        movementVector = Vector2Add(Vector2Normalize(movementVector) * 0.02f, movementVector);
+                        movementVector.x = std::copysign(std::min(std::abs(movementVector.x), 0.5f), movementVector.x);
+                    }
+                    if (position.x > 128)
+                    {
+                        position.x = -7;
+                        position.y = -7;
+                    }
+                    else if (position.x < -8)
+                    {
+                        position.x = 127;
+                        position.y = -7;
+                    }
+                    if (position.y > 188)
+                    {
+                        if (position.x < 10)
                             position.x = 127;
-                            position.y = -7;
-                        }
-                        if (position.y > 188) {
-                            if (position.x < 10)
-                                position.x = 127;
-                            else if (position.x > 110)
-                                position.x = -7;
-                            position.y = -7;
-                        }
-                        else if (position.y < -8) {
-                            if (position.x < 13)
-                                position.x = 127;
-                            else if (position.x > 107)
-                                position.x = -7;
-                            position.y = 187;
-                        }
-                        break;
+                        else if (position.x > 110)
+                            position.x = -7;
+                        position.y = -7;
+                    }
+                    else if (position.y < -8)
+                    {
+                        if (position.x < 13)
+                            position.x = 127;
+                        else if (position.x > 107)
+                            position.x = -7;
+                        position.y = 187;
+                    }
+                    break;
                 }
+        case PHASE_5:
+            switch (currentPhase5State)
+            {
+                case MOVING_TO_SPAWN_SPAWNERS:
+                break;
+                case SPAWNING_SPAWNERS:
+                break;
+                default:
+                break;
+            }
+            break;
+            default:
+            break;
         }
         CheckPlayerCollision();
         if (checkPlayerBulletCollision())
