@@ -25,6 +25,7 @@
 #include "phases/Boss4Phase2.h"
 #include "phases/Boss4Phase3.h"
 #include "phases/Boss4Phase4.h"
+#include "phases/Boss4Phase5.h"
 #include "phases/Stage2Phase1.h"
 #include "phases/Stage2Phase2.h"
 #include "phases/Stage2Phase3.h"
@@ -94,13 +95,14 @@ const std::array<PhaseRef, PHASE_COUNT> GlobalVariables::phases = {{
 {[]() -> PhaseHelper* { return new Boss4Phase2(); }},
 {[]() -> PhaseHelper* { return new Boss4Phase3(); }},
 {[]() -> PhaseHelper* { return new Boss4Phase4(); }},
+{[]() -> PhaseHelper* { return new Boss4Phase5(); }},
     }};
 
 const std::array<std::shared_ptr<Stage>, 4> GlobalVariables::stages = {{
     std::make_shared<Stage>("stage 1", std::vector{DIAGONAL_TANKS, PHASE_2, BOSS_1_PHASE_1, BOSS_1_PHASE_2, BOSS_1_PHASE_3, BOSS_1_PHASE_4}),
     std::make_shared<Stage>("stage 2", std::vector{STAGE_2_PHASE_1, STAGE_2_PHASE_2, STAGE_2_PHASE_3, STAGE_2_PHASE_4, STAGE_2_PHASE_5, BOSS_2_PHASE_1, BOSS_2_PHASE_2, BOSS_2_PHASE_3, BOSS_2_PHASE_4, BOSS_2_PHASE_5}),
     std::make_shared<Stage>("stage 3", std::vector{STAGE_3_PHASE_1, STAGE_3_PHASE_2, STAGE_3_PHASE_3, STAGE_3_PHASE_4, STAGE_3_PHASE_5, BOSS_3_PHASE_1, BOSS_3_PHASE_2, BOSS_3_PHASE_3, BOSS_3_PHASE_4, BOSS_3_PHASE_5}),
-    std::make_shared<Stage>("stage 4", std::vector{BOSS_4_PHASE_1, BOSS_4_PHASE_2, BOSS_4_PHASE_3, BOSS_4_PHASE_4}),
+    std::make_shared<Stage>("stage 4", std::vector{BOSS_4_PHASE_1, BOSS_4_PHASE_2, BOSS_4_PHASE_3, BOSS_4_PHASE_4, BOSS_4_PHASE_5}),
     }};
 
 std::array<std::string, PHASE_COUNT> GlobalVariables::phaseNames{};

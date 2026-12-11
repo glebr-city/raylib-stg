@@ -23,7 +23,7 @@ public:
     bool doPhysics() override
     {
         position = Vector2Add(position, direction * speed);
-        if (CheckCollisionRoundBullet(position, radius, PlayerHandler::GetPlayer()->GetPosition(), PlayerHandler::GetPlayer()->GetFinalPos(), grazeValue)) {
+        if (CheckCollisionRoundBullet(position, radius, PlayerHandler::GetPlayer()->GetPosition(), PlayerHandler::GetPlayer()->GetFinalPos(), GetGrazeValue())) {
             DamageHandler::hitPlayer();
             return false;
         }
@@ -42,6 +42,10 @@ public:
 
     void doPostStep() override
     {
+    }
+    virtual int GetGrazeValue()
+    {
+        return grazeValue;
     }
 
 

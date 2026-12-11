@@ -6,6 +6,8 @@
 #define RAYLIB_STG_BOSS4_H
 #include "AcceleratingBullet1.h"
 #include "Boss.h"
+#include "Boss4BouncingSpawner.h"
+#include "Boss4ChainBullet.h"
 #include "Boss4Laser.h"
 #include "Boss4SmallBullet1.h"
 #include "Boss4Spawner.h"
@@ -37,6 +39,7 @@ private:
     static constexpr int phase4TimeAtCentre = 240;
     static constexpr int phase4DiveFireRate = 20;
     static constexpr int phase4DiveDuration = 480;
+    static constexpr int phase5ChainBulletInterval = 20;
     float currentPhase4Rotation = 0;
     int currentPhase1SwitchBackDelay = phase1SwitchBackDelay;
     int currentPhase1AttacksBeforeSwitching = phase1AttacksBeforeSwitching;
@@ -46,6 +49,7 @@ private:
     int currentPhase3DashDelay = 40;
     int currentPhase4TimeAtCentre = phase4TimeAtCentre;
     int currentPhase4DiveDuration = phase4DiveDuration;
+    int currentPhase5TimeSpawningSpawners = 0;
     typedef enum {
         MOVING_TO_CENTRE,
         AT_CENTRE,
@@ -56,6 +60,7 @@ private:
     typedef enum {
         MOVING_TO_SPAWN_SPAWNERS,
         SPAWNING_SPAWNERS,
+        DEFAULT,
     }PHASE_5_STATES;
     PHASE_5_STATES currentPhase5State = MOVING_TO_SPAWN_SPAWNERS;
     std::shared_ptr<PoolingVector<Boss4SmallBullet1>> bullet1Pool;
@@ -67,6 +72,9 @@ private:
     std::vector<Boss4Spawner*> spawnedSpawners;
     std::vector<int> spawnedSpawnerSteps;
     Vector2 phase3LaserSpawnPos{};
+    std::shared_ptr<PoolingVector<Boss4BouncingSpawner>> bouncingSpawnerPool;
+    std::vector<Boss4BouncingSpawner*> spawnedBouncingSpawners;
+    std::shared_ptr<PoolingVector<Boss4ChainBullet>> chainBulletPool;
 
     Vector2 movementVector{};
     void initPhase(const BOSS_4_PHASES _newPhase) {
@@ -96,6 +104,8 @@ private:
             break;
         case PHASE_5:
             currentPhase5State = MOVING_TO_SPAWN_SPAWNERS;
+            currentPhase5TimeSpawningSpawners = 0;
+            movementVector = Vector2Normalize(Vector2Subtract({60, 10}, position));
             break;
         default:
             break;
@@ -110,7 +120,9 @@ public:
         spawnerPool = std::make_shared<PoolingVector<Boss4Spawner>>(50);
         laserPool = std::make_shared<PoolingVector<Boss4Laser>>(50);
         gravityBulletPool = std::make_shared<PoolingVector<GravityBullet>>(500);
-        GlobalPools::AddPools({bullet1Pool, radialBulletPool, acceleratingBulletPool, spawnerPool, laserPool, gravityBulletPool});
+        bouncingSpawnerPool = std::make_shared<PoolingVector<Boss4BouncingSpawner>>(10);
+        chainBulletPool = std::make_shared<PoolingVector<Boss4ChainBullet>>(100);
+        GlobalPools::AddPools({bullet1Pool, radialBulletPool, acceleratingBulletPool, spawnerPool, laserPool, gravityBulletPool, bouncingSpawnerPool, chainBulletPool});
     }
 
     void SetPhase(const BOSS_4_PHASES _newPhase)
@@ -448,12 +460,107 @@ public:
                     break;
                 }
         case PHASE_5:
+            Boss4BouncingSpawner* newBouncer;
+            Vector2 bouncerShotDirection;
+            if (!GlobalVariables::GetCurrentPhase()->CanSpawnBullets())
+            {
+                currentPhase5TimeSpawningSpawners = 0;
+                currentPhase5State = MOVING_TO_SPAWN_SPAWNERS;
+                spawnedBouncingSpawners.clear();
+                break;
+            }
+                for (int i=0; i < spawnedBouncingSpawners.size(); i++)
+                {
+                    const auto bouncer = spawnedBouncingSpawners.at(i);
+                    if (bouncer->GetHasDespawned())
+                    {
+                        spawnedBouncingSpawners.erase(spawnedBouncingSpawners.begin() + i);
+                        i--;
+                        continue;
+                    }
+                    Vector2 bouncerPos = bouncer->GetPosition();
+                    Vector2 direction = Vector2Normalize(Vector2Subtract(bouncerPos, position));
+                    Vector2 bouncerMovementVector = bouncer->GetInterpolatedMovementVector();
+                    float totalDistance = Vector2Distance(position, bouncerPos);
+                    float distanceMidpoint = totalDistance * 0.5f;
+                    float distanceCovered = phase5ChainBulletInterval;
+                    Vector2 currentSpawnPos = position;
+                    while (distanceCovered < totalDistance) {
+                        auto distanceFromMidpoint = std::abs(distanceCovered - distanceMidpoint);
+                        Color bulletColour = {static_cast<unsigned char>(100 + distanceCovered * 0.7f), static_cast<unsigned char>(255 - distanceCovered * 0.7f), 70, 255};
+                        for (int sign = -1; sign <= 1; sign += 2)
+                        {
+                            auto tempSpawnPos = Vector2Add(currentSpawnPos, Vector2Normalize(Vector2Subtract(currentSpawnPos, bouncerMovementVector)) * std::max(0.0f, (110 - distanceFromMidpoint) * 0.2f) * sign);
+                            tempSpawnPos += direction * sign * 2;
+                            chainBulletPool->spawn().spawn(tempSpawnPos, direction, bulletColour);
+                        }
+                        currentSpawnPos += direction * phase5ChainBulletInterval;
+                        distanceCovered += phase5ChainBulletInterval;
+                    };
+
+                }
             switch (currentPhase5State)
             {
                 case MOVING_TO_SPAWN_SPAWNERS:
+                distanceFromCentreSquared = Vector2DistanceSqr(position, {60, 10});
+                if (distanceFromCentreSquared < 0.3f)
+                {
+                    movementVector = {};
+                    position = {60, 10};
+                    currentPhase5TimeSpawningSpawners = 0;
+                    currentPhase5State = SPAWNING_SPAWNERS;
+                    break;
+                }
+                else
+                    movementVector = 0.3f * (Vector2Normalize(Vector2Subtract({60, 10}, position))) *
+                        std::clamp(distanceFromCentreSquared * 0.005f, 1.5f, 4.0f);
                 break;
                 case SPAWNING_SPAWNERS:
+                if (++currentPhase5TimeSpawningSpawners > 120)
+                {
+                    currentPhase5State = DEFAULT;
+                    movementVector = {0.4f, 0};
+                    currentPhase5TimeSpawningSpawners = 0;
+                    break;
+                }
+                if (currentPhase5TimeSpawningSpawners == 1)
+                {
+                    SoundHandler::PlaySound(THUMP_1);
+                    newBouncer = &bouncingSpawnerPool->spawn();
+                    bouncerShotDirection = Vector2Rotate({0.707107, 0.707107}, -0.3f + RNGHandler::GetSeed() % 300 * 0.001f);
+                    newBouncer->spawn(bullet1Pool, position, bouncerShotDirection, YELLOW);
+                    spawnedBouncingSpawners.emplace_back(newBouncer);
+                    break;
+                }
+                if (currentPhase5TimeSpawningSpawners == 60)
+                {
+                    SoundHandler::PlaySound(THUMP_1);
+                    newBouncer = &bouncingSpawnerPool->spawn();
+                    bouncerShotDirection = Vector2Rotate({-0.707107, 0.707107}, -0.3f + RNGHandler::GetSeed() % 300 * 0.001f);
+                    newBouncer->spawn(bullet1Pool, position, bouncerShotDirection, YELLOW);
+                    spawnedBouncingSpawners.emplace_back(newBouncer);
+                    break;
+                }
                 break;
+                case DEFAULT:
+                if (position.x < 0)
+                {
+                    position.x = 0;
+                    movementVector.x *= -1;
+                } else if (position.x > 120)
+                {
+                    position.x = 120;
+                    movementVector.x *= -1;
+                }
+                if (position.y < 0)
+                {
+                    position.y = 0;
+                    movementVector.y *= -1;
+                } else if (position.y > 180)
+                {
+                    position.y = 180;
+                    movementVector.y *= -1;
+                }
                 default:
                 break;
             }

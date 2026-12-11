@@ -165,6 +165,8 @@ add_executable(raylib_stg src/main.cpp
         include/phases/Boss4Phase4.h
         include/GravityBullet.h
         include/phases/Boss4Phase5.h
+        include/Boss4BouncingSpawner.h
+        include/Boss4ChainBullet.h
 )
 
 target_sources(raylib_stg

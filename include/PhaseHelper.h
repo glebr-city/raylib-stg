@@ -45,6 +45,7 @@ typedef enum {
     BOSS_4_PHASE_2,
     BOSS_4_PHASE_3,
     BOSS_4_PHASE_4,
+    BOSS_4_PHASE_5,
 
     PHASE_COUNT
 } PHASES;
