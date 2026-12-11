@@ -36,7 +36,7 @@ private:
 
     int GetGrazeValue() override
     {
-        return 0;
+        return 1;
     }
 };
 #endif //RAYLIB_STG_BOSS4CHAINBULLET_H

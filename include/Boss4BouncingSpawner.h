@@ -84,7 +84,7 @@ public:
                         {0, 1}, currentRotation + stepsSinceBounce * 0.05f);
                     const Color shotColour = {
                         static_cast<unsigned char>(255 - i * 10), static_cast<unsigned char>(130 - i * 15), 0,255};
-                    bullet1Pool->spawn().spawn(1, position, shotDirection, shotColour);
+                    bullet1Pool->spawn().spawn(1.3f, position, shotDirection, shotColour);
                     currentRotation += 0.45f;
                 }
             }

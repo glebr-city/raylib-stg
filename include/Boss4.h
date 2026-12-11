@@ -24,6 +24,7 @@ public:
         PHASE_3,
         PHASE_4,
         PHASE_5,
+        PHASE_6,
     } BOSS_4_PHASES;
 private:
     BOSS_4_PHASES bossPhase = PRE_FIGHT;
@@ -80,36 +81,38 @@ private:
     Vector2 movementVector{};
     void initPhase(const BOSS_4_PHASES _newPhase) {
         stepsElapsed = -1;
-        switch (_newPhase)
-        {
-        case PRE_FIGHT:
-            break;
-        case PHASE_1:
-            currentPhase1AttackDelay = 40;
-            position = {60, 30};
-            break;
-        case PHASE_2:
-            currentPhase2AttackDelay = 40;
-            movementVector = {1, std::copysignf(1.0f, 10 - position.y)};
-            break;
-        case PHASE_3:
-            currentPhase3LaserAttackDelay = phase3LaserAttackDelay;
-            currentPhase3DashDelay = 40;
-            phase3LaserSpawnPos = {};
-            break;
-        case PHASE_4:
-            currentPhase4State = MOVING_TO_CENTRE;
-            currentPhase4TimeAtCentre = phase4TimeAtCentre;
-            currentPhase4Rotation = 0;
-            currentPhase4DiveDuration = phase4DiveDuration;
-            break;
-        case PHASE_5:
-            currentPhase5State = MOVING_TO_SPAWN_SPAWNERS;
-            currentPhase5TimeSpawningSpawners = 0;
-            movementVector = Vector2Normalize(Vector2Subtract({60, 10}, position));
-            break;
-        default:
-            break;
+        switch (_newPhase) {
+            case PRE_FIGHT:
+                break;
+            case PHASE_1:
+                currentPhase1AttackDelay = 40;
+                position = {60, 30};
+                break;
+            case PHASE_2:
+                currentPhase2AttackDelay = 40;
+                movementVector = {1, std::copysignf(1.0f, 10 - position.y)};
+                break;
+            case PHASE_3:
+                currentPhase3LaserAttackDelay = phase3LaserAttackDelay;
+                currentPhase3DashDelay = 40;
+                phase3LaserSpawnPos = {};
+                break;
+            case PHASE_4:
+                currentPhase4State = MOVING_TO_CENTRE;
+                currentPhase4TimeAtCentre = phase4TimeAtCentre;
+                currentPhase4Rotation = 0;
+                currentPhase4DiveDuration = phase4DiveDuration;
+                break;
+            case PHASE_5:
+                currentPhase5State = MOVING_TO_SPAWN_SPAWNERS;
+                currentPhase5TimeSpawningSpawners = 0;
+                movementVector = Vector2Normalize(Vector2Subtract({60, 10}, position));
+                break;
+            case PHASE_6:
+                movementVector = {};
+                break;
+            default:
+                break;
         }
     }
 public:
@@ -460,6 +463,7 @@ public:
                     }
                     break;
                 }
+                break;
         case PHASE_5:
             //Fire bullets at the top of the screen.
             if (stepsElapsed % 10 == 0)
@@ -507,20 +511,23 @@ public:
                         {
                             auto tempSpawnPos = Vector2Add(currentSpawnPos, Vector2Normalize(Vector2Subtract(currentSpawnPos, bouncerMovementVector)) * std::max(0.0f, (110 - distanceFromMidpoint) * 0.2f) * sign);
                             tempSpawnPos += direction * sign * 2;
+                            tempSpawnPos += direction * std::max(0.0f, 110 - distanceFromMidpoint) * 0.1f;
                             chainBulletPool->spawn().spawn(tempSpawnPos, direction, bulletColour);
                         }
                         currentSpawnPos += direction * phase5ChainBulletInterval;
                         distanceCovered += phase5ChainBulletInterval;
                     };
-                    for (int sign = -1; sign <= 1; sign += 2)
-                    {
-                        Vector2 radialBulletDirection = Vector2Rotate(direction, sign * phase5CurrentRadialBulletRotation);
-                        for (int j=0; j < 3; j++)
+                    for (int extraBullet = 0; extraBullet < 2; extraBullet++) {
+                        for (int sign = -1; sign <= 1; sign += 2)
                         {
-                            Vector2 radialBulletPosition = bouncerPos - radialBulletDirection * j * 15;
-                            chainBulletPool->spawn().spawn(radialBulletPosition, direction, RED);
-                            radialBulletPosition = bouncerPos + radialBulletDirection * j * 15;
-                            chainBulletPool->spawn().spawn(radialBulletPosition, direction, RED);
+                            Vector2 radialBulletDirection = Vector2Rotate(direction, sign * phase5CurrentRadialBulletRotation + extraBullet * 0.02f);
+                            for (int j=0; j < 3; j++)
+                            {
+                                Vector2 radialBulletPosition = bouncerPos - radialBulletDirection * j * 15;
+                                chainBulletPool->spawn().spawn(radialBulletPosition, direction, RED);
+                                radialBulletPosition = bouncerPos + radialBulletDirection * j * 15;
+                                chainBulletPool->spawn().spawn(radialBulletPosition, direction, RED);
+                            }
                         }
                     }
 
@@ -591,6 +598,8 @@ public:
                 break;
             }
             break;
+            case PHASE_6:
+                break;
             default:
             break;
         }
