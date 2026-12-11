@@ -50,6 +50,7 @@ private:
     int currentPhase4TimeAtCentre = phase4TimeAtCentre;
     int currentPhase4DiveDuration = phase4DiveDuration;
     int currentPhase5TimeSpawningSpawners = 0;
+    float phase5CurrentRadialBulletRotation = 0;
     typedef enum {
         MOVING_TO_CENTRE,
         AT_CENTRE,
@@ -460,6 +461,20 @@ public:
                     break;
                 }
         case PHASE_5:
+            //Fire bullets at the top of the screen.
+            if (stepsElapsed % 10 == 0)
+            {
+                Vector2 tempPos = Vector2Add(position, {0, sin(stepsElapsed * 0.03f) * 10});
+                for (int i = -1; i <= 2; i += 2)
+                {
+                    acceleratingBulletPool->spawn().spawn(tempPos, {static_cast<float>(i), 0}, ORANGE, 1);
+                }
+            }
+            phase5CurrentRadialBulletRotation += 0.01f;
+            if (phase5CurrentRadialBulletRotation > PI)
+            {
+                phase5CurrentRadialBulletRotation -= PI;
+            }
             Boss4BouncingSpawner* newBouncer;
             Vector2 bouncerShotDirection;
             if (!GlobalVariables::GetCurrentPhase()->CanSpawnBullets())
@@ -497,6 +512,17 @@ public:
                         currentSpawnPos += direction * phase5ChainBulletInterval;
                         distanceCovered += phase5ChainBulletInterval;
                     };
+                    for (int sign = -1; sign <= 1; sign += 2)
+                    {
+                        Vector2 radialBulletDirection = Vector2Rotate(direction, sign * phase5CurrentRadialBulletRotation);
+                        for (int j=0; j < 3; j++)
+                        {
+                            Vector2 radialBulletPosition = bouncerPos - radialBulletDirection * j * 15;
+                            chainBulletPool->spawn().spawn(radialBulletPosition, direction, RED);
+                            radialBulletPosition = bouncerPos + radialBulletDirection * j * 15;
+                            chainBulletPool->spawn().spawn(radialBulletPosition, direction, RED);
+                        }
+                    }
 
                 }
             switch (currentPhase5State)
