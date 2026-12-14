@@ -77,10 +77,12 @@ private:
     std::shared_ptr<PoolingVector<Boss4BouncingSpawner>> bouncingSpawnerPool;
     std::vector<Boss4BouncingSpawner*> spawnedBouncingSpawners;
     std::shared_ptr<PoolingVector<Boss4ChainBullet>> chainBulletPool;
+    std::vector<RadialBullet1*> phase6SpawnedRadialBullets;
 
     Vector2 movementVector{};
     void initPhase(const BOSS_4_PHASES _newPhase) {
         stepsElapsed = -1;
+        RadialBullet1* radialBullet;
         switch (_newPhase) {
             case PRE_FIGHT:
                 break;
@@ -110,10 +112,42 @@ private:
                 break;
             case PHASE_6:
                 movementVector = {};
+            position = {60, 90};
+            for (int x=-1; x<=1; x += 2)
+            {
+                for (int y=-1; y<=1; y += 2)
+                {
+                    radialBullet = &radialBulletPool->spawn();
+                    radialBullet->spawn(0, 0.02f, position, Vector2{x, y}, RED, 50);
+                    phase6SpawnedRadialBullets.emplace_back(radialBullet);
+                }
+            }
                 break;
             default:
                 break;
         }
+    }
+
+    void createChain(const Vector2 targetPos, const float interval, const Vector2 bouncerMovementVector = {}) const
+    {
+        const Vector2 direction = Vector2Normalize(Vector2Subtract(targetPos, position));
+        const float totalDistance = Vector2Distance(position, targetPos);
+        const float distanceMidpoint = totalDistance * 0.5f;
+        float distanceCovered = interval;
+        Vector2 currentSpawnPos = position;
+        while (distanceCovered < totalDistance) {
+            const auto distanceFromMidpoint = std::abs(distanceCovered - distanceMidpoint);
+            const Color bulletColour = {static_cast<unsigned char>(100 + distanceCovered * 0.7f), static_cast<unsigned char>(255 - distanceCovered * 0.7f), 70, 255};
+            for (int sign = -1; sign <= 1; sign += 2)
+            {
+                auto tempSpawnPos = Vector2Add(currentSpawnPos, Vector2Normalize(Vector2Subtract(currentSpawnPos, bouncerMovementVector)) * std::max(0.0f, (110 - distanceFromMidpoint) * 0.2f) * sign);
+                tempSpawnPos += direction * sign * 2;
+                tempSpawnPos += direction * std::max(0.0f, 110 - distanceFromMidpoint) * 0.1f;
+                chainBulletPool->spawn().spawn(tempSpawnPos, direction, bulletColour);
+            }
+            currentSpawnPos += direction * interval;
+            distanceCovered += interval;
+        };
     }
 public:
     explicit Boss4(const int _health = 1)
@@ -499,24 +533,8 @@ public:
                     }
                     Vector2 bouncerPos = bouncer->GetPosition();
                     Vector2 direction = Vector2Normalize(Vector2Subtract(bouncerPos, position));
-                    Vector2 bouncerMovementVector = bouncer->GetInterpolatedMovementVector();
                     float totalDistance = Vector2Distance(position, bouncerPos);
-                    float distanceMidpoint = totalDistance * 0.5f;
-                    float distanceCovered = phase5ChainBulletInterval;
-                    Vector2 currentSpawnPos = position;
-                    while (distanceCovered < totalDistance) {
-                        auto distanceFromMidpoint = std::abs(distanceCovered - distanceMidpoint);
-                        Color bulletColour = {static_cast<unsigned char>(100 + distanceCovered * 0.7f), static_cast<unsigned char>(255 - distanceCovered * 0.7f), 70, 255};
-                        for (int sign = -1; sign <= 1; sign += 2)
-                        {
-                            auto tempSpawnPos = Vector2Add(currentSpawnPos, Vector2Normalize(Vector2Subtract(currentSpawnPos, bouncerMovementVector)) * std::max(0.0f, (110 - distanceFromMidpoint) * 0.2f) * sign);
-                            tempSpawnPos += direction * sign * 2;
-                            tempSpawnPos += direction * std::max(0.0f, 110 - distanceFromMidpoint) * 0.1f;
-                            chainBulletPool->spawn().spawn(tempSpawnPos, direction, bulletColour);
-                        }
-                        currentSpawnPos += direction * phase5ChainBulletInterval;
-                        distanceCovered += phase5ChainBulletInterval;
-                    };
+                    createChain(bouncerPos, phase5ChainBulletInterval);
                     for (int extraBullet = 0; extraBullet < 2; extraBullet++) {
                         for (int sign = -1; sign <= 1; sign += 2)
                         {
@@ -598,7 +616,22 @@ public:
                 break;
             }
             break;
-            case PHASE_6:
+        case PHASE_6:
+            for (int i=0; i < phase6SpawnedRadialBullets.size(); i++)
+            {
+                const auto radialBullet = phase6SpawnedRadialBullets.at(i);
+                if (radialBullet->GetHasDespawned())
+                {
+                    phase6SpawnedRadialBullets.erase(phase6SpawnedRadialBullets.begin() + i);
+                    i--;
+                    continue;
+                }
+                Vector2 bulletPos = radialBullet->GetPosition();
+                Vector2 direction = Vector2Normalize(Vector2Subtract(bulletPos, position));
+                float totalDistance = Vector2Distance(position, bulletPos);
+                createChain(bulletPos, phase5ChainBulletInterval);
+
+            }
                 break;
             default:
             break;
