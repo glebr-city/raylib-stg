@@ -67,16 +67,20 @@ private:
         return true;
     }
 
-    void spawn(const EnemySpawnParametres _params) override {
+    void spawn(const EnemySpawnParametres _params, const float _startingSpeed) {
         bullets.clear();
         bulletPositions.clear();
         bullets.emplace_back(&bulletPool->spawn());
         bullets.at(0)->spawn(_params.pos);
         bulletPositions.emplace_back(_params.pos);
         currentDirection = Vector2Normalize(Vector2Subtract(PlayerHandler::GetPlayer()->GetFinalPos(), _params.pos));
-        currentSpeed = 1.25f;
+        currentSpeed = _startingSpeed;
         position = _params.pos;
     };
+
+    void spawn(const EnemySpawnParametres _params) override {
+        spawn(_params, 1.25f);
+    }
 
     void doPostStep() override{};
 

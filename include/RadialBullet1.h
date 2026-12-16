@@ -14,6 +14,14 @@ class RadialBullet1 : public SimpleBullet1VariableSpeed
     Vector2 pivotPosition{};
     float extraOffset = 0;
     bool hasDespawned = false;
+
+    virtual bool checkOutOfBounds() {
+        if (position.x < -10 || position.x > 130 || position.y < -100 || position.y > 190)
+        {
+            return true;
+        }
+        return false;
+    }
     public:
     RadialBullet1() {
         grazeValue = 60;
@@ -26,7 +34,7 @@ class RadialBullet1 : public SimpleBullet1VariableSpeed
         angularSpeed = _angularSpeed;
         pivotPosition = pos;
         hasDespawned = false;
-    };
+    }
 
     bool doPhysics() override
     {
@@ -38,12 +46,15 @@ class RadialBullet1 : public SimpleBullet1VariableSpeed
             hasDespawned = true;
             return false;
         }
-        if (position.x < -20 || position.x > 140 || position.y < -100 || position.y > 200)
+        if (checkOutOfBounds())
         {
             hasDespawned = true;
             return false;
         }
         return true;
+    }
+    void SetPivotPosition(const Vector2 _newPos) {
+        pivotPosition = _newPos;
     }
     [[nodiscard]] bool GetHasDespawned() const
     {
