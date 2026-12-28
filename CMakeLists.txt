@@ -169,6 +169,8 @@ add_executable(raylib_stg src/main.cpp
         include/Boss4ChainBullet.h
         include/phases/Boss4Phase6.h
         include/Boss4RadialBullet.h
+        include/Boss4FakeLaser.h
+        include/SongList.h
 )
 
 target_sources(raylib_stg
@@ -205,6 +207,7 @@ add_custom_command(TARGET raylib_stg PRE_BUILD
 target_compile_options(raylib_stg PUBLIC
         -ffunction-sections
         -fdata-sections
+        -march=x86-64
 )
 
 target_link_options(raylib_stg PUBLIC

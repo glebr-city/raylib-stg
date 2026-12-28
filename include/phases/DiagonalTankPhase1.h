@@ -20,7 +20,7 @@ private:
     std::shared_ptr<PoolingVector<SimpleBullet1>> bigEnemy1Bullet2Pool;
     bool switchEarly = false;
 public:
-    DiagonalTankPhase1() : PhaseHelper("Diagonal Tanks", {}, {0, -0.2f}, BACKGROUND_STAGE_1)
+    DiagonalTankPhase1() : PhaseHelper("Diagonal Tanks", {}, {0, -0.2f}, BACKGROUND_STAGE_1, SONG_STAGE_1)
     {
         diagonalTankBulletPool = std::make_shared<PoolingVector<SimpleBullet2>>(55);
         enemy1BulletPool = std::make_shared<PoolingVector<SimpleBullet2>>(30);

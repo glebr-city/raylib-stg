@@ -5,10 +5,11 @@
 #ifndef RAYLIB_STG_BOSS3PHASE5_H
 #define RAYLIB_STG_BOSS3PHASE5_H
 #include "Boss3Phase1.h"
+#include "Boss4.h"
 
 class Boss3Phase5 : public Boss3Phase1
 {
-    static constexpr int PHASE_5_HEALTH = 100;
+    static constexpr int PHASE_5_HEALTH = 10;
     static constexpr int PHASE_5_TIME = 4800;
     static constexpr Boss3::BOSS_3_PHASES PHASE_5_BOSS_PHASE = Boss3::PHASE_5;
     bool isWaiting = false;
@@ -16,8 +17,21 @@ class Boss3Phase5 : public Boss3Phase1
     void killBoss()
     {
         currentWaitSteps = 0;
-        boss3->SetPhase(Boss3::PHASE_ESCAPE);
+        if (GlobalVariables::GetContinues() == 0)
+        {
+            boss3->SetPhase(Boss3::PHASE_DEFEAT);
+            extraWaitingTime += 180;
+            spawnBoss4();
+        }else
+            boss3->SetPhase(Boss3::PHASE_ESCAPE);
         HUDHandler::endBoss();
+    }
+    static void spawnBoss4()
+    {
+        auto boss4 = std::make_shared<Boss4>();
+        boss4->spawn({.pos=Vector2(60, 30), .id = 501});
+        boss4->SetPhase(Boss4::BOSS_3_CUTSCENE);
+        SpawnedEnemies::spawnEnemy(boss4);
     }
 public:
     Boss3Phase5() : Boss3Phase1("Boss3Phase5", PHASE_5_HEALTH, PHASE_5_TIME, PHASE_5_BOSS_PHASE, 4, Boss3::PRE_PHASE_5) {};

@@ -17,6 +17,7 @@ public:
     {
         EXPLOSION_SMALL,
         BOSS_2_EXPLOSION,
+        BOSS_3_EXPLOSION,
 
         EPHEMERA_COUNT
     }EPHEMERAE;
@@ -54,6 +55,12 @@ public:
             {
                 e = std::make_unique<Boss2Explosion>(_pos, _layer);
             }
+            break;
+        case BOSS_3_EXPLOSION:
+            {
+                e = std::make_unique<Boss3Explosion>(_pos, _layer);
+            }
+            break;
         default:
             break;
         }

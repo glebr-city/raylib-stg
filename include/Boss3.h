@@ -9,6 +9,7 @@
 #include "Boss3ColourShiftBullet.h"
 #include "Boss3Phase3Bullet1.h"
 #include "Boss3Phase3Explosive.h"
+#include "Boss4FakeLaser.h"
 #include "RadialBullet1.h"
 #include "SimpleBullet1VariableSpeed.h"
 
@@ -45,6 +46,7 @@ private:
     Vector2 phase4MovementTarget{};
     Vector2 phase5CurrentOffsetDirection{};
     bool phase4CounterClockwise = false;
+    int currentPhaseDefeatWaitSteps = INT16_MAX;
     std::shared_ptr<PoolingVector<SimpleBullet1VariableSpeed>> simpleBullet1VariableSpeedPool;
     std::shared_ptr<PoolingVector<Boss3ColourShiftBullet>> colourShiftBulletPool;
     std::shared_ptr<PoolingVector<SimpleBullet2VariableSpeed>> simpleBullet2VariableSpeedPool;
@@ -52,6 +54,7 @@ private:
     std::shared_ptr<PoolingVector<Boss3Phase3Bullet1>> phase3Pool;
     std::vector<Boss3Phase3Bullet1*> phase3FiredBullets;
     std::shared_ptr<PoolingVector<RadialBullet1>> radialBulletPool;
+    std::shared_ptr<PoolingVector<Boss4FakeLaser>> laserPool;
 
     void initPhase(const BOSS_3_PHASES _newPhase) {
         stepsElapsed = -1;
@@ -124,9 +127,18 @@ private:
                     radialBulletPool = std::make_shared<PoolingVector<RadialBullet1> >(500);
                     GlobalPools::AddPool(radialBulletPool);
                 }
+            break;
             case PHASE_DEFEAT:
+            SetSpriteDamage(4);
+            if (laserPool == nullptr) {
+                laserPool = std::make_shared<PoolingVector<Boss4FakeLaser>>(1);
+                GlobalPools::AddPool(laserPool);
+            }
+            laserPool->spawn().spawn(position);
+            currentPhaseDefeatWaitSteps = Boss4Laser::ACTIVATION_STEP;
                 break;
         case PHASE_ESCAPE:
+            MusicHandler::PlaySong(SONG_NULL);
             SetSpriteDamage(4);
             break;
             default:
@@ -381,6 +393,14 @@ public:
                 if (checkPlayerBulletCollision())
                     takeDamage();
                 return true;
+        case PHASE_DEFEAT:
+            if (currentPhaseDefeatWaitSteps-- == 0)
+            {
+                MusicHandler::PlaySong(SONG_NULL);
+                EphemeraHandler::Spawn(position, EphemeraHandler::BOSS_3_EXPLOSION);
+                return false;
+            }
+            return true;
         case PHASE_ESCAPE:
             if (Vector2DistanceSqr(position, {130, -20}) > 1) {
                 position = Vector2MoveTowards(position, {130, -20}, 1.2f);

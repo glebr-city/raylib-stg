@@ -49,6 +49,7 @@ private:
         BackgroundHandler::SetBackground(GlobalVariables::GetCurrentPhase()->GetBackground());
         BackgroundHandler::SetScrollVector(GlobalVariables::GetCurrentPhase()->getDefaultScrollVector());
         MusicHandler::StopMusic();
+        MusicHandler::PlaySong(GlobalVariables::GetCurrentPhase()->GetSong());
         GlobalVariables::GetCurrentPhase()->InitPhase();
         InputHandler::Reset();
         CurrentMainLoopHolder::SetMainLoop(DEFAULT_MAIN_LOOP);
@@ -67,6 +68,7 @@ private:
                 GlobalPools::RemoveAt(i);
         }
         GlobalVariables::SetCurrentPhase(desiredPhase);
+        MusicHandler::PlaySong(GlobalVariables::GetCurrentPhase()->GetSong());
         GlobalVariables::GetCurrentPhase()->InitPhase();
     }
 public:

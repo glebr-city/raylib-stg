@@ -89,4 +89,21 @@ public:
         Ephemera::doPreStep(opts);
     }
 };
+
+class Boss3Explosion : public Ephemera
+{
+    static constexpr STATIC_SPRITES SPRITE = BOSS_3_DEFEAT;
+    static constexpr Vector2 SPRITE_SIZE = {22, 22};
+    static constexpr uint_fast16_t MAX_STEPS = 48;
+    static constexpr SOUNDS SOUND = EXPLOSION_2;
+public:
+    explicit Boss3Explosion(const Vector2 pos, const LAYERS _layer = LAYER_ENEMY) : Ephemera(pos, _layer, MAX_STEPS, SPRITE, SOUND) {}
+    void doPreStep() override
+    {
+        const float xOffset = static_cast<int>(stepsElapsed / 6) * SPRITE_SIZE.x;
+        const Rectangle rect = {xOffset, 0, SPRITE_SIZE.x, SPRITE_SIZE.y};
+        const SpriteParametres opts = {.i = sprite, .pos = position, .yOffset = 0, .l = layer, .col = WHITE, .corner = false, .rect = rect};
+        Ephemera::doPreStep(opts);
+    }
+};
 #endif //RAYLIB_STG_EPHEMERA_H

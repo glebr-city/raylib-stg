@@ -61,7 +61,7 @@ private:
         SpawnedEnemies::spawnEnemy(std::move(newEnemy2));
     }
 public:
-    Stage2Phase5() : PhaseHelper("Stage2Phase5", {0, -1290}, {0, -0.3f}, BACKGROUND_STAGE_2)
+    Stage2Phase5() : PhaseHelper("Stage2Phase5", {0, -1290}, {0, -0.3f}, BACKGROUND_STAGE_2, SONG_STAGE_2)
     {
         enemy1_2BulletPool = std::make_shared<PoolingVector<Enemy1_2Bullet1>>(120);
         enemy1_2BulletPool2 = std::make_shared<PoolingVector<Enemy1_2Bullet2>>(120);

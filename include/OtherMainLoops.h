@@ -99,7 +99,7 @@ public:
     {
         ChangeDirectory(GetApplicationDirectory());
         SetConfigFlags(FLAG_WINDOW_RESIZABLE);
-        InitWindow(1280, 1280, "scesh");
+        InitWindow(360, 360, "scesh");
         SetWindowMinSize(gameWidth, gameHeight);
         SetExitKey(0);
         InitAudioDevice();
@@ -261,6 +261,7 @@ protected:
 public:
     void DoMainLoop() final
     {
+        MusicHandler::StopMusic();
         SpriteHandler::ClearQueues();
         if (IsWindowResized())
             GlobalVariables::AdjustLetterbox();
@@ -326,6 +327,8 @@ protected:
 public:
     void DoMainLoop() final
     {
+        MusicHandler::SetPause(true);
+        SoundHandler::SetAllSoundPause(true);
         if (IsWindowResized())
             GlobalVariables::AdjustLetterbox();
         if (GlobalVariables::GetIsWatchingReplay())
@@ -343,6 +346,8 @@ public:
             Player::respawn(PlayerHandler::GetPlayer()->GetPosition());
             GlobalVariables::SetContinuePromptStepsRemaining(1200);
             GlobalVariables::IncrementContinues();
+            MusicHandler::SetPause(false);
+            SoundHandler::SetAllSoundPause(false);
             CurrentMainLoopHolder::SetMainLoop(DEFAULT_MAIN_LOOP);
             return;
         }

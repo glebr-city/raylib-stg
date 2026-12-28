@@ -21,7 +21,8 @@ class Boss4 : public Boss
 public:
     typedef enum
     {
-        PRE_FIGHT = 0,
+        BOSS_3_CUTSCENE = 0,
+        PRE_FIGHT,
         PHASE_1,
         PHASE_2,
         PHASE_3,
@@ -95,6 +96,9 @@ private:
         stepsElapsed = -1;
         Boss4RadialBullet* radialBullet;
         switch (_newPhase) {
+        case BOSS_3_CUTSCENE:
+            position = {-80, -20};
+            break;
             case PRE_FIGHT:
                 break;
             case PHASE_1:
@@ -213,6 +217,19 @@ public:
         collider.x = position.x - (collider.width / 2);
         collider.y = position.y - (collider.height / 2);
         switch (bossPhase) {
+            float cutsceneDistance;
+        case BOSS_3_CUTSCENE:
+            cutsceneDistance = Vector2DistanceSqr(position, {60, 30});
+            if (cutsceneDistance < 0.3f)
+            {
+                movementVector = {};
+                position = {60, 30};
+                break;
+            }
+            else
+                movementVector = 0.2f * (Vector2Normalize(Vector2Subtract({60, 30}, position))) *
+                    std::clamp(cutsceneDistance * 0.005f, 1.5f, 3.0f);
+            return true;
             case PRE_FIGHT:
                 return true;
             case PHASE_1:

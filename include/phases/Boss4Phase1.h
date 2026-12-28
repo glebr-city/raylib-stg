@@ -41,7 +41,7 @@ private:
         SpawnedEnemies::spawnEnemy(boss4);
     }
 public:
-    explicit Boss4Phase1(std::string _phaseName = "Boss4Phase1", const int _maxHealth = PHASE_1_HEALTH, const int _maxTimer = PHASE_1_TIME, const Boss4::BOSS_4_PHASES _bossPhase = PHASE_1_BOSS_PHASE, const int _spriteDamage = 0, const Boss4::BOSS_4_PHASES _preFightPhase = Boss4::PRE_FIGHT) : PhaseHelper(std::move(_phaseName), {0, -680}, Stage3Phase1::STAGE_3_DEFAULT_SCROLL, BACKGROUND_STAGE_3)
+    explicit Boss4Phase1(std::string _phaseName = "Boss4Phase1", const int _maxHealth = PHASE_1_HEALTH, const int _maxTimer = PHASE_1_TIME, const Boss4::BOSS_4_PHASES _bossPhase = PHASE_1_BOSS_PHASE, const int _spriteDamage = 0, const Boss4::BOSS_4_PHASES _preFightPhase = Boss4::PRE_FIGHT) : PhaseHelper(std::move(_phaseName), {0, -680}, Stage3Phase1::STAGE_3_DEFAULT_SCROLL, BACKGROUND_STAGE_3, SONG_BOSS_4)
     {
         maxHealth = _maxHealth;
         maxTimer = _maxTimer;

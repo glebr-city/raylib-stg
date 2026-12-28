@@ -9,19 +9,27 @@
 
 #include "GlobalVariables.h"
 #include "raylib.h"
-typedef enum
-{
-    SONG_STAGE_1,
+#include "SongList.h"
 
-    SONG_COUNT
-} SONGS;
 class MusicHandler
 {
 private:
     static const std::array<std::string, SONG_COUNT> songPaths;
     static SONGS currentSong;
+    static SONGS desiredSong;
     static Music music;
     static bool musicLoaded;
+    static bool isFading;
+    static float currentFadeMultiplier;
+
+    static void actuallyPlaySong(const SONGS _song)
+    {
+        currentSong = _song;
+        music = LoadMusicStream(songPaths.at(_song).c_str());
+        musicLoaded = true;
+        PlayMusicStream(music);
+        SetMusicVolume(GlobalVariables::GetMusicVolume());
+    }
 public:
     static void StopMusic()
     {
@@ -41,16 +49,14 @@ public:
             {
                 if (_song == currentSong)
                     return;
-                StopMusicStream(music);
+                isFading = true;
+                desiredSong = _song;
+                return;
             }
             UnloadMusicStream(music);
             musicLoaded = false;
         }
-        currentSong = _song;
-        music = LoadMusicStream(songPaths.at(_song).c_str());
-        musicLoaded = true;
-        PlayMusicStream(music);
-        SetMusicVolume(GlobalVariables::GetMusicVolume());
+        actuallyPlaySong(_song);
     };
 
     static void SetPause(const bool _paused)
@@ -65,13 +71,37 @@ public:
     {
         if (musicLoaded)
             UpdateMusicStream(music);
+        if (isFading)
+        {
+            currentFadeMultiplier -= 0.01f;
+            if (currentFadeMultiplier <= 0.0f)
+            {
+                isFading = false;
+                currentFadeMultiplier = 1.0f;
+                if (IsMusicStreamPlaying(music))
+                    StopMusicStream(music);
+                if (musicLoaded)
+                {
+                    musicLoaded = false;
+                    UnloadMusicStream(music);
+                }
+                if (desiredSong == SONG_NULL)
+                {
+                    StopMusicStream(music);
+                } else
+                    actuallyPlaySong(desiredSong);
+                desiredSong = SONG_NULL;
+            }
+            SetMusicVolume(GlobalVariables::GetMusicVolume() * currentFadeMultiplier, false);
+        }
     }
 
 
-    static void SetMusicVolume(const int volume)
+    static void SetMusicVolume(const int volume, const bool changeSettings = true)
     {
-        GlobalVariables::SetMusicVolume(volume);
-        ::SetMusicVolume(music, std::clamp(static_cast<float>(volume) / 100, 0.0f, 1.0f));
+        if (changeSettings)
+            GlobalVariables::SetMusicVolume(volume);
+        ::SetMusicVolume(music, std::clamp(static_cast<float>(volume) / 200, 0.0f, 1.0f));
     }
 };
 #endif //RAYLIB_STG_MUSICHANDLER_H

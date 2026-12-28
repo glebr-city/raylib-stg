@@ -12,28 +12,17 @@ class Boss4Laser : public Spawnable
 private:
     static constexpr Vector2 SPRITE_SIZE = {14, 180};
     static constexpr int STEP_FACTOR = 3;
-    static constexpr int ACTIVATION_STEP = 16 * STEP_FACTOR;
     static constexpr int DEACTIVATION_STEP = 19 * STEP_FACTOR;
     static constexpr int DISAPPEARANCE_STEP = 23 * STEP_FACTOR;
     int stepsElapsed = 0;
     bool isActive = false;
     bool hasBeenGrazed = false;
     Rectangle collider{};
-    public:
-    void doPostStep() override
+public:
+    static constexpr int ACTIVATION_STEP = 16 * STEP_FACTOR;
+private:
+    virtual void checkLaserCollision()
     {
-        const float xOffset = stepsElapsed / STEP_FACTOR * SPRITE_SIZE.x;
-        const Rectangle rect = {xOffset, 0, SPRITE_SIZE.x, SPRITE_SIZE.y};
-        const SpriteParametres opts = {.i = BOSS_4_LASER, .pos = {position.x, 90}, .yOffset = 0, .l = LAYER_GROUNDED, .col = WHITE, .corner = false, .rect = rect};
-        SpriteHandler::QueueMyStaticSprite(opts);
-    }
-    bool doPhysics() override
-    {
-        stepsElapsed++;
-        if (stepsElapsed >= ACTIVATION_STEP && stepsElapsed < DEACTIVATION_STEP)
-            isActive = true;
-        else
-            isActive = false;
         if (isActive)
         {
             const float currentWidth = 2 + std::min(stepsElapsed - ACTIVATION_STEP, 12 * STEP_FACTOR)*0.5666667f;
@@ -50,6 +39,23 @@ private:
                     DamageHandler::hitPlayer();
             }
         }
+    }
+    public:
+    void doPostStep() override
+    {
+        const float xOffset = stepsElapsed / STEP_FACTOR * SPRITE_SIZE.x;
+        const Rectangle rect = {xOffset, 0, SPRITE_SIZE.x, SPRITE_SIZE.y};
+        const SpriteParametres opts = {.i = BOSS_4_LASER, .pos = {position.x, 90}, .yOffset = 0, .l = LAYER_GROUNDED, .col = WHITE, .corner = false, .rect = rect};
+        SpriteHandler::QueueMyStaticSprite(opts);
+    }
+    bool doPhysics() override
+    {
+        stepsElapsed++;
+        if (stepsElapsed >= ACTIVATION_STEP && stepsElapsed < DEACTIVATION_STEP)
+            isActive = true;
+        else
+            isActive = false;
+        checkLaserCollision();
         return (stepsElapsed < DISAPPEARANCE_STEP);
     }
     void spawn(const Vector2 _position, const bool _silent = false)

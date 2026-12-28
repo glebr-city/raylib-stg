@@ -8,9 +8,9 @@
 
 #include "Background.h"
 #include "GlobalPools.h"
-#include "Player.h"
 #include "PoolingVector.h"
 #include "ScoreItemHandler.h"
+#include "SongList.h"
 #include "StepThinker.h"
 
 
@@ -60,15 +60,13 @@ class PhaseHelper : public StepThinker {
         STATIC_SPRITES defaultBackgroundSprite = DEFAULT_BACKGROUND; //Used when starting from a specific stage.
         Vector2 defaultBackgroundPosition{}; //Scrolling for the background and grounded enemies!
         Vector2 defaultScrollVector{}; //Scrolling for the background and grounded enemies!
+    SONGS phaseSong{};
 
         unsigned int stepsElapsed = 0;
 
     public:
-        PhaseHelper(std::string _phaseName = "Unnamed Phase", const Vector2 _defaultBackgroundPosition = {}, const Vector2 _defaultScrollVector = {}, const BACKGROUNDS _background = BACKGROUND_STAGE_1) : phaseName(std::move(_phaseName)), background(_background)
-        {
-            defaultBackgroundPosition = _defaultBackgroundPosition;
-            defaultScrollVector = _defaultScrollVector;
-        }
+        PhaseHelper(std::string _phaseName = "Unnamed Phase", const Vector2 _defaultBackgroundPosition = {}, const Vector2 _defaultScrollVector = {}, const BACKGROUNDS _background = BACKGROUND_STAGE_1, const SONGS _song = SONG_NULL) : phaseName(std::move(_phaseName)), background(_background), defaultBackgroundPosition(_defaultBackgroundPosition), defaultScrollVector(_defaultScrollVector), phaseSong(_song)
+        {}
 
         virtual void InitPhase(){} //Called late into switching phases / restarting the game.
 
@@ -171,6 +169,12 @@ class PhaseHelper : public StepThinker {
     {
         return defaultScrollVector;
     }
+
+    [[nodiscard]] SONGS GetSong() const
+    {
+        return phaseSong;
+    }
+
 
 };
 

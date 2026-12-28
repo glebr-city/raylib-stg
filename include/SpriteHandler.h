@@ -74,6 +74,7 @@ typedef enum {
     ENEMY_2_2,
     STAGE_3_BACKGROUND_CLOUDS,
     BOSS_4_LASER,
+    BOSS_3_DEFEAT,
 
     STATIC_SPRITE_COUNT
 } STATIC_SPRITES;
@@ -197,6 +198,7 @@ private:
        std::make_unique<MyStaticSprite>(MyStaticSprite{LoadTexture("resources/sprites/enemy2_2SpriteSheet.png"), Vector2{14,14}}),
        std::make_unique<MyStaticSprite>(MyStaticSprite{LoadTexture("resources/sprites/stage3BackgroundCloudsSpriteSheet.png"), Vector2{360,360}}),
         std::make_unique<MyStaticSprite>(MyStaticSprite{LoadTexture("resources/sprites/boss4LaserSpriteSheet.png"), Vector2{14,180}}),
+        std::make_unique<MyStaticSprite>(MyStaticSprite{LoadTexture("resources/sprites/boss3DefeatSpriteSheet.png"), Vector2{22,22}}),
     };
 }
     static void DrawMyStaticSprite(const SpriteParametres& opts);
