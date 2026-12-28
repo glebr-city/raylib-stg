@@ -203,6 +203,16 @@ set_target_properties(raylib_stg PROPERTIES
 add_custom_command(TARGET raylib_stg PRE_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_directory
         ${CMAKE_SOURCE_DIR}/resources/ $<TARGET_FILE_DIR:raylib_stg>/resources/)
+add_custom_command(TARGET raylib_stg PRE_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_directory
+        ${CMAKE_SOURCE_DIR}/license/ $<TARGET_FILE_DIR:raylib_stg>/license/)
+
+#Uncomment for Windows!
+target_link_libraries(raylib_stg PRIVATE winmm)
+add_custom_command(TARGET raylib_stg PRE_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_directory
+        ${CMAKE_SOURCE_DIR}/windows-lib/ $<TARGET_FILE_DIR:raylib_stg>/)
+
 
 target_compile_options(raylib_stg PUBLIC
         -ffunction-sections
@@ -211,15 +221,9 @@ target_compile_options(raylib_stg PUBLIC
 )
 
 target_link_options(raylib_stg PRIVATE
-        #-Wl,--gc-sections
-        #-static-libgcc
-        #-static-libstdc++
-        #-Wl,-Bstatic -lwinpthread -Wl,-Bdynamic
+        -Wl,--gc-sections
 )
 
 
 target_compile_definitions(raylib_stg PRIVATE DEBUG_BUILD=false)
 
-#Uncomment for Windows!
-target_link_libraries(raylib_stg PRIVATE winmm)
-#target_link_options(raylib_stg PUBLIC -static)
