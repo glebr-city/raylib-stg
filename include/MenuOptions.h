@@ -229,6 +229,18 @@ public:
     }
 };
 
+class ToggleFullscreenOption : public MenuOption
+{
+public:
+    ToggleFullscreenOption() : MenuOption("toggle fullscreen") {};
+    bool PressOK() override
+    {
+        ToggleFullscreen();
+        GlobalVariables::AdjustLetterbox();
+        return false;
+    }
+};
+
 class ControlRebindOption : public MenuOption
 {
 private:

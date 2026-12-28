@@ -194,7 +194,7 @@ target_include_directories(raylib_stg PRIVATE ${CMAKE_SOURCE_DIR}/include/raylib
 target_link_directories(raylib_stg PRIVATE ${CMAKE_SOURCE_DIR}/lib)
 
 target_link_libraries(raylib_stg PRIVATE libraylib.a)
-target_link_libraries(raylib_stg PRIVATE winmm)
+target_link_libraries(raylib_stg PUBLIC libwinpthread.a)
 
 set_target_properties(raylib_stg PROPERTIES
         OUTPUT_NAME "scesh"
@@ -210,9 +210,16 @@ target_compile_options(raylib_stg PUBLIC
         -march=x86-64
 )
 
-target_link_options(raylib_stg PUBLIC
-        -Wl,--gc-sections
+target_link_options(raylib_stg PRIVATE
+        #-Wl,--gc-sections
+        #-static-libgcc
+        #-static-libstdc++
+        #-Wl,-Bstatic -lwinpthread -Wl,-Bdynamic
 )
 
 
 target_compile_definitions(raylib_stg PRIVATE DEBUG_BUILD=false)
+
+#Uncomment for Windows!
+target_link_libraries(raylib_stg PRIVATE winmm)
+#target_link_options(raylib_stg PUBLIC -static)

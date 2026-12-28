@@ -119,6 +119,7 @@ public:
         menuOptions.emplace_back(std::make_unique<MusicVolumeOption>());
         menuOptions.emplace_back(std::make_unique<ScreenFilterOption>());
         menuOptions.emplace_back(std::make_unique<ScreenRotationOption>());
+        menuOptions.emplace_back(std::make_unique<ToggleFullscreenOption>());
         menuOptions.emplace_back(std::make_unique<QuitOption>());
     }
 };
