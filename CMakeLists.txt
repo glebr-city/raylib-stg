@@ -194,7 +194,7 @@ target_include_directories(raylib_stg PRIVATE ${CMAKE_SOURCE_DIR}/include/raylib
 target_link_directories(raylib_stg PRIVATE ${CMAKE_SOURCE_DIR}/lib)
 
 target_link_libraries(raylib_stg PRIVATE libraylib.a)
-#target_link_libraries(raylib_stg PRIVATE winmm)
+target_link_libraries(raylib_stg PRIVATE winmm)
 
 set_target_properties(raylib_stg PROPERTIES
         OUTPUT_NAME "scesh"

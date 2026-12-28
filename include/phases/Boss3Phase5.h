@@ -9,7 +9,7 @@
 
 class Boss3Phase5 : public Boss3Phase1
 {
-    static constexpr int PHASE_5_HEALTH = 10;
+    static constexpr int PHASE_5_HEALTH = 100;
     static constexpr int PHASE_5_TIME = 4800;
     static constexpr Boss3::BOSS_3_PHASES PHASE_5_BOSS_PHASE = Boss3::PHASE_5;
     bool isWaiting = false;
