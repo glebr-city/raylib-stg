@@ -400,6 +400,8 @@ public:
 
     }
     void OpenMenu() override {
+        MusicHandler::StopMusic();
+        SoundHandler::StopAllSounds();
         selectedOption = 0;
         menuOptions.clear();
         if (GlobalVariables::GetIsWatchingReplay())

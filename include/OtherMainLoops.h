@@ -113,7 +113,6 @@ public:
         GlobalVariables::InitPhaseNames();
         MenuHandler::InitMenus();
         BackgroundHandler::InitBackground();
-
         GameHandler::RestartGame();
         doStep();
         GameHandler::EndGame(false);

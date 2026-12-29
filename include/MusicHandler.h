@@ -102,7 +102,7 @@ public:
     {
         if (changeSettings)
             GlobalVariables::SetMusicVolume(volume);
-        ::SetMusicVolume(music, std::clamp(static_cast<float>(volume) / 200, 0.0f, 1.0f));
+        ::SetMusicVolume(music, std::clamp(static_cast<float>(volume) / 230, 0.0f, 1.0f));
     }
 };
 #endif //RAYLIB_STG_MUSICHANDLER_H
