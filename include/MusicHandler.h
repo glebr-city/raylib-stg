@@ -87,7 +87,8 @@ public:
                 }
                 if (desiredSong == SONG_NULL)
                 {
-                    StopMusicStream(music);
+                    if (IsMusicStreamPlaying(music))
+                        StopMusicStream(music);
                 } else
                     actuallyPlaySong(desiredSong);
                 desiredSong = SONG_NULL;

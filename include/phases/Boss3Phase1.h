@@ -9,8 +9,8 @@
 #include "Stage3Phase1.h"
 
 class Boss3Phase1 : public PhaseHelper {
-    static constexpr int PHASE_1_HEALTH = 154;
-    static constexpr int PHASE_1_TIME = 3300;
+    static constexpr int PHASE_1_HEALTH = 140;
+    static constexpr int PHASE_1_TIME = 3000;
     static constexpr Boss3::BOSS_3_PHASES PHASE_1_BOSS_PHASE = Boss3::PHASE_1;
     Boss3::BOSS_3_PHASES preFightPhase = Boss3::PRE_PHASE_1;
 protected:

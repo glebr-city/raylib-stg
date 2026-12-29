@@ -30,7 +30,7 @@ public:
     constexpr static uint8_t PHASE_4_FIRE_RATE = 150;
     constexpr static uint8_t PHASE_4_SMALL_PART_FIRE_RATE = 4;
     constexpr static uint16_t PHASE_4_CROSS_FIRE_RATE = 320;
-    constexpr static int PHASE_5_AUTOMATON_HEALTH = 30;
+    constexpr static int PHASE_5_AUTOMATON_HEALTH = 25;
 
     typedef enum
     {

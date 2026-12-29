@@ -8,7 +8,7 @@
 
 class SimpleBullet1Fast : public SimpleBullet1
 {
-    static constexpr float speed = 2.0f;
+    static constexpr float speed = 1.7f;
 public:
     SimpleBullet1Fast()
     {

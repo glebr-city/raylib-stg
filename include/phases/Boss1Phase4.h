@@ -7,7 +7,7 @@
 #include "../Boss1.h"
 class Boss1Phase4  : public Boss1Phase1
 {
-    static constexpr int PHASE_4_HEALTH = 300;
+    static constexpr int PHASE_4_HEALTH = 270;
     static constexpr int PHASE_4_TIME = 4500;
     static constexpr Boss1::BOSS_1_PHASES PHASE_4_BOSS_PHASE = Boss1::PHASE_4;
     bool isWaiting = false;

@@ -14,7 +14,7 @@
 
 class Boss1Phase1 : public PhaseHelper
 {
-    static constexpr int PHASE_1_HEALTH = 140;
+    static constexpr int PHASE_1_HEALTH = 126;
     static constexpr int PHASE_1_TIME = 3000;
     static constexpr Boss1::BOSS_1_PHASES PHASE_1_BOSS_PHASE = Boss1::PHASE_1;
 protected:
