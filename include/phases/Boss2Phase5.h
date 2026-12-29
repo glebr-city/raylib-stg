@@ -10,7 +10,7 @@
 class Boss2Phase5 : public Boss2Phase1
 {
     static constexpr int PHASE_5_HEALTH = Boss2::PHASE_5_AUTOMATON_HEALTH * 4;
-    static constexpr int PHASE_5_TIME = 3000;
+    static constexpr int PHASE_5_TIME = 3500;
     static constexpr Boss2::BOSS_2_PHASES PHASE_5_BOSS_PHASE = Boss2::PHASE_5;
     int extraWaitingTime = 180;
     bool isWaiting = false;
