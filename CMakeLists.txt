@@ -194,7 +194,6 @@ target_include_directories(raylib_stg PRIVATE ${CMAKE_SOURCE_DIR}/include/raylib
 target_link_directories(raylib_stg PRIVATE ${CMAKE_SOURCE_DIR}/lib)
 
 target_link_libraries(raylib_stg PRIVATE libraylib.a)
-target_link_libraries(raylib_stg PUBLIC libwinpthread.a)
 
 set_target_properties(raylib_stg PROPERTIES
         OUTPUT_NAME "scesh"
@@ -208,10 +207,10 @@ add_custom_command(TARGET raylib_stg PRE_BUILD
         ${CMAKE_SOURCE_DIR}/license/ $<TARGET_FILE_DIR:raylib_stg>/license/)
 
 #Uncomment for Windows!
-target_link_libraries(raylib_stg PRIVATE winmm)
-add_custom_command(TARGET raylib_stg PRE_BUILD
-        COMMAND ${CMAKE_COMMAND} -E copy_directory
-        ${CMAKE_SOURCE_DIR}/windows-lib/ $<TARGET_FILE_DIR:raylib_stg>/)
+#target_link_libraries(raylib_stg PRIVATE winmm)
+#add_custom_command(TARGET raylib_stg PRE_BUILD
+#        COMMAND ${CMAKE_COMMAND} -E copy_directory
+#        ${CMAKE_SOURCE_DIR}/windows-lib/ $<TARGET_FILE_DIR:raylib_stg>/)
 
 
 target_compile_options(raylib_stg PUBLIC

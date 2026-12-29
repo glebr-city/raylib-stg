@@ -13,7 +13,7 @@ const std::array<std::string, SONG_COUNT> MusicHandler::songPaths{
     "./resources/music/battleEncounter.ogg",
     "./resources/music/warpedCaves.ogg",
     "./resources/music/spaceRay.ogg",
-    "./resources/music/bleepmusic1.mp3",
+    "./resources/music/bleepmusic1.ogg",
 };
 
 Music MusicHandler::music{};

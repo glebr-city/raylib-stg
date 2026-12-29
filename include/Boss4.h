@@ -29,6 +29,7 @@ public:
         PHASE_4,
         PHASE_5,
         PHASE_6,
+        PHASE_DEFEAT,
     } BOSS_4_PHASES;
 private:
     BOSS_4_PHASES bossPhase = PRE_FIGHT;
@@ -135,6 +136,8 @@ private:
                 spawnPhase6WarningShot();
             currentPhase6RadialBulletSpawnDelay = phase6RadialBulletSpawnDelay;
                 break;
+        case PHASE_DEFEAT:
+            movementVector = {0, 0};
             default:
                 break;
         }
