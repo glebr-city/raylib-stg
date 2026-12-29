@@ -58,7 +58,7 @@ private:
         checkLaserCollision();
         return (stepsElapsed < DISAPPEARANCE_STEP);
     }
-    void spawn(const Vector2 _position, const bool _silent = false)
+    void spawn(const Vector2 _position, const bool _silent = true)
     {
         if (!_silent)
             SoundHandler::PlaySound(LASER);
