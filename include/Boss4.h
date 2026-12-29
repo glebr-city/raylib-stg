@@ -723,6 +723,8 @@ public:
 
             }
                 break;
+        case PHASE_DEFEAT:
+            GlobalVariables::GetCurrentPhase()->cancelBullets();
             default:
             break;
         }
