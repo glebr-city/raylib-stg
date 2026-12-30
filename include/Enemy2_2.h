@@ -18,7 +18,7 @@ protected:
 
     constexpr int getMaxHealth() override
     {
-        return 6;
+        return 5;
     }
     [[nodiscard]] constexpr STATIC_SPRITES sprite() const override //I just realised that I should probably have been doing this the whole time.
     {

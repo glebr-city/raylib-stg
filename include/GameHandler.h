@@ -134,6 +134,14 @@ public:
         GlobalPools::DoPostStep();
         PlayerHandler::GetPlayer().get()->doPostStep();
         SpawnedEnemies::doPostStep();
+        uint32_t score = ScoreHandler::GetScore();
+        const uint32_t newScore = score + ScoreHandler::GetAdditionalScore();
+        if (score < ScoreHandler::ExtraLifeThreshold && newScore >= ScoreHandler::ExtraLifeThreshold)
+        {
+            LifeHandler::AddLife();
+            SoundHandler::PlaySound(PLAYER_RESURRECTION);
+        }
+        ScoreHandler::UpdateScore();
     }
 
     static void NextPhase(const bool _restart = false)

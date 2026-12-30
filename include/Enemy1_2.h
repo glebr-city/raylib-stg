@@ -10,7 +10,7 @@
 
 class Enemy1_2 : public Enemy1Base
 {
-    static constexpr int ENEMY_1_2_HEALTH = 4;
+    static constexpr int ENEMY_1_2_HEALTH = 3;
     static constexpr ANIMATED_SPRITES sprite = ENEMY_1_2;
     static constexpr Color mainShotColour = { 200, 80, 130, 255 };
     private:

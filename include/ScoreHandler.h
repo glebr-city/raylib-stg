@@ -7,21 +7,26 @@
 #include <cstdint>
 #include <string>
 
+#include "LifeHandler.h"
 #include "ScoreString.h"
 
 class ScoreHandler {
+public:
+  static constexpr int ExtraLifeThreshold = 1000000;
   private:
   static std::string scoreStr;
   static uint32_t currentScore;
+  static uint32_t additionalScore; //To be added at the end of the step.
   static float currentMultiplier;
-  static void setString() {
+  public:
+  static void SetString() {
     scoreStr = GetScoreString(currentScore);
   }
-  public:
   static void resetScore() {
     currentMultiplier = 1;
     currentScore = 0;
-    setString();
+    additionalScore = 0;
+    SetString();
   }
   static std::string GetString() {
     return scoreStr;
@@ -34,14 +39,25 @@ class ScoreHandler {
     return currentMultiplier;
   }
 
-  static void AddScore(const unsigned int score, const bool useMultiplier = true) {
-    currentScore += useMultiplier ? static_cast<unsigned long>(currentMultiplier) * static_cast<unsigned long>(score) : static_cast<unsigned long>(score);
-    setString();
+  static void AddScore(const unsigned int score, const bool useMultiplier = true)
+  {
+    additionalScore += useMultiplier ? static_cast<unsigned long>(currentMultiplier) * static_cast<unsigned long>(score) : static_cast<unsigned long>(score);
   }
 
   static uint32_t GetScore()
   {
     return currentScore;
+  }
+
+  static uint32_t GetAdditionalScore()
+  {
+    return additionalScore;
+  }
+  static void UpdateScore()
+  {
+    currentScore += additionalScore;
+    additionalScore = 0;
+    SetString();
   }
 
 

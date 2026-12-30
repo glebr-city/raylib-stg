@@ -16,15 +16,17 @@
 
 inline int hitsTaken = 0;
 class DamageHandler {
+public:
+    static constexpr int mercyInvincibilityDuration = 100;
+    static constexpr float mercyInvincibilityDurationInverse = 1.0f / mercyInvincibilityDuration;
 private:
-    static constexpr int mercyInvincibilityDuration = 60;
     static uint_fast32_t stepHit;
     public:
 
     static void hitPlayer() {
         if (Player::GetIsDead())
             return;
-        if (GlobalVariables::currentStep() - stepHit < mercyInvincibilityDuration)
+        if (GetStepsSinceHit() < mercyInvincibilityDuration)
             return;
         stepHit = GlobalVariables::currentStep();
         hitsTaken++;
@@ -49,7 +51,7 @@ private:
 
 
     static void grazePlayer(int score) {
-        if (Player::GetIsDead())
+        if (Player::GetIsDead() || GetStepsSinceHit() <= mercyInvincibilityDuration)
             return;
         ScoreHandler::AddScore(static_cast<unsigned int>(score * 0.25 * ScoreHandler::getMultiplier()));
         if (PlayerHandler::GetPlayer()->GetHyperOn())
@@ -73,6 +75,11 @@ private:
     {
         ResetHitsTaken();
         stepHit = UINT_FAST32_MAX;
+    }
+
+    static unsigned long GetStepsSinceHit()
+    {
+        return GlobalVariables::currentStep() - stepHit;
     }
 };
 #endif //RAYLIB_STG_DAMAGEHANDLER_H

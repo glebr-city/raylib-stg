@@ -48,7 +48,6 @@ public:
 
     void handleFiring()
     {
-
         const Vector2 firingPosition = {position.x, position.y + firingPositionOffset};
         if (!hasFired)
         {
@@ -84,6 +83,7 @@ public:
 
     bool doPhysics() override
     {
+        stepsElapsed++;
         position -= BackgroundHandler::GetScrollVector();
         collider.x = position.x - collider.width / 2;
         collider.y = position.y - collider.height / 2;
@@ -95,7 +95,6 @@ public:
             {
                 handleFiring();
             }
-            stepsElapsed++;
         }
         if (checkPlayerBulletCollision()) {
             if (!takeDamage())

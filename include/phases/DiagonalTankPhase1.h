@@ -73,7 +73,7 @@ public:
 
         else if (stepsElapsed == 840)
         {
-            std::vector<Enemy1State> enemy1StateVector = {{.desiredPos = {60, 20}, .speed = 30,}, {.desiredPos = {50, 20}, .speed = 0, .duration = 600, .fireRate = 8, .despawn = false}, {.desiredPos = {60, -15}, .speed = 30, .fireRate = 8, .despawn = true},};
+            std::vector<Enemy1State> enemy1StateVector = {{.desiredPos = {60, 20}, .speed = 30,}, {.desiredPos = {50, 20}, .speed = 0, .duration = 600, .fireRate = 10, .despawn = false}, {.desiredPos = {60, -15}, .speed = 30, .fireRate = 10, .despawn = true},};
             std::unique_ptr<BigEnemy1> newEnemy = std::make_unique<BigEnemy1>(bigEnemy1Bullet1Pool, bigEnemy1Bullet2Pool, enemy1StateVector);
             newEnemy->spawn({Vector2(60, -15), 5});
             SpawnedEnemies::spawnEnemy(std::move(newEnemy));
@@ -132,7 +132,7 @@ public:
             case 5:
             if (stepsElapsed < 1200)
             {
-                std::vector<Enemy1State> enemy1StateVector = {{.desiredPos = {60, 20}, .speed = 70,}, {.desiredPos = {50, 20}, .speed = 0, .duration = 600, .fireRate = 8, .despawn = false}, {.desiredPos = {60, -15}, .speed = 30, .fireRate = 8, .despawn = true},};
+                std::vector<Enemy1State> enemy1StateVector = {{.desiredPos = {60, 20}, .speed = 70,}, {.desiredPos = {50, 20}, .speed = 0, .duration = 600, .fireRate = 10, .despawn = false}, {.desiredPos = {60, -15}, .speed = 30, .fireRate = 10, .despawn = true},};
                 std::unique_ptr<BigEnemy1> newEnemy = std::make_unique<BigEnemy1>(bigEnemy1Bullet1Pool, bigEnemy1Bullet2Pool, enemy1StateVector);
                 newEnemy->spawn({Vector2(60, -15),  6});
                 SpawnedEnemies::spawnEnemy(std::move(newEnemy));

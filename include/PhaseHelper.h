@@ -116,7 +116,7 @@ class PhaseHelper : public StepThinker {
         for (const auto& pooling_vector : *GlobalPools::GetPools()) {
             pooling_vector->setNumActive(0);
         }
-        currentWaitSteps = 60;
+        currentWaitSteps = 90;
     }
 
     void cancelBullets() { //Clear bullets AND spawn score items.

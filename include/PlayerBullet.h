@@ -28,7 +28,7 @@ public:
             currentSprite = hyperSprite;
             collider = Rectangle {colliderOffsetX, colliderOffsetY, 16, 10};
         } else {
-            collider = Rectangle {colliderOffsetX, colliderOffsetY, 7, 10};
+            collider = Rectangle {colliderOffsetX, colliderOffsetY, 9, 10};
         }
     }
     PlayerBullet(bool isHyper, Vector2 pos) : SimpleBullet (0) {
@@ -37,7 +37,7 @@ public:
             currentSprite = hyperSprite;
             collider = Rectangle {position.x + colliderOffsetX, position.y + colliderOffsetY, 16, 10};
         } else {
-            collider = Rectangle {position.x + colliderOffsetX, position.y + colliderOffsetY, 7, 10};
+            collider = Rectangle {position.x + colliderOffsetX, position.y + colliderOffsetY, 9, 10};
         }
     }
 
@@ -66,7 +66,7 @@ public:
             ySpeed = HYPER_SPEED;
         } else {
             currentSprite = sprite;
-            collider = Rectangle {colliderOffsetX, colliderOffsetY, 7, 10};
+            collider = Rectangle {colliderOffsetX, colliderOffsetY, 9, 10};
             ySpeed = SPEED;
         }
         xSpeed = 0;

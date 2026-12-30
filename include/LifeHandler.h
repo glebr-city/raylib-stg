@@ -24,5 +24,9 @@ public:
         currentLives--;
         return true;
     }
+    static void AddLife()
+    {
+        currentLives++;
+    }
 };
 #endif //RAYLIB_STG_LIFEHANDLER_H

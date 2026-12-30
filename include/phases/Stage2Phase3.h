@@ -27,12 +27,12 @@ public:
     };
     void InitPhase() override
     {
-        std::vector<Enemy1State> bigEnemy1StateVector = {{.desiredPos = {20, 20}, .speed = 30,}, {.desiredPos = {10, 20}, .speed = 0, .duration = 600, .fireRate = 8, .despawn = false}, {.desiredPos = {20, -15}, .speed = 30, .fireRate = 8, .despawn = true},};
+        std::vector<Enemy1State> bigEnemy1StateVector = {{.desiredPos = {20, 20}, .speed = 30,}, {.desiredPos = {10, 20}, .speed = 0, .duration = 600, .fireRate = 13, .despawn = false}, {.desiredPos = {20, -15}, .speed = 30, .fireRate = 13, .despawn = true},};
         auto newBigEnemy1 = std::make_unique<BigEnemy1>(bigEnemy1Bullet1Pool, bigEnemy1Bullet2Pool, bigEnemy1StateVector);
         newBigEnemy1->spawn({Vector2(20, -15), 15});
         SpawnedEnemies::spawnEnemy(std::move(newBigEnemy1));
 
-        std::vector<Enemy1State> bigEnemy1StateVector2 = {{.desiredPos = {100, 20}, .speed = 30,}, {.desiredPos = {110, 20}, .speed = 0, .duration = 600, .fireRate = 8, .despawn = false}, {.desiredPos = {100, -15}, .speed = 30, .fireRate = 8, .despawn = true},};
+        std::vector<Enemy1State> bigEnemy1StateVector2 = {{.desiredPos = {100, 20}, .speed = 30,}, {.desiredPos = {110, 20}, .speed = 0, .duration = 600, .fireRate = 13, .despawn = false}, {.desiredPos = {100, -15}, .speed = 30, .fireRate = 13, .despawn = true},};
         auto newBigEnemy1_2 = std::make_unique<BigEnemy1>(bigEnemy1Bullet1Pool, bigEnemy1Bullet2Pool, bigEnemy1StateVector2);
         newBigEnemy1_2->spawn({Vector2(100, -15), 15});
         SpawnedEnemies::spawnEnemy(std::move(newBigEnemy1_2));

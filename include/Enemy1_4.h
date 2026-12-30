@@ -12,7 +12,7 @@
 class Enemy1_4 : public Enemy1Base
 {
     static constexpr ANIMATED_SPRITES sprite = ENEMY_1_4;
-    static constexpr int ENEMY_1_4_HEALTH = 4;
+    static constexpr int ENEMY_1_4_HEALTH = 3;
     const std::shared_ptr<PoolingVector<HomingBullet>> bulletPool;
     public:
     Enemy1_4(const std::shared_ptr<PoolingVector<HomingBullet>>& _bulletPool, const std::vector<Enemy1State>& _stateVector, const unsigned int _scoreValue = 500) :
