@@ -17,7 +17,7 @@ public:
         currentLives = startingLives;
         hasEXShield = false;
     }
-    static int getCurrentLives() {
+    static int GetCurrentLives() {
         return currentLives;
     }
     static bool canSpawnPlayer() {

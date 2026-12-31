@@ -180,6 +180,7 @@ public:
         SpriteHandler::ClearQueues();
         SpriteHandler::DrawSprites();
         CurrentMainLoopHolder::SetMainLoop(PAUSED_MAIN_LOOP);
+        ScoreHandler::AddScore(std::max(LifeHandler::GetCurrentLives(), 0) * 50000);
         if (showResults) {
             GlobalVariables::SwitchMenu(MENU_RESULT_SCREEN);
         } else {

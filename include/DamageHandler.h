@@ -30,7 +30,7 @@ private:
             return;
         stepHit = GlobalVariables::currentStep();
         hitsTaken++;
-        if (LifeHandler::getCurrentLives() > 0)
+        if (LifeHandler::GetCurrentLives() > 0)
             GlobalVariables::GetCurrentPhase()->hitPlayer();
         Player::getHit();
     }

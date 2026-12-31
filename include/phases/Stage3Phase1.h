@@ -93,7 +93,7 @@ class Stage3Phase1 : public PhaseHelper
 
         for (int k = 0; k <= 2; k++)
         {
-            const std::vector<Enemy2State> newEnemy2_2StateVector_3{{.speed=0, .duration=static_cast<unsigned int>(1000 + k * 100)}, {.desiredPos = Vector2{60, 9}, .speed=40, .slowAtDesiredPos=false}, {.desiredPos={static_cast<float>(140 - k % 2 * 160), 30}, .speed=40, .shotCount=5, .burstWaitTime=60, .despawn=true}};
+            const std::vector<Enemy2State> newEnemy2_2StateVector_3{{.speed=0, .duration=static_cast<unsigned int>(1000 + k * 100)}, {.desiredPos = Vector2{60, 9}, .speed=40, .slowAtDesiredPos=false}, {.desiredPos={static_cast<float>(140 - k % 2 * 160), 30}, .speed=40, .duration=60, .shotCount=5, .burstWaitTime=60}, {.desiredPos={static_cast<float>(140 - k % 2 * 160), 30}, .speed=40, .despawn=true}};
             Enemy2_2 newEnemy2_2_3{enemy2_2Bullet1Pool, newEnemy2_2StateVector_3};
             newEnemy2_2_3.spawn({.pos={60, -20}});
             SpawnedEnemies::spawnEnemy(std::make_shared<Enemy2_2>(std::move(newEnemy2_2_3)));

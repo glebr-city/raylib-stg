@@ -15,6 +15,7 @@ private:
     static constexpr unsigned int Enemy2Wave3SpawnDelay = 300; //How many frames shall pass between every enemy?
     std::shared_ptr<PoolingVector<SimpleBullet1VariableSpeed>> enemy2_2Bullet1Pool;
     std::shared_ptr<PoolingVector<SimpleBullet2Fast>> enemy1_3Bullet1Pool;
+    std::shared_ptr<PoolingVector<SimpleBullet2>> enemy1Bullet1Pool;
     std::shared_ptr<PoolingVector<Enemy2Bullet1>> enemy2Bullet1Pool;
     void spawnEnemy1_3Wave1()
     {
@@ -41,7 +42,7 @@ private:
                 SpawnedEnemies::spawnEnemy(std::make_unique<Enemy2_2>(std::move(newEnemy2_2)));
             }
     }
-    void spawnEnemy1_3Wave2()
+    void spawnEnemy1Wave2()
     {
         for (int right=0; right<=1; right++)
             for (int j=1; j<15; j+=3)
@@ -52,9 +53,9 @@ private:
                     {.desiredPos=Vector2(60, 10+15*right), .speed=static_cast<float>(70+20*i), .fireRate=120, .despawn=false, .slowAtDesiredPos=false},
                     {.desiredPos=Vector2(130-140*right, 10+15*right), .speed=static_cast<float>(70+20*i), .duration=30, .fireRate=120, .despawn=false, .slowAtDesiredPos=false},
                     {.desiredPos=Vector2(130-140*right, 10+15*right), .speed=static_cast<float>(70+20*i), .fireRate=120, .despawn=true, .slowAtDesiredPos=false},};
-                Enemy1_3 newEnemy1_3{enemy1_3Bullet1Pool, newEnemy1_3StateVector};
-                newEnemy1_3.spawn({.pos=spawnPos});
-                SpawnedEnemies::spawnEnemy(std::make_unique<Enemy1_3>(std::move(newEnemy1_3)));
+                Enemy1 newEnemy1{enemy1Bullet1Pool, newEnemy1_3StateVector};
+                newEnemy1.spawn({.pos=spawnPos});
+                SpawnedEnemies::spawnEnemy(std::make_unique<Enemy1>(std::move(newEnemy1)));
             }
     }
 
@@ -110,15 +111,16 @@ public:
     Stage3Phase5() : PhaseHelper("Stage3Phase5", {}, Stage3Phase1::STAGE_3_DEFAULT_SCROLL, BACKGROUND_STAGE_3, SONG_STAGE_3)
     {
         enemy2_2Bullet1Pool = std::make_shared<PoolingVector<SimpleBullet1VariableSpeed>>(400);
+        enemy1Bullet1Pool = std::make_shared<PoolingVector<SimpleBullet2>>(15);
         enemy1_3Bullet1Pool = std::make_shared<PoolingVector<SimpleBullet2Fast>>(127);
         enemy2Bullet1Pool = std::make_shared<PoolingVector<Enemy2Bullet1>>(400);
-        GlobalPools::AddPools({enemy2_2Bullet1Pool, enemy1_3Bullet1Pool, enemy2Bullet1Pool});
+        GlobalPools::AddPools({enemy2_2Bullet1Pool, enemy1Bullet1Pool, enemy1_3Bullet1Pool, enemy2Bullet1Pool});
     }
     void InitPhase() override
     {
         spawnEnemy1_3Wave1();
         spawnEnemy2_2Wave1();
-        spawnEnemy1_3Wave2();
+        spawnEnemy1Wave2();
         spawnEnemy2Wave3();
         spawnEnemy2Wave3_2();
         spawnEnemy1_3Wave3();

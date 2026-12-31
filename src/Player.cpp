@@ -28,7 +28,7 @@ Vector2 position{60, 140};
 Vector2 finalPos{60, 140}; //Calculated during preStep, applied during doPhysics.
 Vector2 inputVector {0, 0};
 Rectangle playerRect = {0.0f, 0.0f, 13.0f, 13.0f};
-constexpr int grazeLostOnHit = 800;
+constexpr int grazeLostOnHit = 1;
 constexpr int fireCooldown = 30; //Frames to wait between player shots
 int currentFireCooldown = 0; //Frames remaining until the player may shoot again
 bool wishToShoot = false; //Rudimentary buffer!
