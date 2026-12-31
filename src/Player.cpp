@@ -205,7 +205,7 @@ void Player::doPostStep()
         SpriteHandler::QueueMyStaticSprite({.i=PLAYER_GRAZE_FILLING,
             .pos=Vector2 {position.x - grazeRadius, position.y + grazeRadius - tempHeight}, .col=WHITE, .corner=true, .rect=Rectangle{tempX, grazeDiametre - tempHeight, grazeDiametre, tempHeight}});
     else
-        SpriteHandler::QueueMyAnimatedSprite({grazeRadiusFilledSprite, position});
+        SpriteHandler::QueueMyAnimatedSprite({static_cast<int>(grazeRadiusFilledSprite), position});
     auto colourFactor = std::min(1.0f, DamageHandler::GetStepsSinceHit() * DamageHandler::mercyInvincibilityDurationInverse);
     unsigned char colourValue = 255 * colourFactor;
     SpriteHandler::QueueMyAnimatedSprite({PLAYER,  position, static_cast<int>(-inputVector.x), LAYER_PLAYER, Color(255, colourValue, colourValue, 255)}); //Counting on digital movement only.
