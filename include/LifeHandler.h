@@ -11,14 +11,21 @@ private:
     static int currentLives;
     static constexpr int maxLives = 9;
     static constexpr int startingLives = 9;
+    static bool hasEXShield;
 public:
     static void resetLives() {
         currentLives = startingLives;
+        hasEXShield = false;
     }
     static int getCurrentLives() {
         return currentLives;
     }
     static bool canSpawnPlayer() {
+        if (hasEXShield)
+        {
+            hasEXShield = false;
+            return true;
+        }
         if (currentLives <= 0)
             return false;
         currentLives--;
@@ -26,7 +33,15 @@ public:
     }
     static void AddLife()
     {
-        currentLives++;
+        if (currentLives < maxLives)
+            currentLives++;
+        else
+            hasEXShield = true;
+    }
+
+    static bool GetHasEXShield()
+    {
+        return hasEXShield;
     }
 };
 #endif //RAYLIB_STG_LIFEHANDLER_H

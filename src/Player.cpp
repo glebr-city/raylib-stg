@@ -197,6 +197,8 @@ void Player::doPostStep()
         return;
     SpriteHandler::QueueMyAnimatedSprite({.i=PLAYER_HYPER_RING, .pos=Vector2 {position.x - 90, position.y - 90}, .l=LAYER_PLAYER, .col=currentHyperRingColour, .corner = true, .rect=hyperRingRect});
     SpriteHandler::QueueMyStaticSprite({.i = PLAYER_GRAZE_RADIUS, .pos = position, .l = LAYER_PLAYER});
+    if (LifeHandler::GetHasEXShield())
+        SpriteHandler::QueueMyAnimatedSprite({PLAYER_EX_SHIELD,  position, static_cast<int>(-inputVector.x), LAYER_PLAYER});
     const float tempHeight = floor(static_cast<float>(currentGrazeMetre) / maxGrazeMetre * grazeDiametre);
     const float tempX = currentGrazeMetre >= maxGrazeMetre ? grazeDiametre : 0;
     if (GlobalVariables::GetGrazeMetre() < maxGrazeMetre)
