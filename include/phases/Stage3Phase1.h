@@ -81,12 +81,12 @@ class Stage3Phase1 : public PhaseHelper
             SpawnedEnemies::spawnEnemy(std::make_shared<Enemy2>(std::move(newEnemy2)));
         }
 
-        const std::vector<Enemy2State> newEnemy2_2StateVector{{.speed=0, .duration=380}, {.desiredPos = Vector2{20, 9}, .speed=90, .slowAtDesiredPos=false}, {.desiredPos={21, 200}, .speed=10, .duration=300, .shotCount=5, .burstWaitTime=60}, {.desiredPos = Vector2{0, -20}, .speed=90}, {.duration=1, .despawn=true}};
+        const std::vector<Enemy2State> newEnemy2_2StateVector{{.speed=0, .duration=380}, {.desiredPos = Vector2{20, 9}, .speed=90, .slowAtDesiredPos=false}, {.desiredPos={21, 200}, .speed=10, .duration=100, .shotCount=5, .burstWaitTime=60}, {.desiredPos = Vector2{0, -20}, .speed=90}, {.duration=1, .despawn=true}};
         Enemy2_2 newEnemy2_2{enemy2_2Bullet1Pool, newEnemy2_2StateVector};
         newEnemy2_2.spawn({.pos={-15, 0}});
         SpawnedEnemies::spawnEnemy(std::make_shared<Enemy2_2>(std::move(newEnemy2_2)));
 
-        const std::vector<Enemy2State> newEnemy2_2StateVector_2{{.speed=0, .duration=500}, {.desiredPos = Vector2{100, 9}, .speed=90, .slowAtDesiredPos=false}, {.desiredPos={}, .speed=0, .duration=300, .shotCount=5, .burstWaitTime=60}, {.desiredPos = Vector2{120, -20}, .speed=90}, {.duration=1, .despawn=true}};
+        const std::vector<Enemy2State> newEnemy2_2StateVector_2{{.speed=0, .duration=500}, {.desiredPos = Vector2{100, 9}, .speed=90, .slowAtDesiredPos=false}, {.desiredPos={}, .speed=0, .duration=100, .shotCount=5, .burstWaitTime=60}, {.desiredPos = Vector2{120, -20}, .speed=90}, {.duration=1, .despawn=true}};
         Enemy2_2 newEnemy2_2_2{enemy2_2Bullet1Pool, newEnemy2_2StateVector_2};
         newEnemy2_2_2.spawn({.pos={135, 0}});
         SpawnedEnemies::spawnEnemy(std::make_shared<Enemy2_2>(std::move(newEnemy2_2_2)));

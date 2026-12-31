@@ -12,7 +12,7 @@
 
 class ScoreHandler {
 public:
-  static constexpr int ExtraLifeThreshold = 1000;
+  static constexpr int ExtraLifeThreshold = 1000000;
   private:
   static std::string scoreStr;
   static uint32_t currentScore;

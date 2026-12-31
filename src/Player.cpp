@@ -207,7 +207,8 @@ void Player::doPostStep()
     else
         SpriteHandler::QueueMyAnimatedSprite({grazeRadiusFilledSprite, position});
     auto colourFactor = std::min(1.0f, DamageHandler::GetStepsSinceHit() * DamageHandler::mercyInvincibilityDurationInverse);
-    SpriteHandler::QueueMyAnimatedSprite({PLAYER,  position, static_cast<int>(-inputVector.x), LAYER_PLAYER, Color(255, 255 * colourFactor, 255 * colourFactor, 255)}); //Counting on digital movement only.
+    unsigned char colourValue = 255 * colourFactor;
+    SpriteHandler::QueueMyAnimatedSprite({PLAYER,  position, static_cast<int>(-inputVector.x), LAYER_PLAYER, Color(255, colourValue, colourValue, 255)}); //Counting on digital movement only.
 }
 
 void Player::startHyper() {
@@ -216,7 +217,7 @@ void Player::startHyper() {
     GlobalVariables::GetCurrentPhase()->cancelBullets();
     SoundHandler::StopSound(PLAYER_HYPER_3, 0);
     SoundHandler::PlaySound(0, PLAYER_HYPER_1, false);
-    currentGrazeMetre += 100;
+    currentGrazeMetre += hyperOnBoost;
     hyperOn = true;
 }
 

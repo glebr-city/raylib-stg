@@ -56,6 +56,8 @@ private:
         ScoreHandler::AddScore(static_cast<unsigned int>(score * 0.25 * ScoreHandler::getMultiplier()));
         if (PlayerHandler::GetPlayer()->GetHyperOn())
             score = static_cast<int>(score * 0.5f);
+        else
+            score = static_cast<int>(score * 1.2f);
         if (currentGrazeMetre >= maxGrazeMetre)
         {
             SoundHandler::PlayAnySound({PLAYER_GRAZE_1, PLAYER_GRAZE_2}, false, 0);
