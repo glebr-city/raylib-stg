@@ -206,25 +206,29 @@ add_custom_command(TARGET raylib_stg PRE_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_directory
         ${CMAKE_SOURCE_DIR}/license/ $<TARGET_FILE_DIR:raylib_stg>/license/)
 
-#Uncomment for Windows!
-    #target_link_libraries(raylib_stg PRIVATE winmm)
-    #add_custom_command(TARGET raylib_stg PRE_BUILD
-    #    COMMAND ${CMAKE_COMMAND} -E copy_directory
-    #    ${CMAKE_SOURCE_DIR}/windows-lib/ $<TARGET_FILE_DIR:raylib_stg>/)
-
-
-target_compile_options(raylib_stg PUBLIC
+target_compile_options(raylib_stg PRIVATE
         -ffunction-sections
         -fdata-sections
         -march=x86-64
 )
 
-#Uncomment -mwindows for Windows
-target_link_options(raylib_stg PRIVATE
-        -Wl,--gc-sections
-        #-mwindows
-)
-
+if(WIN32)
+    message(STATUS "Configuring for Windows")
+    target_compile_definitions(raylib_stg PRIVATE WINDOWS_BUILD=true)
+    target_link_libraries(raylib_stg PRIVATE winmm)
+    add_custom_command(TARGET raylib_stg PRE_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_directory
+        ${CMAKE_SOURCE_DIR}/windows-lib/ $<TARGET_FILE_DIR:raylib_stg>/)
+    target_link_options(raylib_stg PRIVATE
+            -Wl,--gc-sections
+            -mwindows
+    )
+else()
+    target_compile_definitions(raylib_stg PRIVATE WINDOWS_BUILD=false)
+    target_link_options(raylib_stg PRIVATE
+            -Wl,--gc-sections
+    )
+endif()
 
 target_compile_definitions(raylib_stg PRIVATE DEBUG_BUILD=false)
 

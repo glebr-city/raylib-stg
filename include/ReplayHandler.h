@@ -43,7 +43,12 @@ public:
         char dateTimeChar[50];
         strftime(dateTimeChar, 50, "%Y-%m-%d_%H-%M-%S", &datetime);
         std::stringstream ss;
-        ss << "./userdata/replays/" << dateTimeChar << ".sceshreplay";
+        ss << "./userdata/replays/";
+        if (WINDOWS_BUILD)
+            ss << "windows_";
+        else
+            ss << "linux_";
+        ss << dateTimeChar << ".sceshreplay";
         currentReplayPath = ss.str();
         if (std::ifstream nameTestFile{currentReplayPath})
             for (uint32_t i = 0; i < UINT32_MAX; i++)
@@ -51,7 +56,12 @@ public:
                 nameTestFile.close();
                 nameTestFile.clear();
                 std::stringstream ss2;
-                ss2 << "./userdata/replays/" << dateTimeChar << "_" << std::to_string(i) << ".sceshreplay";
+                ss2 << "./userdata/replays/";
+                if (WINDOWS_BUILD)
+                    ss2 << "windows_";
+                else
+                    ss2 << "linux_";
+                ss2 << dateTimeChar << "_" << std::to_string(i) << ".sceshreplay";
                 currentReplayPath = ss2.str();
                 nameTestFile.open(currentReplayPath);
                 if (!nameTestFile)
