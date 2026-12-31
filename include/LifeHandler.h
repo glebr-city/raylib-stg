@@ -34,7 +34,9 @@ public:
     static void AddLife()
     {
         if (currentLives < maxLives)
+        {
             currentLives++;
+        }
         else
             hasEXShield = true;
     }

@@ -140,6 +140,8 @@ public:
         {
             LifeHandler::AddLife();
             SoundHandler::PlaySound(PLAYER_RESURRECTION);
+            if (!LifeHandler::GetHasEXShield())
+                EphemeraHandler::Spawn(PlayerHandler::GetPlayer()->GetPosition(), EphemeraHandler::ONE_UP, LAYER_PLAYER);
         }
         ScoreHandler::UpdateScore();
     }
