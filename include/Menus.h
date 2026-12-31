@@ -133,7 +133,7 @@ public:
         const auto replayFilePaths = ReplayHandler::GetReplayFilePaths();
         if (replayFilePaths->empty())
             return;
-        unsigned short int i = 0;
+        uint16_t i = 0;
         for (auto replayFilePath : *replayFilePaths) {
             auto replayMetadata = ReplayHandler::ReadReplayMetadata(i);
             std::stringstream ss;

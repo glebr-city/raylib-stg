@@ -229,8 +229,8 @@ protected:
 
 class ReplayInputHandler : public IInputHandler {
 protected:
-    unsigned char lastFrameInputs = 0;
-    unsigned char currentInputs = 0;
+    uint8_t lastFrameInputs = 0;
+    uint8_t currentInputs = 0;
     void UpdateInputVector() override
     {
         if (CheckInputsPressed(INPUT_LEFT))

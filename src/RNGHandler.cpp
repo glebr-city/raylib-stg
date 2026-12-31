@@ -4,4 +4,4 @@
 //
 // Created by n on 13/08/2026.
 //
-unsigned short int RNGHandler::seed = 0; //The current RNG seed;
+uint_fast16_t RNGHandler::seed = 0; //The current RNG seed;

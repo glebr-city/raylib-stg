@@ -6,10 +6,10 @@
 //
 std::string ReplayHandler::currentReplayPath;
 std::string ReplayHandler::replayPath;
-unsigned char ReplayHandler::lastInputs = 0;
+uint8_t ReplayHandler::lastInputs = 0;
 int32_t ReplayHandler::stepsWithoutChange = 0;
 size_t ReplayHandler::currentReplayDatumIndex = 0;
-std::vector<unsigned short int> ReplayHandler::currentReplayData{};
+std::vector<uint16_t> ReplayHandler::currentReplayData{};
 bool ReplayHandler::isReadingFromFile = false;
 
 std::vector<std::string> ReplayHandler::replayFilePaths{};

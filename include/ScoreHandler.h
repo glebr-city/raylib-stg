@@ -15,8 +15,8 @@ public:
   static constexpr int ExtraLifeThreshold = 1000000;
   private:
   static std::string scoreStr;
-  static unsigned int currentScore;
-  static unsigned int additionalScore; //To be added at the end of the step.
+  static uint32_t currentScore;
+  static uint32_t additionalScore; //To be added at the end of the step.
   static float currentMultiplier;
   public:
   static void SetString() {
@@ -44,12 +44,12 @@ public:
     additionalScore += useMultiplier ? static_cast<unsigned long>(currentMultiplier) * static_cast<unsigned long>(score) : static_cast<unsigned long>(score);
   }
 
-  static unsigned int GetScore()
+  static uint32_t GetScore()
   {
     return currentScore;
   }
 
-  static unsigned int GetAdditionalScore()
+  static uint32_t GetAdditionalScore()
   {
     return additionalScore;
   }

@@ -12,11 +12,11 @@ class BigEnemy1 : public Enemy1Base
 private:
     static inline const int SCORE_VALUE = 2000;
     static inline const ANIMATED_SPRITES sprite = BIG_ENEMY_1;
-    unsigned char humIndex = 254;
+    uint8_t humIndex = 254;
     std::shared_ptr<PoolingVector<SimpleBullet3>> bullet1Pool;
     std::shared_ptr<PoolingVector<SimpleBullet1>> bullet2Pool;
-    const unsigned char maxHealth = 20;
-    unsigned char health = maxHealth;
+    const uint8_t maxHealth = 20;
+    uint8_t health = maxHealth;
     bool takeDamage() override
     {
         if (--health <= 0)

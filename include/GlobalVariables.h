@@ -36,12 +36,12 @@ protected:
     static std::unique_ptr<PhaseHelper> currentPhase;
     static int currentStageIndex;
     static int currentPhaseIndex; //Within the current stage!
-    static unsigned char lastStartingStageIndex;
-    static unsigned char lastStartingPhaseIndex;
+    static uint8_t lastStartingStageIndex;
+    static uint8_t lastStartingPhaseIndex;
 
-    static unsigned char continuesUsed;
-    static unsigned char continuesUsedReplay;
-    static unsigned char endingReached;
+    static uint8_t continuesUsed;
+    static uint8_t continuesUsedReplay;
+    static uint8_t endingReached;
     static int deadPlayerStepsRemaining;
     static constexpr int maxDeadPlayerStepsRemaining = 120;
     static bool isWatchingReplay;
@@ -50,7 +50,7 @@ protected:
     static size_t selectedMenu;
     static std::array<std::string, PHASE_COUNT> phaseNames;
 
-    static unsigned char currentReplayInputs;
+    static uint8_t currentReplayInputs;
 
     static const std::array<std::shared_ptr<Stage>, 4> stages;
 
@@ -81,7 +81,7 @@ public:
     }
 
 
-    static void SetCurrentPhase(const unsigned char _desiredPhaseIndex)
+    static void SetCurrentPhase(const uint8_t _desiredPhaseIndex)
     {
         size_t i = _desiredPhaseIndex;
         int j = 0;
@@ -110,10 +110,10 @@ public:
         return currentPhaseIndex;
     }
 
-    static void SetLastStartingPhaseIndex(const unsigned char _desiredPhaseIndex) {
+    static void SetLastStartingPhaseIndex(const uint8_t _desiredPhaseIndex) {
         lastStartingPhaseIndex = _desiredPhaseIndex;
     }
-    static unsigned char GetLastStartingPhaseIndex() {
+    static uint8_t GetLastStartingPhaseIndex() {
         return lastStartingPhaseIndex;
     }
 
@@ -133,10 +133,10 @@ public:
         return currentStageIndex;
     }
 
-    static void SetLastStartingStageIndex(const unsigned char _desiredStageIndex) {
+    static void SetLastStartingStageIndex(const uint8_t _desiredStageIndex) {
         lastStartingStageIndex = _desiredStageIndex;
     }
-    static unsigned char GetLastStartingStageIndex() {
+    static uint8_t GetLastStartingStageIndex() {
         return lastStartingStageIndex;
     }
 
@@ -170,7 +170,7 @@ public:
         return phaseNames.at(_index);
     }
 
-    static unsigned int& currentStep();
+    static std::uint_fast32_t& currentStep();
 
     static int GetGrazeMetre() {
         return currentGrazeMetre;
@@ -345,19 +345,19 @@ public:
         continuesUsed = 0;
     }
 
-    static unsigned char GetEndingReached() {
+    static uint8_t GetEndingReached() {
         return endingReached;
     }
 
-    static void SetEndingReached(const unsigned char _endingReached = 0) {
-        endingReached = std::min(_endingReached, static_cast<unsigned char>(3));
+    static void SetEndingReached(const uint8_t _endingReached = 0) {
+        endingReached = std::min(_endingReached, static_cast<uint8_t>(3));
     }
 
     static int GetContinuesReplay() {
         return continuesUsedReplay;
     }
 
-    static void SetContinuesReplay(const unsigned char _continues) {
+    static void SetContinuesReplay(const uint8_t _continues) {
         continuesUsedReplay = _continues;
     }
 
@@ -386,11 +386,11 @@ public:
         isWatchingReplay = _isWatchingReplay;
     }
 
-    static unsigned char GetCurrentReplayInputs() {
+    static uint8_t GetCurrentReplayInputs() {
         return currentReplayInputs;
     }
 
-    static void SetCurrentReplayInputs(const unsigned char _newInputs) {
+    static void SetCurrentReplayInputs(const uint8_t _newInputs) {
         currentReplayInputs = (_newInputs) & ~(1 << 7);
     }
 

@@ -6,6 +6,6 @@
 
 #include <string>
 std::string ScoreHandler::scoreStr = "0";
-unsigned int ScoreHandler::currentScore = 0;
-unsigned int ScoreHandler::additionalScore = 0;
+uint32_t ScoreHandler::currentScore = 0;
+uint32_t ScoreHandler::additionalScore = 0;
 float ScoreHandler::currentMultiplier = 1;

@@ -50,7 +50,7 @@ size_t SoundHandler::PlaySound(const size_t index, const SOUNDS i, const bool lo
         return index;
     }
     std::array<uint, MAX_OVERLAP> frameCounts{};
-    for (unsigned char j = 0; j < MAX_OVERLAP; j++) //See if any Sounds are free.
+    for (uint8_t j = 0; j < MAX_OVERLAP; j++) //See if any Sounds are free.
     {
         if (!::IsSoundPlaying(currentSounds[i][j]))
         {
@@ -59,9 +59,9 @@ size_t SoundHandler::PlaySound(const size_t index, const SOUNDS i, const bool lo
         }
         frameCounts[j] = currentSounds[i][j].frameCount;
     }
-    unsigned short int largestFrameCount = 0;
-    unsigned char largestIndex = 0;
-    for (unsigned char _frameCount = 0; _frameCount < MAX_OVERLAP; _frameCount++) //No sounds are free; find the one farthest into its playback, and restart it.
+    uint16_t largestFrameCount = 0;
+    uint8_t largestIndex = 0;
+    for (uint8_t _frameCount = 0; _frameCount < MAX_OVERLAP; _frameCount++) //No sounds are free; find the one farthest into its playback, and restart it.
     {
         if (frameCounts[_frameCount] > largestFrameCount)
         {
@@ -74,7 +74,7 @@ size_t SoundHandler::PlaySound(const size_t index, const SOUNDS i, const bool lo
     */
 }
 
-SOUNDS SoundHandler::PlayAnySound(const std::vector<SOUNDS>& i, bool loop, unsigned char index)
+SOUNDS SoundHandler::PlayAnySound(const std::vector<SOUNDS>& i, bool loop, uint8_t index)
 {
     if (index < SOUND_MAX_OVERLAP)
     {

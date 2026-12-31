@@ -8,7 +8,7 @@
 #include <string>
 
 
-inline std::string GetScoreString(const unsigned int score)
+inline std::string GetScoreString(const uint32_t score)
 {
     auto scoreStr = std::to_string(score);
     if (scoreStr.length() > 3) {

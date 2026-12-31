@@ -13,9 +13,9 @@ class Ephemera : public Spawnable
 {
 private:
     protected:
-    unsigned short int stepsElapsed = 0;
+    uint_fast16_t stepsElapsed = 0;
     LAYERS layer = LAYER_ENEMY;
-    unsigned short int maxSteps;
+    uint_fast16_t maxSteps;
     STATIC_SPRITES sprite;
     SOUNDS sound;
     static void doPreStep(const SpriteParametres& _spriteParams)
@@ -24,7 +24,7 @@ private:
     }
 
 public:
-    explicit Ephemera(const Vector2 _pos, const LAYERS _layer = LAYER_ENEMY, const unsigned short int _maxSteps = 120, const STATIC_SPRITES _sprite = EXPLOSION_SMALL, const SOUNDS _sound = EXPLOSION_2)
+    explicit Ephemera(const Vector2 _pos, const LAYERS _layer = LAYER_ENEMY, const uint_fast16_t _maxSteps = 120, const STATIC_SPRITES _sprite = EXPLOSION_SMALL, const SOUNDS _sound = EXPLOSION_2)
     {
         position = _pos;
         layer = _layer;
@@ -60,7 +60,7 @@ class ExplosionSmall : public Ephemera
 {
     static constexpr STATIC_SPRITES SPRITE = EXPLOSION_SMALL;
     static constexpr Vector2 SPRITE_SIZE = {10, 10};
-    static constexpr unsigned short int MAX_STEPS = 27;
+    static constexpr uint_fast16_t MAX_STEPS = 27;
     static constexpr SOUNDS SOUND = EXPLOSION_2;
 public:
     explicit ExplosionSmall(const Vector2 pos, const LAYERS _layer = LAYER_ENEMY) : Ephemera(pos, _layer, MAX_STEPS, SPRITE, SOUND) {}
@@ -77,7 +77,7 @@ class Boss2Explosion : public Ephemera
 {
     static constexpr STATIC_SPRITES SPRITE = BOSS_2_EXPLOSION;
     static constexpr Vector2 SPRITE_SIZE = {62, 93};
-    static constexpr unsigned short int MAX_STEPS = 48;
+    static constexpr uint_fast16_t MAX_STEPS = 48;
     static constexpr SOUNDS SOUND = EXPLOSION_2;
 public:
     explicit Boss2Explosion(const Vector2 pos, const LAYERS _layer = LAYER_ENEMY) : Ephemera(pos, _layer, MAX_STEPS, SPRITE, SOUND) {}
@@ -94,7 +94,7 @@ class Boss3Explosion : public Ephemera
 {
     static constexpr STATIC_SPRITES SPRITE = BOSS_3_DEFEAT;
     static constexpr Vector2 SPRITE_SIZE = {22, 22};
-    static constexpr unsigned short int MAX_STEPS = 48;
+    static constexpr uint_fast16_t MAX_STEPS = 48;
     static constexpr SOUNDS SOUND = EXPLOSION_2;
 public:
     explicit Boss3Explosion(const Vector2 pos, const LAYERS _layer = LAYER_ENEMY) : Ephemera(pos, _layer, MAX_STEPS, SPRITE, SOUND) {}
@@ -111,7 +111,7 @@ class OneUp : public Ephemera
 {
     static constexpr STATIC_SPRITES SPRITE = ONE_UP;
     static constexpr Vector2 SPRITE_SIZE = {15, 32};
-    static constexpr unsigned short int MAX_STEPS = 103;
+    static constexpr uint_fast16_t MAX_STEPS = 103;
     static constexpr SOUNDS SOUND = EXPLOSION_2;
 public:
     explicit OneUp(const Vector2 pos, const LAYERS _layer = LAYER_ENEMY) : Ephemera(pos, _layer, MAX_STEPS, SPRITE, SOUND) {}

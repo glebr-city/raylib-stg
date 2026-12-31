@@ -83,7 +83,7 @@ private:
     static void SetAllSoundPause(bool p);
     static size_t PlaySound(SOUNDS i, bool loop = false);
     static size_t PlaySound(size_t index, SOUNDS i, bool loop = false);
-    static SOUNDS PlayAnySound(const std::vector<SOUNDS>& i, bool loop = false, unsigned char index = 255);
+    static SOUNDS PlayAnySound(const std::vector<SOUNDS>& i, bool loop = false, uint8_t index = 255);
     static void StopSound(SOUNDS i);
     static void StopSound(SOUNDS i, size_t index, bool loop = false);
     static void StopAllSounds();

@@ -60,7 +60,7 @@ public:
         attemptFindingBoss1();
         bossHealth = boss1->GetHealth();
         boss1->SetPhase(Boss1::PRE_FIGHT);
-        boss1->SetSpriteDamage(static_cast<unsigned char>(bossPhase) - 1);
+        boss1->SetSpriteDamage(static_cast<uint_fast8_t>(bossPhase) - 1);
     }
 
     bool doPhysics() override

@@ -11,41 +11,41 @@
 class ReplayMetadata
 {
 private:
-    const unsigned char continuesUsed;
-    const unsigned char stage;
-    const unsigned char ending;
+    const uint8_t continuesUsed;
+    const uint8_t stage;
+    const uint8_t ending;
     const bool isArcade;
-    const unsigned int score;
-    const unsigned char startingStage;
-    const unsigned char startingPhase;
+    const uint32_t score;
+    const uint8_t startingStage;
+    const uint8_t startingPhase;
 
 public:
-    ReplayMetadata(const std::ifstream::char_type _continuesUsed, const unsigned char _stage, const unsigned char _ending, const bool _isArcade, const unsigned int _score, const unsigned char _startingStage = 0, const unsigned char _startingPhase = 0)
-    : continuesUsed{static_cast<unsigned char>(_continuesUsed)}, stage{_stage}, ending{_ending}, isArcade{_isArcade}, score{_score}, startingStage {_startingStage}, startingPhase{_startingPhase} {}
-    [[nodiscard]] unsigned char GetContinuesUsed() const
+    ReplayMetadata(const std::ifstream::char_type _continuesUsed, const uint8_t _stage, const uint8_t _ending, const bool _isArcade, const uint32_t _score, const uint8_t _startingStage = 0, const uint8_t _startingPhase = 0)
+    : continuesUsed{static_cast<uint8_t>(_continuesUsed)}, stage{_stage}, ending{_ending}, isArcade{_isArcade}, score{_score}, startingStage {_startingStage}, startingPhase{_startingPhase} {}
+    [[nodiscard]] uint8_t GetContinuesUsed() const
     {
         return continuesUsed;
     }
-    [[nodiscard]] unsigned char GetStage() const
+    [[nodiscard]] uint8_t GetStage() const
     {
         return stage;
     }
-    [[nodiscard]] unsigned char GetEnding() const
+    [[nodiscard]] uint8_t GetEnding() const
     {
         return ending;
     }
     [[nodiscard]] bool GetIsArcade() const {
         return isArcade;
     }
-    [[nodiscard]] unsigned int GetScore() const
+    [[nodiscard]] uint32_t GetScore() const
     {
         return score;
     }
-    [[nodiscard]] unsigned char GetStartingStage() const
+    [[nodiscard]] uint8_t GetStartingStage() const
     {
         return startingStage;
     }
-    [[nodiscard]] unsigned char GetStartingPhase() const
+    [[nodiscard]] uint8_t GetStartingPhase() const
     {
         return startingPhase;
     }
