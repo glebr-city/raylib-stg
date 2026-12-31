@@ -235,7 +235,7 @@ public:
     ToggleFullscreenOption() : MenuOption("toggle fullscreen") {};
     bool PressOK() override
     {
-        ToggleFullscreen();
+        ToggleBorderlessWindowed();
         GlobalVariables::AdjustLetterbox();
         return false;
     }
