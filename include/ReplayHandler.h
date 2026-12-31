@@ -57,10 +57,10 @@ public:
                 if (!nameTestFile)
                     break;
             }
-        std::ofstream outf{currentReplayPath, std::ios::out};
+        std::ofstream outf{currentReplayPath, std::ios::out | std::ios::binary};
         outf << "";
         outf.close();
-        outf.open(currentReplayPath, std::ios::app);
+        outf.open(currentReplayPath, std::ios::out | std::ios::binary);
         //const uint8_t firstStepsWithoutChange = currentReplayData[0] >> 7;
         //std::cout << "First step without change: " << static_cast<int>(firstStepsWithoutChange) << std::endl;
         //if (false && firstStepsWithoutChange > 0)
@@ -110,7 +110,7 @@ public:
         }
         const auto& tempReplayPath = replayFilePaths.at(_replayIndex);
         std::cout << "Replay path: " << tempReplayPath << std::endl;
-        std::ifstream inf{tempReplayPath};
+        std::ifstream inf{tempReplayPath, std::ios::in | std::ios::binary};
         if (inf.fail())
         {
             inf.close();
@@ -126,7 +126,7 @@ public:
     {
         if (!DoesReplayExist(_replayIndex))
             return {{}, {}, {}, {}, {}};
-        std::ifstream inf{replayFilePaths.at(_replayIndex)};
+        std::ifstream inf{replayFilePaths.at(_replayIndex), std::ios::in | std::ios::binary};
         return ReadReplayMetadata(&inf);
     }
 
@@ -172,7 +172,7 @@ public:
             return;
         }
         currentReplayPath = replayFilePaths.at(_replayIndex);
-        std::ifstream inf{currentReplayPath};
+        std::ifstream inf{currentReplayPath, std::ios::in | std::ios::binary};
         isReadingFromFile = true;
         auto replayMetadata = ReadReplayMetadata(&inf);
 
