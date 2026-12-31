@@ -212,7 +212,7 @@ public:
         bossPhase = _newPhase;
         initPhase(_newPhase);
     }
-    void SetSpriteDamage(const uint_fast8_t _damage) {}
+    void SetSpriteDamage(const unsigned char _damage) {}
 
     bool doPhysics() override {
         stepsElapsed++;

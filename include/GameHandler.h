@@ -85,7 +85,7 @@ public:
         shouldRestartGame = true;
     }
 
-    static void SwitchPhase(const uint_fast8_t _desiredStage, const uint_fast8_t _desiredPhaseIndex)
+    static void SwitchPhase(const unsigned char _desiredStage, const unsigned char _desiredPhaseIndex)
     {
         shouldSwitchPhase = true;
         GlobalVariables::SetCurrentStage(_desiredStage);
@@ -134,8 +134,8 @@ public:
         GlobalPools::DoPostStep();
         PlayerHandler::GetPlayer().get()->doPostStep();
         SpawnedEnemies::doPostStep();
-        uint32_t score = ScoreHandler::GetScore();
-        const uint32_t newScore = score + ScoreHandler::GetAdditionalScore();
+        unsigned int score = ScoreHandler::GetScore();
+        const unsigned int newScore = score + ScoreHandler::GetAdditionalScore();
         if (score < ScoreHandler::ExtraLifeThreshold && newScore >= ScoreHandler::ExtraLifeThreshold)
         {
             LifeHandler::AddLife();

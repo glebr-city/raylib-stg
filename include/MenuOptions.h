@@ -94,7 +94,7 @@ public:
 class SoundVolumeOption : public MenuOption
 {
 private:
-    uint_fast8_t effectVolume = 100;
+    unsigned char effectVolume = 100;
 public:
     SoundVolumeOption() : MenuOption("effect volume: ")
     {
@@ -128,7 +128,7 @@ public:
 class MusicVolumeOption : public MenuOption
 {
 private:
-    uint_fast8_t musicVolume = 100;
+    unsigned char musicVolume = 100;
 public:
     MusicVolumeOption() : MenuOption("music volume: ")
     {
@@ -497,9 +497,9 @@ public:
 class ReplayFileOption : public MenuOption
 {
 private:
-    const uint16_t index;
+    const unsigned short int index;
 public:
-    ReplayFileOption(const uint16_t _index, const std::string &text) : MenuOption(text), index(_index) {};
+    ReplayFileOption(const unsigned short int _index, const std::string &text) : MenuOption(text), index(_index) {};
     bool PressOK() override
     {
         auto replayMetadata = ReplayHandler::ReadReplayMetadata(index);

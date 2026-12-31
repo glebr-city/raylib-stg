@@ -24,12 +24,12 @@ public:
     constexpr static Color PARTS_COLOUR = {183, 0, 0, 255};
     constexpr static Color CROSS_SHOT_COLOUR = {200, 0, 59, 255};
     constexpr static Color SUPER_CROSS_SHOT_COLOUR = {150, 90, 90, 255};
-    constexpr static uint8_t PHASE_1_FIRE_RATE = 3;
-    constexpr static uint8_t PHASE_2_FIRE_RATE = 16;
-    constexpr static uint8_t PHASE_3_FIRE_RATE = 90;
-    constexpr static uint8_t PHASE_4_FIRE_RATE = 150;
-    constexpr static uint8_t PHASE_4_SMALL_PART_FIRE_RATE = 4;
-    constexpr static uint16_t PHASE_4_CROSS_FIRE_RATE = 320;
+    constexpr static unsigned char PHASE_1_FIRE_RATE = 3;
+    constexpr static unsigned char PHASE_2_FIRE_RATE = 16;
+    constexpr static unsigned char PHASE_3_FIRE_RATE = 90;
+    constexpr static unsigned char PHASE_4_FIRE_RATE = 150;
+    constexpr static unsigned char PHASE_4_SMALL_PART_FIRE_RATE = 4;
+    constexpr static unsigned short int PHASE_4_CROSS_FIRE_RATE = 320;
     constexpr static int PHASE_5_AUTOMATON_HEALTH = 25;
 
     typedef enum
@@ -93,8 +93,8 @@ private:
     std::array<int, 4> currentCrossGlowSteps{};
     std::array<int, 4> currentSuperCrossGlowSteps{};
     unsigned int stepsElapsed = 0;
-    uint8_t currentSmallPart = 0;
-    uint8_t currentCross = 0;
+    unsigned char currentSmallPart = 0;
+    unsigned char currentCross = 0;
     int smallPartsGlowSteps = 15; //Glow for this many steps after firing
     int crossGlowSteps = 15; //Glow for this many steps after firing
     int superCrossGlowSteps = 15; //Glow for this many steps after firing
@@ -127,7 +127,7 @@ private:
         }
     }
 
-    void fireSmallPartShot(uint8_t _currentSmallPart = 11, const float _maxRotation = 0.75f, const float _extraRotation = 0)
+    void fireSmallPartShot(unsigned char _currentSmallPart = 11, const float _maxRotation = 0.75f, const float _extraRotation = 0)
     {
         if (_currentSmallPart == 11)
             _currentSmallPart = currentSmallPart;
@@ -144,7 +144,7 @@ private:
     {
         firePhase2CrossShot(currentCross);
     }
-    void firePhase2CrossShot(const uint_fast8_t _currentCross)
+    void firePhase2CrossShot(const unsigned char _currentCross)
     {
         currentCrossGlowSteps[_currentCross] = crossGlowSteps;
         float tempX = crossOffsets[_currentCross].x;
@@ -156,7 +156,7 @@ private:
     {
         firePhase2CrossShot(currentCross);
     }
-    void firePhase4CrossShot(const uint_fast8_t _currentCross)
+    void firePhase4CrossShot(const unsigned char _currentCross)
     {
         currentCrossGlowSteps[_currentCross] = crossGlowSteps;
         for (int j = -1; j <= 1; j++)
@@ -571,7 +571,7 @@ public:
         bossPhase = _newPhase;
         initPhase(_newPhase);
     }
-    void SetSpriteDamage(const uint_fast8_t _damage)
+    void SetSpriteDamage(const unsigned char _damage)
     {
         baseSpriteYOffset = _damage;
     }

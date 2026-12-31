@@ -9,12 +9,12 @@
 
 #include "InputHandler.h"
 
-static constexpr uint_fast16_t RNG_SEED_MAX = UINT16_MAX;
-static constexpr uint_fast16_t RNG_SEED_MAX_HALF = UINT16_MAX / 2;
+static constexpr unsigned short int RNG_SEED_MAX = UINT16_MAX;
+static constexpr unsigned short int RNG_SEED_MAX_HALF = UINT16_MAX / 2;
 class RNGHandler
 {
 private:
-  static uint_fast16_t seed; //The current RNG seed;
+  static unsigned short int seed; //The current RNG seed;
   public:
 
   static void InitSeed() //Sets the seed to 0; call when the game starts.
@@ -36,7 +36,7 @@ private:
       seed += 8513;
     seed += seed % 9463;
   }
-  static uint16_t GetSeed() // Returns the current RNG seed (0 to 65535).
+  static unsigned short int GetSeed() // Returns the current RNG seed (0 to 65535).
   {
     return seed;
   }

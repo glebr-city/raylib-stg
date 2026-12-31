@@ -20,7 +20,7 @@ public:
     static constexpr int mercyInvincibilityDuration = 100;
     static constexpr float mercyInvincibilityDurationInverse = 1.0f / mercyInvincibilityDuration;
 private:
-    static uint_fast32_t stepHit;
+    static unsigned int stepHit;
     public:
 
     static void hitPlayer() {
@@ -76,7 +76,7 @@ private:
     static void Reset()
     {
         ResetHitsTaken();
-        stepHit = UINT_FAST32_MAX;
+        stepHit = UINT32_MAX;
     }
 
     static unsigned long GetStepsSinceHit()

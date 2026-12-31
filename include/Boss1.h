@@ -18,10 +18,10 @@ public:
     constexpr static int maxMovement = 15; //How far, in one direction on the X-axis, may the boss move?
     constexpr static Color PARTS_COLOUR = {223, 113, 38, 255};
     constexpr static Color SPREAD_COLOUR = {250, 150, 60, 255};
-    constexpr static uint8_t PHASE_1_FIRE_RATE = 4;
-    constexpr static uint8_t PHASE_2_FIRE_RATE = 8;
-    constexpr static uint8_t PHASE_3_FIRE_RATE = 76;
-    constexpr static uint8_t PHASE_4_FIRE_RATE = 24;
+    constexpr static unsigned char PHASE_1_FIRE_RATE = 4;
+    constexpr static unsigned char PHASE_2_FIRE_RATE = 8;
+    constexpr static unsigned char PHASE_3_FIRE_RATE = 76;
+    constexpr static unsigned char PHASE_4_FIRE_RATE = 24;
     typedef enum
     {
         PRE_FIGHT = 0,
@@ -50,7 +50,7 @@ private:
         Vector2{38.0784, 7.98439},
     };
     unsigned int stepsElapsed = 0;
-    uint8_t currentSmallPart = 0;
+    unsigned char currentSmallPart = 0;
     int part1GlowSteps = 0;
     int part2GlowSteps = 0;
     int part3GlowSteps = 0;
@@ -85,7 +85,7 @@ private:
         }
     }
 
-    void fireSmallPartShot(uint8_t _currentSmallPart = 12, const float _maxRotation = 0.75f, const float _extraRotation = 0) const
+    void fireSmallPartShot(unsigned char _currentSmallPart = 12, const float _maxRotation = 0.75f, const float _extraRotation = 0) const
     {
         if (_currentSmallPart == 12)
             _currentSmallPart = currentSmallPart;
@@ -338,7 +338,7 @@ public:
         bossPhase = _newPhase;
         initPhase(_newPhase);
     }
-    void SetSpriteDamage(const uint_fast8_t _damage)
+    void SetSpriteDamage(const unsigned char _damage)
     {
         baseSpriteYOffset = _damage;
     }

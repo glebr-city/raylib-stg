@@ -17,7 +17,7 @@
 class MenuHandler
 {
 private:
-    static constexpr uint8_t OPTION_COUNT = 5;
+    static constexpr unsigned char OPTION_COUNT = 5;
     static size_t lastSelectedMenu;
     static std::array<std::unique_ptr<Menu>, MENU_COUNT> menus;
 public:

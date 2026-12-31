@@ -25,7 +25,7 @@ class BackgroundElementBase : public Spawnable
 {
 protected:
     Vector2 thing{};
-    uint_fast16_t stepsElapsed = 0;
+    unsigned short int stepsElapsed = 0;
     const LAYERS layer = LAYER_ENEMY;
     const float scrollSpeedFactor; //How quickly does the background element move? Parallax scrolling!
 

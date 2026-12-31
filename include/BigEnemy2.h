@@ -12,14 +12,14 @@ class BigEnemy2 : public Enemy1Base
 private:
     static constexpr int SCORE_VALUE = 2000;
     static constexpr ANIMATED_SPRITES sprite = BIG_ENEMY_2;
-    static constexpr uint8_t maxHealth = 13;
-    static constexpr uint_fast8_t maxShots = 15;
-    static constexpr uint8_t maxCooldown = 30;
+    static constexpr unsigned char maxHealth = 13;
+    static constexpr unsigned char maxShots = 15;
+    static constexpr unsigned char maxCooldown = 30;
     int currentCooldown = 0;
-    uint8_t humIndex = 254;
+    unsigned char humIndex = 254;
     std::shared_ptr<PoolingVector<AcceleratingBullet1>> bulletPool;
-    uint8_t health = maxHealth;
-    uint_fast8_t shotsFired = 0;
+    unsigned char health = maxHealth;
+    unsigned char shotsFired = 0;
     float randomRotation = 0.0f;
 
     bool takeDamage() override

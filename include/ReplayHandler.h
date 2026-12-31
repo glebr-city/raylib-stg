@@ -21,16 +21,16 @@ class ReplayHandler
 private:
     static std::string currentReplayPath;
     static std::string replayPath;
-    static uint8_t lastInputs;
+    static unsigned char lastInputs;
     static int32_t stepsWithoutChange;
-    static std::vector<uint16_t> currentReplayData;
+    static std::vector<unsigned short int> currentReplayData;
     static bool isReadingFromFile;
     static size_t currentReplayDatumIndex;
     static std::vector<std::string> replayFilePaths;
 private:
-    static void appendCurrentReplayData(const uint8_t _currentInputs)
+    static void appendCurrentReplayData(const unsigned char _currentInputs)
     {
-        uint16_t newData = _currentInputs + (stepsWithoutChange << 7);
+        unsigned short int newData = _currentInputs + (stepsWithoutChange << 7);
         currentReplayData.emplace_back(newData);
         stepsWithoutChange = 0;
     }
@@ -46,7 +46,7 @@ public:
         ss << "./userdata/replays/" << dateTimeChar << ".sceshreplay";
         currentReplayPath = ss.str();
         if (std::ifstream nameTestFile{currentReplayPath})
-            for (uint32_t i = 0; i < UINT32_MAX; i++)
+            for (unsigned int i = 0; i < UINT32_MAX; i++)
             {
                 nameTestFile.close();
                 nameTestFile.clear();
@@ -61,7 +61,7 @@ public:
         outf << "";
         outf.close();
         outf.open(currentReplayPath, std::ios::app);
-        //const uint8_t firstStepsWithoutChange = currentReplayData[0] >> 7;
+        //const unsigned char firstStepsWithoutChange = currentReplayData[0] >> 7;
         //std::cout << "First step without change: " << static_cast<int>(firstStepsWithoutChange) << std::endl;
         //if (false && firstStepsWithoutChange > 0)
         //    currentReplayData[0] = currentReplayData[0] - (1 << 7);
@@ -70,9 +70,9 @@ public:
         auto continuesUsed = static_cast<unsigned char>(GlobalVariables::GetContinues());
         std::cout << "Continues used: " << static_cast<int>(continuesUsed) << std::endl;
         outf.write(reinterpret_cast<const std::ostream::char_type *>(&continuesUsed), sizeof(continuesUsed));
-        //Then, write a composite uint8_t comprising stage reached, ending reached, and isArcade bool.
+        //Then, write a composite unsigned char comprising stage reached, ending reached, and isArcade bool.
         auto isArcade = GlobalVariables::GetIsArcade();
-        uint8_t compositeMetadata =
+        unsigned char compositeMetadata =
             (GlobalVariables::GetCurrentStageIndex())
         &   ~(1 << 2) & ~(1 << 3) & ~(1 << 4) & ~(1 << 5) & ~(1 << 6) & ~(1 << 7)
         |   ((GlobalVariables::GetEndingReached()) << 2)
@@ -80,19 +80,19 @@ public:
         |   ((isArcade << 4));
 
         std::cout << "Composite metadata: " << std::to_string(compositeMetadata) << std::endl;
-        outf.write(reinterpret_cast<const std::ostream::char_type *>(&compositeMetadata), sizeof(uint8_t));
+        outf.write(reinterpret_cast<const std::ostream::char_type *>(&compositeMetadata), sizeof(unsigned char));
         //If in Practice Mode, write the starting stage and phase.
         if (!isArcade) {
             auto startingStage = GlobalVariables::GetLastStartingStageIndex();
             auto startingPhase = GlobalVariables::GetLastStartingPhaseIndex();
-            outf.write(reinterpret_cast<std::istream::char_type *>(&startingStage), sizeof(uint8_t));
-            outf.write(reinterpret_cast<std::istream::char_type *>(&startingPhase), sizeof(uint8_t));
+            outf.write(reinterpret_cast<std::istream::char_type *>(&startingStage), sizeof(unsigned char));
+            outf.write(reinterpret_cast<std::istream::char_type *>(&startingPhase), sizeof(unsigned char));
         }
         //Finally, write the score.
         auto score = ScoreHandler::GetScore();
         std::cout << "Score: " << static_cast<int>(score) << std::endl;
-        outf.write(reinterpret_cast<const std::ostream::char_type *>(&score), sizeof(uint32_t));
-        for (uint16_t newData : currentReplayData)
+        outf.write(reinterpret_cast<const std::ostream::char_type *>(&score), sizeof(unsigned int));
+        for (unsigned short int newData : currentReplayData)
         {
             outf.write(reinterpret_cast<const char*>(&newData), sizeof(newData));
         }
@@ -101,7 +101,7 @@ public:
         outf.close();
     }
 
-    static bool DoesReplayExist(const uint16_t _replayIndex)
+    static bool DoesReplayExist(const unsigned short int _replayIndex)
     {
         if (replayFilePaths.empty())
         {
@@ -122,7 +122,7 @@ public:
         return true;
     }
 
-    static ReplayMetadata ReadReplayMetadata(const uint16_t _replayIndex)
+    static ReplayMetadata ReadReplayMetadata(const unsigned short int _replayIndex)
     {
         if (!DoesReplayExist(_replayIndex))
             return {{}, {}, {}, {}, {}};
@@ -136,33 +136,35 @@ public:
         //First, read continues used.
         std::ifstream::char_type continuesUsed;
         inf->read(&continuesUsed, sizeof(unsigned char));
-        //Next, read a composite uint8_t comprising stage reached, ending reached, and isArcade bool.
+        //Next, read a composite unsigned char comprising stage reached, ending reached, and isArcade bool.
         std::ifstream::char_type compositeMetadataRaw;
-        inf->read(&compositeMetadataRaw, sizeof(uint8_t));
-        const auto compositeMetadata = static_cast<uint8_t>(compositeMetadataRaw);
-        const uint8_t stageReached = (compositeMetadata)
+        unsigned char tempThing{};
+        auto tempThing2 = tempThing;
+        inf->read(&compositeMetadataRaw, sizeof(unsigned char));
+        const auto compositeMetadata = static_cast<unsigned char>(compositeMetadataRaw);
+        const unsigned char stageReached = (compositeMetadata)
         &   ~(1 << 2) & ~(1 << 3) & ~(1 << 4) & ~(1 << 5) & ~(1 << 6) & ~(1 << 7);
-        const uint8_t endingReached = (compositeMetadata >> 2)
+        const unsigned char endingReached = (compositeMetadata >> 2)
         &   ~(1 << 2) & ~(1 << 3) & ~(1 << 4) & ~(1 << 5) & ~(1 << 6) & ~(1 << 7);
         const bool isArcade = (compositeMetadata) & (1 << 4);
-        uint8_t startingStage = 0;
-        uint8_t startingPhase = 0;
+        unsigned char startingStage = 0;
+        unsigned char startingPhase = 0;
         //If in Practice Mode, read the starting stage and phase.
         if (!isArcade) {
-            inf->read(reinterpret_cast<std::istream::char_type *>(&startingStage), sizeof(uint8_t));
-            inf->read(reinterpret_cast<std::istream::char_type *>(&startingPhase), sizeof(uint8_t));
+            inf->read(reinterpret_cast<std::istream::char_type *>(&startingStage), sizeof(unsigned char));
+            inf->read(reinterpret_cast<std::istream::char_type *>(&startingPhase), sizeof(unsigned char));
         }
         std::cout << "Composite read!!!! Stage: " << std::to_string(stageReached) << " Ending: " << std::to_string(endingReached) << " isArcade: " << std::to_string(isArcade);
 
         //Finally, read score.
-        uint32_t score;
-        inf->read(reinterpret_cast<std::istream::char_type*>(&score), sizeof(uint32_t));
+        unsigned int score;
+        inf->read(reinterpret_cast<std::istream::char_type*>(&score), sizeof(unsigned int));
         std::cout << "Read metadata! " << "C: " << static_cast<int>(continuesUsed) << " ST: " << static_cast<int>(stageReached) << std::endl;
         return ReplayMetadata{continuesUsed, stageReached, endingReached, isArcade, score, startingStage, startingPhase};
     }
 
 
-    static void ReadFromFile(const uint16_t _replayIndex)
+    static void ReadFromFile(const unsigned short int _replayIndex)
     {
         currentReplayDatumIndex = 0;
         currentReplayData.clear();
@@ -178,10 +180,10 @@ public:
 
         GlobalVariables::SetContinuesReplay(replayMetadata.GetContinuesUsed());
         GlobalVariables::SetIsArcade(replayMetadata.GetIsArcade());
-        const size_t dataPointCount = std::filesystem::file_size(currentReplayPath) / sizeof(uint16_t);
+        const size_t dataPointCount = std::filesystem::file_size(currentReplayPath) / sizeof(unsigned short int);
         currentReplayData.resize(dataPointCount + 1);
         std::cout << "Replay data point count: " << dataPointCount << std::endl;
-        uint16_t readData = 0;
+        unsigned short int readData = 0;
         std::string strInput{};
         size_t i = 0;
         while (true)
@@ -192,16 +194,16 @@ public:
             inf.read(&thing, 1);
             if (inf.eof())
                 break;
-            auto low = static_cast<uint8_t>(thing);
+            auto low = static_cast<unsigned char>(thing);
             inf.read(&thing, 1);
             if (inf.eof())
                 break;
-            auto high = static_cast<uint8_t>(thing);
+            auto high = static_cast<unsigned char>(thing);
 
             readData = (low) | (high << 8);
             //readData = low * 2 + high;
-            //uint8_t low = inf.read(reinterpret_cast<std::istream::char_type *>(&low), 1).get();
-            //uint8_t high = inf.read(reinterpret_cast<std::istream::char_type *>(&low), 1).get();
+            //unsigned char low = inf.read(reinterpret_cast<std::istream::char_type *>(&low), 1).get();
+            //unsigned char high = inf.read(reinterpret_cast<std::istream::char_type *>(&low), 1).get();
             //readData = low | (high << 8);
             //readData = inf.read(reinterpret_cast<char*>(&readData), sizeof(readData)).get();
             if (inf.eof())
@@ -228,7 +230,7 @@ private:
         if (isReadingFromFile)
             return;
 
-        const uint8_t currentInputs = (InputHandler::CheckInputsDown(INPUT_LEFT) << 0) |
+        const unsigned char currentInputs = (InputHandler::CheckInputsDown(INPUT_LEFT) << 0) |
             (InputHandler::CheckInputsDown(INPUT_RIGHT) << 1) |
             (InputHandler::CheckInputsDown(INPUT_UP) << 2) |
             (InputHandler::CheckInputsDown(INPUT_DOWN) << 3) |
